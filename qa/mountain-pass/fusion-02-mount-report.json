@@ -1,0 +1,31 @@
+{
+  "url": "http://127.0.0.1:7432/art-reboot.html",
+  "phase": "after",
+  "devices": [
+    {
+      "width": 1440,
+      "height": 900,
+      "cards": [
+        "idol",
+        "affidavit"
+      ]
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "cards": [
+        "idol",
+        "affidavit"
+      ]
+    },
+    {
+      "width": 812,
+      "height": 375,
+      "cards": [
+        "idol",
+        "affidavit"
+      ]
+    }
+  ],
+  "problems": []
+}

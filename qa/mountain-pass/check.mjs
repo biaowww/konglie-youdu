@@ -185,6 +185,7 @@ async function play(mobile,seed,mode) {
       check('隐以手势引导首关',await exists('.first-gesture'))
       await ev('document.querySelector(".first-gesture img").decode()')
       check('关内隐头像使用透明派生图',await ev('document.querySelector(".first-gesture img").src.endsWith("/yin-cut.png") && document.querySelector(".first-gesture img").naturalWidth>0'))
+      if(kind==='chi')check('关内常驻隐头像格式正确',await ev('document.querySelector(".idol-print").style.backgroundImage.includes("yin-cut.png")'))
       await take('inner-'+kind)
     }
     if(kind==='chen'||kind==='man')await take(kind+'-puzzle')
