@@ -1,5 +1,10 @@
 # 融合开发与物料记录
 
+试玩：https://biaowww.github.io/konglie-youdu-preview/fusion/
+分场景试听：https://biaowww.github.io/konglie-youdu-preview/fusion/listening.html
+
+第二轮游戏源码为 `22e2d4e`，公开静态提交为 `3f49614`；后续文档提交不改变这两个构建。公开五路线与十一项试听检查均通过，详见 `PUBLISHING.md` 与 `QA.md`。
+
 ## 基线与边界
 
 - 源码基线：ChatGPT 交接包的真实提交 `b6920a953b27af62cd2fe6e91e45a26eeb9d0343`。

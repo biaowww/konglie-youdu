@@ -30,6 +30,7 @@
 - 落瓦巷实际验证：忿挡住出口并收紧爪；先查证再轻敲；第一次敲不会放行，第二声才抬爪；普通与困难关分别结算；提前点报验单不能绕过抬爪；未集齐时看完最后一件证物才完成。
 - 矮横屏收起重复前景，保证拨开瓦的按钮完整可见。该布局改动后再次完成 wick 146 项，报告为 `fusion-02-layout-report.json`。
 - 证据为 `fusion-02-eaves-*.jpg`。忿抬爪使用原有整幅 CG；减少动态效果的触控模式保留静帧与点播按钮。
+- 在 `https://biaowww.github.io/konglie-youdu-preview/fusion/` 再次走完上述五条路线，数量相同，`problems: []`，报告为 `fusion-02-public-flow-report.json`。公开试听页十一项也通过，报告为 `fusion-02-public-listening-report.json`。桌面内置浏览器实际点击地图与解谜，确认状态切换和页面呈现。
 - 此验收不等于陌生玩家已理解全部因果，主创仍需确认文案、音乐风格和原画表现。
 
 ## V1：出城与 Pages 子路径候选版
