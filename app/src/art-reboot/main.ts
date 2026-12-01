@@ -68,7 +68,7 @@ function inner() {
   '<div class="scene-label">山腰古寺　／　提灯寻声</div><div class="progress" aria-label="收回的声音"><span>玉玦</span> <strong id="count">0 / 3</strong></div>' +
   '<div class="glyphs">' + words.map((w,i)=>'<button class="glyph" data-glyph="'+i+'" aria-label="辨认第'+(i+1)+'道灯影" style="left:'+w.x+'%;top:'+w.y+'%">'+w.char+'</button>').join('') +
   '</div><div class="fog"></div><div class="lens"></div><div class="wisp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="echo" aria-live="polite"></div></div>' +
-  '<div class="guidance"><div class="idol-speaker"><div class="idol-print" style="background-image:url('+art('yin-icon')+')"></div><div class="speaker">隐</div></div><div class="guide-text"><h2 id="guide-title">把灯拖近，找出三个“痴”。</h2><p id="guide" aria-live="polite">第一处已经照亮。先轻点亮处的“痴”，听玉里传回什么。</p></div><button class="hint" data-do="hint">听玉寻字</button></div></section>'
+  '<div class="guidance"><div class="idol-speaker"><div class="idol-print" style="background-image:url('+art('yin-cut')+')"></div><div class="speaker">隐</div></div><div class="guide-text"><h2 id="guide-title">把灯拖近，找出三个“痴”。</h2><p id="guide" aria-live="polite">第一处已经照亮。先轻点亮处的“痴”，听玉里传回什么。</p></div><button class="hint" data-do="hint">听玉寻字</button></div></section>'
 }
 function render() {
   window.clearTimeout(replayTimer)

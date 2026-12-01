@@ -17,7 +17,7 @@ export function teachFirstTrial(game:HTMLElement,kind:Trial){
   const aside=document.createElement('aside')
   aside.className='first-gesture'
   const portrait=document.createElement('img')
-  portrait.src=import.meta.env.BASE_URL+'assets/art-reboot/yin-icon.webp'
+  portrait.src=import.meta.env.BASE_URL+'assets/art-reboot/yin-cut.png'
   portrait.alt='守山的花脸猫隐'
   const text=document.createElement('span')
   text.textContent='隐轻轻伸爪。'+line

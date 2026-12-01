@@ -14,6 +14,7 @@ const shots = [
 export const panelCount = shots.length
 const numerals = ['一','二','三','四','五','六']
 
+let openingTimer = 0
 const foley = new Audio()
 foley.id='folio-foley'
 foley.preload='none'
@@ -35,7 +36,7 @@ function bubbles(index:number,text:string){
 
 function panel(index: number, asset: (name: string) => string) {
   const shot = shots[index]
-  return `<figure class="ink-panel cut-${index}" data-panel="${index}" aria-hidden="true">
+  return `<figure class="ink-panel cut-${index}" data-panel="${index}" ${index===0?'data-action="petting"':''} aria-hidden="true">
     <div class="panel-window"><img src="${asset(shot.image)}" alt="${shot.alt}" draggable="false">
       ${index===0?film('door-rhythm','重听门响'):index===2?film('silent-city','再看空裂'):index===3?film('gate-wind','再听山风'):''}
       ${index===0?'<img class="petting-cut" src="'+asset('jade-whole')+'" alt="渡出门前抚过游的背，猫颈下仍是一整块刻有枝纹的圆玉">':''}
@@ -77,7 +78,24 @@ export function showPanel(index: number, furthest: number, move = true) {
   const pages = document.querySelector<HTMLElement>('.folio-pages')!
   const left = index >= 3 ? pages.scrollWidth - pages.clientWidth : 0
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-  pages.querySelectorAll('[data-panel]').forEach((panel,i)=>cueFilm(panel,i===index))
+  const firstPanel = pages.querySelector<HTMLElement>('[data-panel="0"]')!
+  window.clearTimeout(openingTimer)
+  if (index === 0) {
+    firstPanel.dataset.action = 'petting'
+    pages.querySelectorAll('[data-panel]').forEach((panel) => cueFilm(panel, false))
+    if (reduced) {
+      firstPanel.dataset.action = 'door'
+      cueFilm(firstPanel, true)
+    } else {
+      openingTimer = window.setTimeout(() => {
+        firstPanel.dataset.action = 'door'
+        cueFilm(firstPanel, true)
+      }, 1700)
+    }
+  } else {
+    firstPanel.removeAttribute('data-action')
+    pages.querySelectorAll('[data-panel]').forEach((panel,i)=>cueFilm(panel,i===index))
+  }
   pages.scrollTo({ left, behavior: move && !reduced ? 'smooth' : 'instant' })
 
 }

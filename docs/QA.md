@@ -1,5 +1,17 @@
 # 验收记录
 
+## 融合第一轮 · 2026-12-01
+
+源分支 `fusion/mountain-pass`，基线为 ChatGPT `b6920a9` 的交接源码。入口为独立 `art-reboot.html`，不覆盖原展台。
+
+- `npm run build`、`npm run lint` 通过。字体改为 Vite 实际打包资源，避免发布到子路径时丢失手写标题字体。
+- 真实 Chrome 在 `http://127.0.0.1:7432/art-reboot.html` 走完五条路线：wind 129 项、wick 133 项、slip 130 项、borrow 136 项、late 118 项，全部通过，`problems: []`。覆盖桌面鼠标、375×812 与 812×375 触控模拟、两种岔路、普通／难关预告、山铺道具在后程的作用、五关、收藏翻面、归途和访客交棒。
+- 序章第一格先显示抚猫整玉，再只显示敲门视频。敲门时所有静态画源隐藏，不再从视频留边透出第二条猫影；减少动态效果时停在静帧，等待玩家点播。
+- 隐头像使用新派生的 `yin-cut.png`，关内实际尺寸与浅色／深色底均已检查。原图未修改。
+- 路线、可达按钮、行走和复色共用同一条顺行山径；两条实际去路可走，山铺改灯会在后程预告明确减弱难关。
+- 证据：`qa/mountain-pass/fusion-01-*.jpg`、`qa/mountain-pass/fusion-01-report.json`；验收脚本为 `qa/mountain-pass/check.mjs`。浏览器内置面板另走过封面 → 序章，确认实际画面。
+- 尚未替代团队试玩：路径是否易懂、触控手感与美术喜好仍需主创和首次玩家验收。
+
 **11 月 29 日接手入口**　请取 feature/mountain-pass，先阅读 docs/MOUNTAIN_PASS.md，再读下方 11 月 28 日以前的开发要求和资产路径。新试玩 https://biaowww.github.io/youdu-ink-preview/mountain-pass/?v=60507bc 。源码包《空裂游渡-横屏山径-源码与验收.zip》。请优先评审忿阻路的实际后果，用落瓦巷试跑「引子 → 选择 → 解谜 → 结果」。这两项目前是融合规划。
 
 **11 月 28 日现行基线**　[本机玩家](https://biaowww.github.io/youdu-ink-preview/ink-journey/?v=0680ec6) · [独立访客](https://biaowww.github.io/youdu-ink-preview/ink-journey/?seat=guest&v=0680ec6)。源分支 `feature/ink-journey`，静态部署 `0680ec6`。下面的旧版试玩、掉率和音乐开关仅供回溯；本版以《山色归途》验收记录为准。 [本轮验收、素材与限制](INK_JOURNEY.md)。

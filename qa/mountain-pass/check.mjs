@@ -118,8 +118,9 @@ async function play(mobile,seed,mode) {
   check('打开手记时音乐暂停',await ev('document.querySelector("#climb-theme").paused'))
   await tap('[data-desk=close]')
   check('开场六格仅显一格',await ev('document.querySelectorAll(".ink-panel").length===6&&document.querySelectorAll(".ink-panel.opened").length===1'))
-  await ev('document.querySelector(".petting-cut").decode()');check('首格抚猫整玉和敲门同页',await ev('document.querySelector(".petting-cut").src.endsWith("jade-whole.webp") && document.querySelector(".petting-cut").getBoundingClientRect().width>30'));
-  await filmPlayed('.reading');await take('opening')
+  await ev('document.querySelector(".petting-cut").decode()');device.firstFrame=await ev(`({action:document.querySelector(".cut-0").dataset.action,pet:getComputedStyle(document.querySelector(".petting-cut")).display,door:getComputedStyle(document.querySelector(".cut-0 .panel-window>img:first-child")).display,video:getComputedStyle(document.querySelector(".cut-0 .gate-film")).display})`);check('首格任一时刻只显示一个画源',await ev(`(()=>{const a=document.querySelector(".cut-0").dataset.action,pet=getComputedStyle(document.querySelector(".petting-cut")).display!=='none',door=getComputedStyle(document.querySelector(".cut-0 .panel-window>img:first-child")).display!=='none',film=getComputedStyle(document.querySelector(".cut-0 .gate-film")).display!=='none';return(a==='petting'&&pet&&!door&&!film)||(a==='door'&&!pet&&!door&&film)})()`))
+  await filmPlayed('.reading');check('敲门时不叠静帧或抚猫画面',await ev(`document.querySelector(".cut-0").dataset.action==='door' && Array.from(document.querySelectorAll(".cut-0 .panel-window>img")).every(img=>getComputedStyle(img).display==='none') && getComputedStyle(document.querySelector(".cut-0 .gate-film")).display!=='none'`))
+  await take('opening')
   await tap('[data-settings]');await tap('#effects');await tap('[data-desk=close]');check('可单独关拟音',await ev('document.querySelector("#folio-foley").paused && !document.querySelector("#climb-theme").paused'))
   await tap('[data-settings]');await tap('#effects');await tap('[data-desk=close]')
   await tap('.reading .replay-wind')
@@ -180,7 +181,12 @@ async function play(mobile,seed,mode) {
     check('未解线索保持灰阶',await ev('getComputedStyle(document.querySelector(".clue-cut img")).filter.includes("grayscale(1)")'))
     if(!stage){await filmPlayed('.shrine-response');await take('shrine')}
     await go('enter')
-    if(!stage)check('隐以手势引导首关',await exists('.first-gesture'))
+    if(!stage){
+      check('隐以手势引导首关',await exists('.first-gesture'))
+      await ev('document.querySelector(".first-gesture img").decode()')
+      check('关内隐头像使用透明派生图',await ev('document.querySelector(".first-gesture img").src.endsWith("/yin-cut.png") && document.querySelector(".first-gesture img").naturalWidth>0'))
+      await take('inner-'+kind)
+    }
     if(kind==='chen'||kind==='man')await take(kind+'-puzzle')
     check('进入对应关卡绘景',await ev('Array.from(document.querySelectorAll("#field img,.trial-portrait img"),x=>x.src)').then(list=>list.includes(inside)))
     check('只在谜题里用签',await exists('[data-ask-slip]')&&!await exists('[data-relic]'))

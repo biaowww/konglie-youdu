@@ -1,4 +1,4 @@
-@font-face{font-family:归山题字;src:url('/assets/art-reboot/brush-headings.woff2') format('woff2');font-display:swap}
+@font-face{font-family:归山题字;src:url('../../public/assets/art-reboot/brush-headings.woff2') format('woff2');font-display:swap}
 .cover-copy h1,.story-copy h1,.map-key h1,.return-copy h1,.folio-head b,.bank,.fieldbook h2,.person,.poison-mark{font-family:归山题字,"Songti SC",serif;font-weight:400;letter-spacing:.035em}
 .story-copy h1,.cover-copy h1{color:#25372d;text-wrap:balance;background-image:url('./grain.png'),linear-gradient(104deg,#24352c,#40473a);background-blend-mode:soft-light;background-size:44px auto,cover;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 #field .signed-target{outline:2px dashed #e4c77d;outline-offset:3px}
@@ -26,6 +26,9 @@
 .comic-folio .cut-0 .panel-window>img:first-child,.comic-folio .cut-0 .panel-window>.gate-film{width:36%;left:64%;object-position:center}
 .comic-folio .cut-0:not(.reading) .panel-window>img:first-child{display:none}
 .comic-folio .cut-0:not(.reading) .panel-window>.petting-cut{width:100%}
+.comic-folio .cut-0[data-action="petting"] .panel-window>.petting-cut{width:100%;left:0}
+.comic-folio .cut-0[data-action="door"] .panel-window>img{display:none}
+.comic-folio .cut-0[data-action="door"] .panel-window>.gate-film{left:0;width:100%}
 .comic-folio .reading .folio-lettering{position:static;display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:6px 8px}
 .comic-folio .folio-lettering .folio-balloon{flex:1 1 150px;max-width:100%;font-size:clamp(13px,1vw,16px);padding:5px 8px}
 .comic-folio .reading .folio-speaker:not(:empty){align-self:flex-start}

@@ -25,26 +25,39 @@ const east:Point[]=[[47,93],[51,83],[50,71],[48,65],[52,60],[62,59],[68,54],[73,
 const westRidge:Point[]=[[50,27],[42,27],[34,29],[26,29],[19,31],[16,36],[16,41],[21,44]]
 const foothillPass:Point[]=[west[4],[43,61],[36,57],[30,52],[25,48],westRidge[7]]
 const summitRidge:Point[]=[[50,27],[54,22],[62,19],[67,17],[70,11],[71,8]]
+const junctions:[Point,Point][]=[[west[4],east[5]],[west[6],east[8]],[westRidge[7],east[10]],[westRidge[2],east[13]]]
 function curve(a:Point,b:Point){
-  // Each game edge follows the shortest connected stretch of the same trail network.
   const graph=new Map<string,Map<string,number>>()
   for(const track of [west,east,westRidge,foothillPass,summitRidge]){
     for(let i=1;i<track.length;i++){
       const u=track[i-1],v=track[i],weight=Math.hypot(v[0]-u[0],v[1]-u[1])
-      for(const [left,right] of [[u,v],[v,u]]){
-        const k=left.join(' ');if(!graph.has(k))graph.set(k,new Map())
-        graph.get(k)!.set(right.join(' '),weight)
-      }
+      const key=u.join(' ')
+      if(!graph.has(key))graph.set(key,new Map())
+      graph.get(key)!.set(v.join(' '),weight)
     }
   }
-  const from=a.join(' '),to=b.join(' '),queue=[...graph.keys()],dist=new Map([[from,0]]),prev=new Map<string,string>()
+  for(const [u,v] of junctions){
+    for(const [from,to] of [[u,v],[v,u]]){
+      const key=from.join(' ')
+      if(!graph.has(key))graph.set(key,new Map())
+      graph.get(key)!.set(to.join(' '),4)
+    }
+  }
+  const from=a.join(' '),to=b.join(' ')
+  if(from===to)return null
+  const queue=[...graph.keys()],dist=new Map([[from,0]]),prev=new Map<string,string>()
   while(queue.length){
     queue.sort((u,v)=>(dist.get(u)??Infinity)-(dist.get(v)??Infinity))
-    const k=queue.shift()!;if(k===to)break
-    for(const [next,w] of graph.get(k)!){const cost=dist.get(k)!+w
-      if(cost<(dist.get(next)??Infinity)){dist.set(next,cost);prev.set(next,k);}}
+    const k=queue.shift()!
+    if(k===to)break
+    for(const [next,w] of graph.get(k)??[]){
+      const cost=dist.get(k)!+w
+      if(cost<(dist.get(next)??Infinity)){dist.set(next,cost);prev.set(next,k)}
+    }
   }
-  const path=[to];while(prev.has(path[0]))path.unshift(prev.get(path[0])!)
+  if(!prev.has(to))return null
+  const path=[to]
+  while(prev.has(path[0]))path.unshift(prev.get(path[0])!)
   const pts=path.map(k=>k.split(' ').map(Number))
   let d='M'+from
   for(let i=1;i<pts.length-1;i++){const q=pts[i],n=pts[i+1];d+=' Q'+q.join(' ')+' '+[(q[0]+n[0])/2,(q[1]+n[1])/2].join(' ')}
@@ -70,6 +83,7 @@ function paintedGround(stops:Node[],asset:(k:string)=>string){
     if(!n.earned)return ''
     const [x,y]=n.pos, radius=n.earned===2?21:13
     const band=curve(i?stops[i-1].pos:start,n.pos)
+    if(!band)return ''
     const key='paint-'+i, tone=knots[n.stop as Trial].tint
     return '<defs><mask id="'+key+'" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><g filter="url(#soft-ink)"><path d="'+band+'" style="stroke:white;stroke-width:'+radius*.78+'"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+radius+'" ry="'+radius*.8+'" fill="white"/></g></mask></defs><g mask="url(#'+key+')"><image href="'+asset('dot-map')+'" width="100" height="100" preserveAspectRatio="none"/><rect width="100" height="100" fill="'+tone+'" opacity=".44" style="mix-blend-mode:multiply"/></g>'
   }).join('')
@@ -101,11 +115,14 @@ export class Mountain{
     for(let i=0;i<4;i++){const pair=anchors[i],flip=(seed>>>i)&1
       this.layers[i].forEach((n,j)=>{n.pos=pair[(j+flip)%2]})
     }
+    for(const layer of this.layers){
+      for(const n of layer){if(n.stop==='tea')n.pos=this.restStage===2?east[10]:east[6]}
+    }
   }
   connected(stage:number,parent:Node,child:Node){
     if(stage===this.restStage&&parent.hard)return child.stop==='tea'
     if(stage===this.restStage+1&&parent.stop==='eaves')return !child.hard
-    return true
+    return curve(parent.pos,child.pos)!==null
   }
   get choices(){
     const layer=this.layers[this.visited.length]??[]
@@ -149,12 +166,12 @@ export class Mountain{
   draw(asset:(k:string)=>string){
     const choices=this.choices,stage=this.visited.length
     const current=this.visited.at(-1)?.pos??start
-    const route=this.visited.map((n,i)=>curve(i?this.visited[i-1].pos:start,n.pos)).join(' ')
+    const route=this.visited.map((n,i)=>curve(i?this.visited[i-1].pos:start,n.pos)).filter(Boolean).join(' ')
     const roads:string[]=[]
     for(const [i,layer] of this.layers.entries()){
       for(const n of layer){
         const parents=i?this.layers[i-1]:[node('top',...start)]
-        for(const parent of parents){if(!this.connected(i,parent,n))continue;roads.push(curve(parent.pos,n.pos))}
+        for(const parent of parents){if(!this.connected(i,parent,n))continue;const road=curve(parent.pos,n.pos);if(road)roads.push(road)}
       }
     }
     const signs=this.layers.flat().map(n=>{
@@ -169,9 +186,10 @@ export class Mountain{
       if(n.stop==='top')return '回应渡的暗号'
       const ahead=this.layers[stage+1]?.filter(next=>this.connected(stage+1,n,next))??[]
       const next=ahead.length===1?' · 通往'+sites[ahead[0].stop].name:' · 后有岔路'
-      return (this.difficulty(n)?'难题 · 两墨':'一墨')+next
+      const effect=n.hard&&this.lantern?'稳焰灯已减弱 · 一墨':this.difficulty(n)?'难题 · 两墨':'一墨'
+      return effect+next
     }
-    const selectedPaths=choices.map((n,i)=>'<path class="open-way" data-walk-to="'+i+'" d="'+curve(current,n.pos)+'"/>').join('')
+    const selectedPaths=choices.map((n,i)=>{const road=curve(current,n.pos);return road?'<path class="open-way" data-walk-to="'+i+'" d="'+road+'"/>':''}).join('')
     return '<section class="atlas five-map"><div class="map-paint"><img class="mountains" src="'+asset('dot-map')+'" alt="卦山五结及完整岔路"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="soft-ink" filterUnits="userSpaceOnUse" x="-25" y="-25" width="150" height="150"><feGaussianBlur stdDeviation="2.2"/></filter></defs>'+paintedGround(this.visited,asset)+'<path class="future-way" d="'+roads.join(' ')+'"/>'+selectedPaths+'<path class="walked" d="'+route+'"/></svg>'+signs+'<span class="traveller '+(stage?'at-stop':'')+'" style="left:'+current[0]+'%;top:'+current[1]+'%" role="img" aria-label="游在'+(this.visited.length?sites[this.visited.at(-1)!.stop].name:'山脚')+'"><svg viewBox="78 110 166 158" aria-hidden="true"><image href="'+asset('you-icon')+'" width="366" height="512"/></svg></span><span class="map-start">山脚</span>'+pigmentGauge(this.pigment)+'<div class="map-legend"><div class="dot-legend">'+(['trial','hard','tea','eaves','top'] as const).map((k,i)=>'<span><svg viewBox="0 0 36 36" aria-hidden="true">'+markPaths[k]+'</svg>'+['解结','险关','山铺','遇人','山顶'][i]+'</span>').join('')+'</div></div></div><aside class="map-key"><small>五结山图　／　'+this.purse()+'</small><h1>往山那边去</h1><p>选一条亮起的山路，解三结见渡。</p><div class="map-count">已解 '+this.knotsCleared+' / 3</div><nav>'+choices.map((n,i)=>'<button data-do="route-'+i+'"><strong>'+('poison' in sites[n.stop]?knots[n.stop as Trial].action:sites[n.stop].task)+'</strong><span>'+sites[n.stop].name+' · '+this.kind(n)+'　'+routeNote(n)+'</span></button>').join('')+'</nav></aside></section>'
   }
 }

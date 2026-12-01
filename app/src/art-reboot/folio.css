@@ -201,3 +201,6 @@
 .cut-0.reading .panel-window>.petting-cut{object-position:center 22%}
 .folio-nav [data-foley]{background:transparent;border:0;border-bottom:1px dotted #726e5f;color:#514c40;font-size:13px;min-height:36px;padding:3px 5px;white-space:nowrap}
 @media(max-width:740px){.folio-cells,.leaf-3 .folio-cells{height:clamp(385px,62svh,550px)}.folio-nav .primary{padding-inline:9px}.folio-nav [data-do=previous]{font-size:13px}.folio-lettering .folio-balloon{max-width:87%}.reading .folio-lettering{font-size:14px;line-height:1.4;gap:4px}}
+
+.cut-0[data-action="petting"] .panel-window>img:first-child,.cut-0[data-action="petting"] .panel-window>.gate-film,.cut-0[data-action="petting"] .replay-wind{display:none}
+.cut-0[data-action="door"] .panel-window>.petting-cut{display:none}

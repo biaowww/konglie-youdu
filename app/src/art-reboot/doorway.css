@@ -1,4 +1,4 @@
-@font-face{font-family:山中字;src:url('/assets/art-reboot/ink-headings.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:山中字;src:url('../../public/assets/art-reboot/ink-headings.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 .door-cover{min-height:min(70svh,720px);position:relative;isolation:isolate;display:grid;grid-template-columns:1.5fr 1fr;background:#eee6d5 url('./grain.png');overflow:hidden}
 .door-cover>img{width:100%;height:100%;min-height:360px;object-fit:cover;mix-blend-mode:multiply;mask-image:linear-gradient(94deg,#000 85%,transparent)}
 .cover-copy{align-self:center;padding:clamp(18px,4vw,62px);color:#313d32}

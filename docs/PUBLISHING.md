@@ -1,5 +1,14 @@
 # 公开发布记录
 
+## 融合试玩 · 2026-12-01
+
+**https://biaowww.github.io/konglie-youdu-preview/fusion/**
+
+- 源码：`biaowww/konglie-youdu` 的 `fusion/mountain-pass`，基于 ChatGPT `b6920a9`。
+- 发布：现有公开静态仓 `biaowww/konglie-youdu-preview` 的 `site/fusion/`，由原有 GitHub Pages 工作流发布；不新建开发仓、不覆盖 A／B 展台、`youdu-ink-preview/mountain-pass/` 或 V1。
+- 内容为纯静态浏览器游戏，无账号、后端、自定义域名或密钥。音乐在首次开始后才播放，收藏仅存当前浏览器。
+- 第一轮本地验收见 `docs/QA.md`；公开地址需在工作流完成后回读 HTML、字体、视频及关键路线。
+
 **11 月 29 日接手入口**　请取 feature/mountain-pass，先阅读 docs/MOUNTAIN_PASS.md，再读下方 11 月 28 日以前的开发要求和资产路径。新试玩 https://biaowww.github.io/youdu-ink-preview/mountain-pass/?v=60507bc 。源码包《空裂游渡-横屏山径-源码与验收.zip》。请优先评审忿阻路的实际后果，用落瓦巷试跑「引子 → 选择 → 解谜 → 结果」。这两项目前是融合规划。
 
 **11 月 28 日现行基线**　[本机玩家](https://biaowww.github.io/youdu-ink-preview/ink-journey/?v=0680ec6) · [独立访客](https://biaowww.github.io/youdu-ink-preview/ink-journey/?seat=guest&v=0680ec6)。源分支 `feature/ink-journey`，静态部署 `0680ec6`。下面的旧版试玩、掉率和音乐开关仅供回溯；本版以《山色归途》验收记录为准。 [本轮验收、素材与限制](INK_JOURNEY.md)。
