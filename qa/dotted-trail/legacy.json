@@ -1,0 +1,21 @@
+{
+  "url": "https://biaowww.github.io/youdu-ink-preview/dotted-trail/?v=2f98fef",
+  "devices": [
+    {
+      "width": 375,
+      "height": 812,
+      "input": "touch",
+      "checks": [
+        {
+          "label": "四件旧收藏与本次拾得分开",
+          "pass": true
+        },
+        {
+          "label": "原画卡框背面仍可读",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "problems": []
+}

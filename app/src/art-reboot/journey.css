@@ -1,0 +1,54 @@
+@font-face{font-family:归山题字;src:url('/assets/art-reboot/brush-headings.woff2') format('woff2');font-display:swap}
+.cover-copy h1,.story-copy h1,.map-key h1,.return-copy h1,.folio-head b,.bank,.fieldbook h2,.person,.poison-mark{font-family:归山题字,"Songti SC",serif;font-weight:400;letter-spacing:.035em}
+.story-copy h1,.cover-copy h1{color:#25372d;text-wrap:balance;background-image:url('./grain.png'),linear-gradient(104deg,#24352c,#40473a);background-blend-mode:soft-light;background-size:44px auto,cover;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#field .signed-target{outline:2px dashed #e4c77d;outline-offset:3px}
+@media(max-width:560px){.shell>header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px}.shell>header .brand{white-space:nowrap}.shell>header .tools{display:flex;flex-wrap:wrap;gap:2px 5px}.shell>header .tools button{font-size:13px;min-height:36px;white-space:nowrap;padding-inline:3px}}
+.home-cover .cover-copy{padding-block:clamp(15px,3vw,45px)}
+.home-cover details summary{font-size:14px;cursor:pointer;color:#534e43}
+.home-cover .turn-acts{display:flex;flex-wrap:wrap;gap:12px}
+.home-cover .home-found{display:block;margin-top:12px}
+.shell:has(.return-film)>header,.shell:has(.return-film)>footer{display:none}
+/* Keep the hand, whole jade and ears together in the tall opening panel. */
+.cut-0.reading .panel-window>.petting-cut{height:72%;object-fit:cover;object-position:71% 43%}
+.cut-0.reading .panel-window{background:#e7ddc5 url('./grain.png')}
+@media(min-width:741px){.cut-0.reading .panel-window>.petting-cut{height:80%;object-position:69% 45%}}
+.shell>header .tools>button{border:0;background:none;padding:4px;width:44px;height:44px;display:grid;place-items:center}
+.tools>button img{width:32px;height:32px;object-fit:contain}
+.rotate-note{display:none}
+@media(orientation:portrait) and (max-width:900px){.cover-copy .rotate-note{display:block;font-size:14px;color:#5e5b48;margin:.5em 0}}
+.comic-folio .folio-pages{grid-template-columns:1.65fr 1fr}
+.comic-folio .folio-pages:has(.leaf-3 .reading){grid-template-columns:1fr 1.65fr}
+.comic-folio .folio-cells:has(.reading){height:auto;grid-template-rows:auto clamp(64px,11vh,100px)}
+.comic-folio .ink-panel.reading{display:flex;flex-direction:column;overflow:visible;background:#f0e9d9}
+.comic-folio .reading .panel-window{position:relative;width:100%;height:clamp(145px,35svh,400px);flex:none;padding:0;background:#e5decb}
+.comic-folio .panel-window>img,.comic-folio .panel-window>.gate-film,.comic-folio .cut-0 .panel-window>img.petting-cut{object-fit:contain;object-position:center;transform:none}
+.comic-folio .cut-0 .panel-window>.petting-cut{height:100%;width:64%;left:0;clip-path:none;background:transparent}
+.comic-folio .cut-0 .panel-window>img:first-child,.comic-folio .cut-0 .panel-window>.gate-film{width:36%;left:64%;object-position:center}
+.comic-folio .cut-0:not(.reading) .panel-window>img:first-child{display:none}
+.comic-folio .cut-0:not(.reading) .panel-window>.petting-cut{width:100%}
+.comic-folio .reading .folio-lettering{position:static;display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:6px 8px}
+.comic-folio .folio-lettering .folio-balloon{flex:1 1 150px;max-width:100%;font-size:clamp(13px,1vw,16px);padding:5px 8px}
+.comic-folio .reading .folio-speaker:not(:empty){align-self:flex-start}
+.comic-folio .folio-leaf:not(:has(.reading)) .folio-cells{height:100%;max-height:43svh}
+@media(orientation:landscape) and (max-height:540px){.comic-folio .folio-pages{display:flex}.comic-folio .folio-leaf{display:none}.comic-folio .folio-leaf:has(.reading){display:block;width:100%;padding:5px}.comic-folio .folio-cells:has(.reading){grid-template:1fr 1fr / 4fr 1fr;height:auto}.comic-folio .folio-cells .ink-panel.reading{grid-column:1;grid-row:1/3}.comic-folio .reading .panel-window{height:40svh}.folio-head{margin:0}.comic-folio .folio-nav{padding:3px 8px}.shell>footer{display:none}}
+.map-paint>.pigment-gauge,.map-paint>.map-legend{position:absolute;z-index:4;background:#f3efdfa8;padding:3px 6px;pointer-events:none}
+.map-paint>.pigment-gauge{left:1%;top:1%;margin:0}
+.map-paint>.map-legend{left:1%;bottom:1%}
+.map-legend .dot-legend{gap:3px 6px}.map-legend .dot-legend span{font-size:11px}.map-legend .dot-legend svg{width:16px;height:16px}
+.atlas.five-map .map-paint .traveller{width:clamp(36px,5%,48px);transform:translate(-50%,-50%);opacity:.94}
+.map-paint .traveller.at-stop{margin-top:-24px}
+.map-paint[data-walking] .traveller.at-stop{margin-top:0}
+.map-paint .traveller:after{display:none}
+.five-map .map-key .map-count{margin-block:6px}
+.cabinet .recto>img[src$="-cut.png"]{mix-blend-mode:normal;filter:none;mask:none}
+@media(orientation:landscape) and (max-height:540px){
+ .shell .atlas.five-map{min-height:0;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+ .atlas.five-map .map-paint{width:min(100%,calc((100svh - 70px)*1.4));justify-self:center}
+ .atlas.five-map .map-key{padding:8px 12px;max-height:calc(100svh - 70px);overflow:auto}
+ .atlas.five-map .map-key h1{font-size:24px;margin:4px 0}
+ .atlas.five-map .map-key p,.atlas.five-map .map-key .map-count{font-size:13px;margin:4px 0}
+ .atlas.five-map .map-key nav{margin:3px 0}
+ .comic-folio .cut-2.reading,.comic-folio .cut-4.reading{display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
+ .comic-folio :is(.cut-2,.cut-4).reading .panel-window{height:55svh}
+ .comic-folio :is(.cut-2,.cut-4).reading .folio-lettering{display:grid}
+}

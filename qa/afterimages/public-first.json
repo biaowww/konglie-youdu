@@ -1,0 +1,1420 @@
+{
+  "url": "https://biaowww.github.io/youdu-ink-preview/afterimages/?v=2fcd4e7",
+  "devices": [
+    {
+      "width": 1440,
+      "height": 900,
+      "input": "mouse",
+      "checks": [
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格抚猫整玉和敲门同页",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "用签即扣",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "第一条路限制后续可走地点",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "交易风灯加两签",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 避风檐",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺序矛盾获反馈",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 慢",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 避风檐",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "重走 山顶交界",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "卷尾拾物可翻面",
+          "pass": true
+        },
+        {
+          "label": "重走保留山色而重置道具",
+          "pass": true
+        }
+      ],
+      "layout": "M50 95 C53 87.35 22 86 25 80 M50 95 C53 85.31 71 83.6 74 76 M25 80 C28 69.8 26 68 29 60 M25 80 C28 69.8 70 68 73 60 M74 76 C77 67.84 70 66.4 73 60 M29 60 C32 51.33 43 49.8 46 43 M73 60 C76 51.33 43 49.8 46 43 M46 43 C49 33.82 29 32.2 32 25 M46 43 C49 33.31 74 31.6 77 24 M32 25 C35 17.35 47 16 50 10 M77 24 C80 16.86 47 15.600000000000001 50 10",
+      "solved": [
+        "痴",
+        "贪",
+        "慢"
+      ],
+      "itinerary": [
+        "山腰古寺",
+        "避风檐",
+        "松下集",
+        "量高坪",
+        "山顶交界"
+      ]
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "input": "touch",
+      "checks": [
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格抚猫整玉和敲门同页",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "用签即扣",
+          "pass": true
+        },
+        {
+          "label": "证据错误可恢复",
+          "pass": true
+        },
+        {
+          "label": "证据错误可恢复",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 嗔",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "第一条路限制后续可走地点",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "升级持久生效",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 听雨亭",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 疑",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 听雨亭",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山顶交界",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "卷尾拾物可翻面",
+          "pass": true
+        },
+        {
+          "label": "重走保留山色而重置道具",
+          "pass": true
+        }
+      ],
+      "layout": "M50 95 C53 87.35 22 86 25 80 M50 95 C53 85.31 71 83.6 74 76 M25 80 C28 69.8 26 68 29 60 M25 80 C28 69.8 70 68 73 60 M74 76 C77 67.84 70 66.4 73 60 M29 60 C32 51.33 43 49.8 46 43 M73 60 C76 51.33 43 49.8 46 43 M46 43 C49 33.82 29 32.2 32 25 M46 43 C49 33.31 74 31.6 77 24 M32 25 C35 17.35 47 16 50 10 M77 24 C80 16.86 47 15.600000000000001 50 10",
+      "solved": [
+        "嗔",
+        "贪",
+        "疑"
+      ],
+      "itinerary": [
+        "落瓦巷",
+        "听雨亭",
+        "松下集",
+        "回身桥",
+        "山顶交界"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "input": "mouse",
+      "checks": [
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格抚猫整玉和敲门同页",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "用签即扣",
+          "pass": true
+        },
+        {
+          "label": "证据错误可恢复",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 嗔",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "第一条路限制后续可走地点",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "不足两墨不能改灯",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 听雨亭",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 疑",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 听雨亭",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山顶交界",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "卷尾拾物可翻面",
+          "pass": true
+        },
+        {
+          "label": "重走保留山色而重置道具",
+          "pass": true
+        }
+      ],
+      "layout": "M50 95 C53 87.35 28 86 31 80 M50 95 C53 86.84 74 85.4 77 79 M31 80 C34 70.82 20 69.2 23 62 M31 80 C34 70.82 67 69.2 70 62 M77 79 C80 70.33 67 68.8 70 62 M23 62 C26 52.82 24 51.2 27 44 M70 62 C73 52.82 24 51.2 27 44 M70 62 C73 51.8 70 50 73 42 M27 44 C30 34.82 42 33.2 45 26 M73 42 C76 33.84 42 32.4 45 26 M45 26 C48 17.84 47 16.4 50 10",
+      "solved": [
+        "嗔",
+        "痴",
+        "疑"
+      ],
+      "itinerary": [
+        "落瓦巷",
+        "听雨亭",
+        "山腰古寺",
+        "回身桥",
+        "山顶交界"
+      ]
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "input": "touch",
+      "checks": [
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "观众拥有空白物志",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格抚猫整玉和敲门同页",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "用签即扣",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "第一条路限制后续可走地点",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "借光到账",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "证据错误可恢复",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 嗔",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 避风檐",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 避风檐",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 山顶交界",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "卷尾拾物可翻面",
+          "pass": true
+        },
+        {
+          "label": "重走保留山色而重置道具",
+          "pass": true
+        },
+        {
+          "label": "访客不写本机玩家档",
+          "pass": true
+        },
+        {
+          "label": "交棒从新封面与空册开始",
+          "pass": true
+        }
+      ],
+      "layout": "M50 95 C53 86.84 27 85.4 30 79 M50 95 C53 86.84 67 85.4 70 79 M30 79 C33 69.82 19 68.2 22 61 M30 79 C33 70.33 64 68.8 67 62 M70 79 C73 70.33 64 68.8 67 62 M22 61 C25 50.8 40 49 43 41 M67 62 C70 51.29 40 49.4 43 41 M43 41 C46 33.35 21 32 24 26 M43 41 C46 33.35 74 32 77 26 M24 26 C27 17.84 47 16.4 50 10 M77 26 C80 17.84 47 16.4 50 10",
+      "solved": [
+        "贪",
+        "嗔",
+        "痴"
+      ],
+      "itinerary": [
+        "松下集",
+        "避风檐",
+        "落瓦巷",
+        "山腰古寺",
+        "山顶交界"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "input": "mouse",
+      "checks": [
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格抚猫整玉和敲门同页",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "用签即扣",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "第一条路限制后续可走地点",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "升级持久生效",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 疑",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 听雨亭",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山顶交界",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "卷尾拾物可翻面",
+          "pass": true
+        },
+        {
+          "label": "重走保留山色而重置道具",
+          "pass": true
+        }
+      ],
+      "layout": "M50 95 C53 85.82 21 84.2 24 77 M50 95 C53 86.84 73 85.4 76 79 M24 77 C27 68.33 30 66.8 33 60 M76 79 C79 69.31 30 67.6 33 60 M24 77 C27 68.33 70 66.8 73 60 M76 79 C79 69.31 70 67.6 73 60 M33 60 C36 51.33 26 49.8 29 43 M33 60 C36 50.31 71 48.6 74 41 M73 60 C76 50.31 71 48.6 74 41 M29 43 C32 34.84 42 33.4 45 27 M74 41 C77 33.86 42 32.6 45 27 M45 27 C48 18.33 47 16.8 50 10",
+      "solved": [
+        "痴",
+        "贪",
+        "疑"
+      ],
+      "itinerary": [
+        "山腰古寺",
+        "松下集",
+        "听雨亭",
+        "回身桥",
+        "山顶交界"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "event": "Network.loadingFailed",
+      "detail": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+      "event": "Network.loadingFailed",
+      "detail": "net::ERR_CONNECTION_CLOSED"
+    }
+  ],
+  "error": "Error: browser/network errors"
+}

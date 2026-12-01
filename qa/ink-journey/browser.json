@@ -1,0 +1,77 @@
+{
+  "url": "http://127.0.0.1:7391/art-reboot.html",
+  "devices": [
+    {
+      "width": 375,
+      "height": 812,
+      "input": "touch",
+      "checks": [
+        {
+          "label": "打开封面无主题音乐",
+          "pass": true
+        },
+        {
+          "label": "载入收藏入口",
+          "pass": true
+        },
+        {
+          "label": "旧版原地保留＋同版本存档去重",
+          "pass": true
+        },
+        {
+          "label": "手机卡框、内画与翻面按钮可见",
+          "pass": true
+        },
+        {
+          "label": "背面物记已展示",
+          "pass": true
+        },
+        {
+          "label": "开始后主题解码并循环",
+          "pass": true
+        },
+        {
+          "label": "开始后序章音效解码",
+          "pass": true
+        },
+        {
+          "label": "关闭音效保持音乐播放",
+          "pass": true
+        },
+        {
+          "label": "关闭音乐后可单开音效",
+          "pass": true
+        },
+        {
+          "label": "暂停停止乐声",
+          "pass": true
+        },
+        {
+          "label": "继续恢复乐声",
+          "pass": true
+        },
+        {
+          "label": "合玉单次曲实际解码",
+          "pass": true
+        },
+        {
+          "label": "退出回封面后停止，两首互斥",
+          "pass": true
+        },
+        {
+          "label": "刷新记住两项设置",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "problems": [],
+  "coda": {
+    "playing": true,
+    "hasSrc": true,
+    "name": "/assets/art-reboot/reunion-coda.flac",
+    "loop": false,
+    "t": 0.12631,
+    "d": 12.5
+  }
+}

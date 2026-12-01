@@ -1,0 +1,15 @@
+.first-gesture{display:flex;gap:9px;align-items:center;text-align:left;margin:6px 0;padding:6px 9px;border-inline-start:2px solid #507461;background:#e8eddd;color:#263d32;font-size:14px;line-height:1.5}
+.first-gesture img{width:38px;height:38px;object-fit:contain;flex:none}
+.yin-gesture{outline:2px dotted #486f58;outline-offset:-3px}
+.signed-target{outline:3px solid #a6582b!important;outline-offset:-3px;background-color:#f5db98!important;color:#2a3528!important}
+.puzzle-note.ink-hint{border-inline-start:3px solid #946d33;background:#f1e4bd;color:#343526;padding:7px 11px}
+.puzzle-head .bag-aim{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:.3em 0}
+.bag-aim span{border-bottom:1px dotted #89724e;font-size:13px;color:#5c4939}
+.bag-aim .kept{color:#356844;border-color:#507658}
+.bag-items button[data-fold]{border-style:dashed}
+.world-pair .place-before>img.fen-witness{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;filter:none}
+.fen-witness{animation:fen-in .52s ease-out both}
+@keyframes fen-in{from{clip-path:inset(0 98% 0 0);opacity:.35}to{clip-path:inset(0);opacity:1}}
+.fen-field-cut{display:none}
+@media(max-width:760px){.fen-field-cut{display:block;width:min(100%,360px);height:84px;margin:4px auto;object-fit:cover;object-position:center 55%;border:1px solid #c2b9a3}.first-gesture{font-size:13px}.first-gesture img{width:29px;height:29px}}
+@media(prefers-reduced-motion:reduce){.fen-witness{animation:none}}

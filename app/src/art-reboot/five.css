@@ -1,0 +1,40 @@
+/* Marks occupy the painted route, with a separate large hit target on paper. */
+.five-map .map-paint{aspect-ratio:1.38;overflow:hidden}
+.five-map .landmark{width:19%;transform:translate(-50%,-48%);line-height:1.05}
+.five-map .landmark img{height:clamp(20px,3.3vw,50px);width:72%;mix-blend-mode:multiply}
+.five-map .landmark span{padding:1px 7px;font-size:clamp(11px,1.05vw,16px);line-height:1.2}
+.five-map .landmark small{display:block;font-size:clamp(10px,.76vw,12px);font-weight:normal;letter-spacing:.05em;color:#573d2d}
+.five-map .distant{opacity:.79}
+.five-map .open-way{stroke:#9c412b;stroke-width:.8}
+.five-map .future-way{stroke:#4c5041;stroke-width:.45;opacity:.78}
+.five-map nav button{align-items:start;flex-direction:column;gap:3px}
+.five-map .map-start{top:93%}
+.map-key h1,.return-copy h1,.story-copy h1,.puzzle-head h2{font-family:"Kaiti SC","STKaiti","KaiTi",serif;letter-spacing:.05em;font-weight:650}
+.map-key,.story-copy{background-image:radial-gradient(ellipse at 0 100%,#a4ac8b39,transparent 56%),url('./grain.png')}
+.ask-slip,#mini .ask-slip{font:inherit;background:transparent;color:#78452e;border:0;border-bottom:1px dashed #8f7555;min-height:43px;padding:6px 3px;justify-self:start}
+.guidance .ask-slip{grid-column:2/-1;color:#e5cfa8}
+.ask-slip:disabled,.quiet:disabled{opacity:.54;cursor:default}
+#mini blockquote{font-size:clamp(19px,2vw,31px);color:#833d2b;margin:18px 0;padding-left:12px;border-left:3px solid #9f6b4d;line-height:1.5}
+.evidence-list,.proofs,.queue,.ground-tracks{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0;min-height:30px}
+#mini :is(.evidence-list,.proofs,.queue,.ground-tracks) button{background:linear-gradient(105deg,#d0c09a65,#d0c09a1a);border:0;border-bottom:1px solid #a79a7b;padding:9px 8px;font:inherit;min-height:42px}
+#mini .proofs button{color:#883c2c}
+.view-height{display:flex;align-items:center;gap:8px;font-size:15px;color:#635541}
+.view-height input{min-width:90px;flex:1;accent-color:#785239;min-height:42px}
+.ground-tracks em{font-style:normal;color:#6a634f}
+.height-scene .trial-portrait img{height:145%;top:auto;bottom:calc(var(--eye-level) * -0.45);transition:bottom .3s}
+.summit-pair{position:relative;min-height:420px;isolation:isolate;background:#e9e3d1 url('./grain.png');overflow:hidden}
+.summit-pair i{position:absolute;inset:0;background-size:contain;background-position:center;background-repeat:no-repeat;mix-blend-mode:multiply}
+.summit-pair i:first-child{clip-path:polygon(0 0,52% 0,47% 100%,0 100%);transform:translate(-2%,-6%);filter:grayscale(.8)}
+.summit-pair i+i{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%);transform:translate(2%,6%)}
+.summit-pair.step-1 i:first-child{transform:translate(-1%,-2%);filter:grayscale(.3)}.summit-pair.step-1 i+i{transform:translate(1%,2%)}
+.summit-pair.step-2 i{transform:none;filter:none}
+.peak-film{background:#e9e3d1}.peak-film img.story-art,.peak-film video.gate-film{object-fit:contain}
+.closing-line{font-family:Georgia,serif;font-style:italic;color:#82442c}
+@media(max-width:760px){.five-map .map-paint{aspect-ratio:1.08}.five-map .landmark img{height:23px}.five-map .map-key p{font-size:14px}.summit-pair{min-height:0;height:40svh}.guidance .ask-slip{grid-column:1/-1;color:#804e32}.height-scene .trial-portrait{height:28svh}}
+@media(prefers-reduced-motion:reduce){.height-scene .trial-portrait img{transition:none}}
+.traveller{position:absolute;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);mix-blend-mode:multiply;object-fit:contain;pointer-events:none;mask-image:radial-gradient(ellipse,#000 47%,transparent 75%)}
+.guidance .ask-slip{color:#70432c;flex-shrink:0}
+.evidence-mark{position:absolute;transform:rotate(-4deg);font:inherit;font-size:14px;background:#f3e9cbdf;color:#693722;border:0;border-bottom:2px solid #996549;padding:5px 9px;min-height:38px}
+.mark-0{left:18%;top:24%}.mark-1{left:55%;top:65%}.mark-2{right:8%;top:19%}
+@media(max-width:760px){.trial-portrait:has(.evidence-mark){min-height:210px}.mark-1{top:55%}}
+@media(prefers-reduced-motion:reduce){.falling{animation:none!important;top:40%}}

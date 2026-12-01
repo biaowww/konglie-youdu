@@ -1,0 +1,2634 @@
+{
+  "url": "https://biaowww.github.io/youdu-ink-preview/ink-journey/?v=0680ec6",
+  "devices": [
+    {
+      "mode": "wind",
+      "seed": 0,
+      "width": 1440,
+      "height": 900,
+      "input": "mouse",
+      "checks": [
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "序章封面静音",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开玩后四十八秒钢琴主题循环",
+          "pass": true
+        },
+        {
+          "label": "只关音乐",
+          "pass": true
+        },
+        {
+          "label": "打开手记时音乐暂停",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格抚猫整玉和敲门同页",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "可单独关拟音",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 0",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 1",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 2",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 3",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 4",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 5",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "守门小片已接",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .watch-response",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 0",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "山图灰阶并能看清游",
+          "pass": true
+        },
+        {
+          "label": "墨点山路与五种图例",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .shrine-response",
+          "pass": true
+        },
+        {
+          "label": "隐以手势引导首关",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "指到具体可操作位置",
+          "pass": true
+        },
+        {
+          "label": "用签即扣",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "收藏翻面",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 1",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "第一条路限制后续可走地点",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "交易风灯加两签",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 2",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "指到具体可操作位置",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 避风檐",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .watch-response",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 3",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺序矛盾获反馈",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 慢",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 4",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "合玉切换独立终曲",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "归途只留地点和镜次",
+          "pass": true
+        },
+        {
+          "label": "归途能停步",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "未集齐者一程一张卡",
+          "pass": true
+        },
+        {
+          "label": "卷尾能回封面、再攀或看归途",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "新攀登道具重置",
+          "pass": true
+        },
+        {
+          "label": "可结束本程并停在静音封面",
+          "pass": true
+        }
+      ],
+      "layout": "M44 94 Q54 82 49 70 Q48 68 36.48 66 M44 94 Q54 82 49 70 Q48 68 62.76 62 M36.48 66 C39.48 57.33 24.76 55.8 27.76 49 M36.48 66 C39.48 57.33 68.76 55.8 71.76 49 M62.76 62 C65.75999999999999 55.37 68.76 54.2 71.76 49 M27.76 49 C30.76 44.41 47.14 43.6 50.14 40 M71.76 49 C74.76 44.41 47.14 43.6 50.14 40 M50.14 40 C53.14 32.35 27.14 31 30.14 25 M50.14 40 C53.14 31.84 68.9 30.4 71.9 24 M30.14 25 C33.14 21.43 47 20.8 50 18 M71.9 24 C74.9 20.94 47 20.4 50 18",
+      "bag": "待收 · 渡的家书 3格待收 · 旧鱼铃 1格 / 布袋　3 / 4 / 晒谷的空袋 3格　↓",
+      "solved": [
+        "痴",
+        "贪",
+        "慢"
+      ],
+      "itinerary": [
+        "山腰古寺",
+        "避风檐",
+        "松下集",
+        "量高坪",
+        "山顶交界"
+      ],
+      "gainedInk": 5,
+      "cards": 1
+    },
+    {
+      "mode": "wick",
+      "seed": 0,
+      "width": 375,
+      "height": 812,
+      "input": "touch",
+      "checks": [
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "序章封面静音",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开玩后四十八秒钢琴主题循环",
+          "pass": true
+        },
+        {
+          "label": "只关音乐",
+          "pass": true
+        },
+        {
+          "label": "打开手记时音乐暂停",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格抚猫整玉和敲门同页",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "可单独关拟音",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 0",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 1",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 2",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 3",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 4",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 5",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "守门小片已接",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .watch-response",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 0",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "山图灰阶并能看清游",
+          "pass": true
+        },
+        {
+          "label": "墨点山路与五种图例",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .shrine-response",
+          "pass": true
+        },
+        {
+          "label": "隐以手势引导首关",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "指到具体可操作位置",
+          "pass": true
+        },
+        {
+          "label": "用签即扣",
+          "pass": true
+        },
+        {
+          "label": "证据错误可恢复",
+          "pass": true
+        },
+        {
+          "label": "证据错误可恢复",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 嗔",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "收藏翻面",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 1",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "第一条路限制后续可走地点",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "升级持久生效",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 2",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 听雨亭",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .watch-response",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 3",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 疑",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 4",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "合玉切换独立终曲",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "归途只留地点和镜次",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 听雨亭",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山顶交界",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "未集齐者一程一张卡",
+          "pass": true
+        },
+        {
+          "label": "卷尾能回封面、再攀或看归途",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "新攀登道具重置",
+          "pass": true
+        },
+        {
+          "label": "可结束本程并停在静音封面",
+          "pass": true
+        }
+      ],
+      "layout": "M44 94 Q54 82 49 70 Q48 68 36.48 66 M44 94 Q54 82 49 70 Q48 68 62.76 62 M36.48 66 C39.48 57.33 24.76 55.8 27.76 49 M36.48 66 C39.48 57.33 68.76 55.8 71.76 49 M62.76 62 C65.75999999999999 55.37 68.76 54.2 71.76 49 M27.76 49 C30.76 44.41 47.14 43.6 50.14 40 M71.76 49 C74.76 44.41 47.14 43.6 50.14 40 M50.14 40 C53.14 32.35 27.14 31 30.14 25 M50.14 40 C53.14 31.84 68.9 30.4 71.9 24 M30.14 25 C33.14 21.43 47 20.8 50 18 M71.9 24 C74.9 20.94 47 20.4 50 18",
+      "bag": "待收 · 渡的家书 1格待收 · 旧鱼铃 3格 / 布袋　4 / 6 / 冬天的厚被 4格　↓",
+      "solved": [
+        "嗔",
+        "贪",
+        "疑"
+      ],
+      "itinerary": [
+        "落瓦巷",
+        "听雨亭",
+        "松下集",
+        "回身桥",
+        "山顶交界"
+      ],
+      "gainedInk": 4,
+      "cards": 1
+    },
+    {
+      "mode": "slip",
+      "seed": 5,
+      "width": 1440,
+      "height": 900,
+      "input": "mouse",
+      "checks": [
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "序章封面静音",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开玩后四十八秒钢琴主题循环",
+          "pass": true
+        },
+        {
+          "label": "只关音乐",
+          "pass": true
+        },
+        {
+          "label": "打开手记时音乐暂停",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格抚猫整玉和敲门同页",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "可单独关拟音",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 0",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 1",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 2",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 3",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 4",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 5",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "守门小片已接",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .watch-response",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 0",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "山图灰阶并能看清游",
+          "pass": true
+        },
+        {
+          "label": "墨点山路与五种图例",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .shrine-response",
+          "pass": true
+        },
+        {
+          "label": "隐以手势引导首关",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "指到具体可操作位置",
+          "pass": true
+        },
+        {
+          "label": "用签即扣",
+          "pass": true
+        },
+        {
+          "label": "证据错误可恢复",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 嗔",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "收藏翻面",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 1",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "第一条路限制后续可走地点",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "不足两墨不能改灯",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 2",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "指到具体可操作位置",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 听雨亭",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .watch-response",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 3",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 疑",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 4",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "合玉切换独立终曲",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "归途只留地点和镜次",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 听雨亭",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山顶交界",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "未集齐者一程一张卡",
+          "pass": true
+        },
+        {
+          "label": "卷尾能回封面、再攀或看归途",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "新攀登道具重置",
+          "pass": true
+        },
+        {
+          "label": "可结束本程并停在静音封面",
+          "pass": true
+        }
+      ],
+      "layout": "M44 94 Q54 82 49 70 Q48 68 38.76 66 M44 94 Q54 82 49 70 Q48 68 63.9 65 M38.76 66 C41.76 58.35 22.48 57 25.48 51 M38.76 66 C41.76 58.35 67.62 57 70.62 51 M63.9 65 C66.9 57.86 67.62 56.6 70.62 51 M25.48 51 C28.48 44.88 25.24 43.8 28.24 39 M70.62 51 C73.62 44.88 25.24 43.8 28.24 39 M70.62 51 C73.62 43.86 67.38 42.6 70.38 37 M28.24 39 C31.24 33.39 32.86 32.4 35.86 28 M70.38 37 C73.38 32.41 32.86 31.6 35.86 28 M35.86 28 C38.86 22.9 47 22 50 18",
+      "solved": [
+        "嗔",
+        "痴",
+        "疑"
+      ],
+      "itinerary": [
+        "落瓦巷",
+        "听雨亭",
+        "山腰古寺",
+        "回身桥",
+        "山顶交界"
+      ],
+      "gainedInk": 3,
+      "cards": 1
+    },
+    {
+      "mode": "borrow",
+      "seed": 8,
+      "width": 375,
+      "height": 812,
+      "input": "touch",
+      "checks": [
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "序章封面静音",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "观众拥有空白物志",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开玩后四十八秒钢琴主题循环",
+          "pass": true
+        },
+        {
+          "label": "只关音乐",
+          "pass": true
+        },
+        {
+          "label": "打开手记时音乐暂停",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格抚猫整玉和敲门同页",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "可单独关拟音",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 0",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 1",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 2",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 3",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 4",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 5",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "守门小片已接",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .watch-response",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 0",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "山图灰阶并能看清游",
+          "pass": true
+        },
+        {
+          "label": "墨点山路与五种图例",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .shrine-response",
+          "pass": true
+        },
+        {
+          "label": "隐以手势引导首关",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "指到具体可操作位置",
+          "pass": true
+        },
+        {
+          "label": "用签即扣",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "收藏翻面",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 1",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "第一条路限制后续可走地点",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "借光到账",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 2",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "指到具体可操作位置",
+          "pass": true
+        },
+        {
+          "label": "证据错误可恢复",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 嗔",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 避风檐",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .watch-response",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 3",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 4",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "合玉切换独立终曲",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "归途只留地点和镜次",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 避风檐",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 山顶交界",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "未集齐者一程一张卡",
+          "pass": true
+        },
+        {
+          "label": "卷尾能回封面、再攀或看归途",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "新攀登道具重置",
+          "pass": true
+        },
+        {
+          "label": "访客不写本机玩家档",
+          "pass": true
+        },
+        {
+          "label": "交棒从新封面与空册开始",
+          "pass": true
+        }
+      ],
+      "layout": "M44 94 Q54 82 49 70 Q48 68 38.38 65 M44 94 Q54 82 49 70 Q48 68 61.24 65 M38.38 65 C41.38 57.35 22.1 56 25.1 50 M38.38 65 C41.38 57.86 66.48 56.6 69.48 51 M61.24 65 C64.24000000000001 57.86 66.48 56.6 69.48 51 M25.1 50 C28.1 43.88 46 42.8 49 38 M69.48 51 C72.48 44.37 46 43.2 49 38 M49 38 C52 31.88 24.1 30.8 27.1 26 M49 38 C52 31.88 68.9 30.8 71.9 26 M27.1 26 C30.1 21.92 47 21.2 50 18 M71.9 26 C74.9 21.92 47 21.2 50 18",
+      "bag": "待收 · 渡的家书 2格待收 · 旧鱼铃 1格 / 布袋　3 / 4 / 补过的布卷 3格　↓",
+      "solved": [
+        "贪",
+        "嗔",
+        "痴"
+      ],
+      "itinerary": [
+        "松下集",
+        "避风檐",
+        "落瓦巷",
+        "山腰古寺",
+        "山顶交界"
+      ],
+      "gainedInk": 3,
+      "cards": 1
+    },
+    {
+      "mode": "late",
+      "seed": 6,
+      "width": 1440,
+      "height": 900,
+      "input": "mouse",
+      "checks": [
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "序章封面静音",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开玩后四十八秒钢琴主题循环",
+          "pass": true
+        },
+        {
+          "label": "只关音乐",
+          "pass": true
+        },
+        {
+          "label": "打开手记时音乐暂停",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格抚猫整玉和敲门同页",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "可单独关拟音",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 0",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 1",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 2",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 3",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 4",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 5",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "守门小片已接",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .watch-response",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 0",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "山图灰阶并能看清游",
+          "pass": true
+        },
+        {
+          "label": "墨点山路与五种图例",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .shrine-response",
+          "pass": true
+        },
+        {
+          "label": "隐以手势引导首关",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "指到具体可操作位置",
+          "pass": true
+        },
+        {
+          "label": "用签即扣",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "收藏翻面",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 1",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "第一条路限制后续可走地点",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "关卡专属结果画",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .watch-response",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 2",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "升级持久生效",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 3",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里采用独立画面",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡绘景",
+          "pass": true
+        },
+        {
+          "label": "只在谜题里用签",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "后程难度兑现",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 疑",
+          "pass": true
+        },
+        {
+          "label": "结算镜头与线索不同",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .outcome",
+          "pass": true
+        },
+        {
+          "label": "墨钱按实际难度发放",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 4",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "合玉切换独立终曲",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "归途只留地点和镜次",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "未集齐者一程一张卡",
+          "pass": true
+        },
+        {
+          "label": "卷尾能回封面、再攀或看归途",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "新攀登道具重置",
+          "pass": true
+        },
+        {
+          "label": "可结束本程并停在静音封面",
+          "pass": true
+        }
+      ],
+      "layout": "M44 94 Q54 82 49 70 Q48 68 36.1 63 M44 94 Q54 82 49 70 Q48 68 63.52 65 M36.1 63 C39.1 56.37 27.52 55.2 30.52 50 M63.52 65 C66.52000000000001 57.35 27.52 56 30.52 50 M36.1 63 C39.1 56.37 67.38 55.2 70.38 50 M63.52 65 C66.52000000000001 57.35 67.38 56 70.38 50 M30.52 50 C33.519999999999996 46.43 24.76 45.8 27.76 43 M30.52 50 C33.519999999999996 45.41 69.14 44.6 72.14 41 M70.38 50 C73.38 45.41 69.14 44.6 72.14 41 M27.76 43 C30.76 35.86 32.86 34.6 35.86 29 M72.14 41 C75.14 34.88 32.86 33.8 35.86 29 M35.86 29 C38.86 23.39 47 22.4 50 18",
+      "bag": "待收 · 渡的家书 3格待收 · 旧鱼铃 2格 / 布袋　4 / 7 / 成串的铜钱 4格　↓",
+      "solved": [
+        "痴",
+        "贪",
+        "疑"
+      ],
+      "itinerary": [
+        "山腰古寺",
+        "松下集",
+        "听雨亭",
+        "回身桥",
+        "山顶交界"
+      ],
+      "gainedInk": 3,
+      "cards": 1
+    }
+  ],
+  "problems": []
+}

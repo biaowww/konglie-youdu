@@ -1,6 +1,27 @@
 # 公开发布记录
 
-## 当前可玩入口
+**11 月 29 日接手入口**　请取 feature/mountain-pass，先阅读 docs/MOUNTAIN_PASS.md，再读下方 11 月 28 日以前的开发要求和资产路径。新试玩 https://biaowww.github.io/youdu-ink-preview/mountain-pass/?v=60507bc 。源码包《空裂游渡-横屏山径-源码与验收.zip》。请优先评审忿阻路的实际后果，用落瓦巷试跑「引子 → 选择 → 解谜 → 结果」。这两项目前是融合规划。
+
+**11 月 28 日现行基线**　[本机玩家](https://biaowww.github.io/youdu-ink-preview/ink-journey/?v=0680ec6) · [独立访客](https://biaowww.github.io/youdu-ink-preview/ink-journey/?seat=guest&v=0680ec6)。源分支 `feature/ink-journey`，静态部署 `0680ec6`。下面的旧版试玩、掉率和音乐开关仅供回溯；本版以《山色归途》验收记录为准。 [本轮验收、素材与限制](INK_JOURNEY.md)。
+
+## V1 GitHub Pages · 当前主入口
+
+**https://biaowww.github.io/konglie-youdu/**
+
+- 仓库：`https://github.com/biaowww/konglie-youdu`（public）。
+- V1 源分支：`v1-playable`；首个提交：`fd4d5d8`。
+- 发布：GitHub Actions `Deploy Youdu to GitHub Pages`，构建目录 `app/dist`。
+- Pages 环境允许 `main` 与 `v1-playable`；远端 `main` 的历史敏感文件已单独清理，未强推或覆盖其历史。
+- 匿名桌面全流程与 375px 触摸验收通过，控制台错误 0、失败资源 0。
+
+## V1 更新方式
+
+1. 修改后运行 `npm run build`、`npm run lint`、桌面与移动验收。
+2. 推送 `v1-playable`，由 GitHub Actions 构建并发布精确静态产物。
+3. 检查 workflow 成功后，再在公开 URL 重跑关键路径与完整通关。
+4. 发布记录更新本文件，验收结果更新 `docs/QA.md`。
+
+## 旧版 kimi.link 临时入口
 
 **https://konglie-youdu.ok.kimi.link**
 
@@ -19,7 +40,7 @@
   `4ac874b2c928f9d4e9fa68e5ef861b8f57b864ebfed3e2682a44dbf763dff222`。
 - 在公开 URL 上完成五关、卡牌翻面、复色地图与三次触碰结局；控制台错误与失败资源均为 0。
 
-## 更新方式
+## 旧版 kimi.link 更新方式
 
 1. 修改源码并重新跑 `npm run build`、`npm run lint`、桌面与移动验收。
 2. 从 `app/dist/` 内容重新打包，不包含 `assets/manifest.json`（其中保留本机源路径，仅供内部追溯）。
@@ -28,3 +49,23 @@
 5. 回读状态、版本和可见性，并在公开 URL 重跑关键路径。
 
 不要公开发布源目录、node_modules、QA 浏览器 profile、本机密钥或原始 Drive 文件路径。
+
+## Codex 独立预览 · 五结山图
+
+公开地址为 [五结山图](https://biaowww.github.io/youdu-ink-preview/five-knots/?v=1e2dd19)。本次静态发布提交 `1e2dd19` 在独立站点仓库 `biaowww/youdu-ink-preview`，新增目录 `five-knots/`。上一版在 [复色归途](https://biaowww.github.io/youdu-ink-preview/returning-colours/)。
+
+源分支 `feature/five-knots`，基线 `feature/returning-colours` 的 `f74309b`。从 app 构建后可在仓库根用 `python3 tools/package_five_knots.py <新目录>` 重建同样的静态发布布局。Kimi 和 Claude 的历史依据、验收口径与本轮创作提案见同目录 FUSION_HANDOFF.md。
+
+## 澳门展演版
+
+公开展场入口为 [澳门访客](https://biaowww.github.io/youdu-ink-preview/doorway/?seat=guest&v=fdd7a77)。本机玩家去掉 seat 参数。构建提交 fdd7a77 只新增 doorway/。源分支 feature/doorway。交接与工作顺序见 [展演版规划](EXHIBITION_HANDOFF.md)。
+
+
+## 分镜物料版
+
+[普通玩家](https://biaowww.github.io/youdu-ink-preview/afterimages/?v=2fcd4e7) · [展场访客](https://biaowww.github.io/youdu-ink-preview/afterimages/?seat=guest&v=2fcd4e7)。静态提交 2fcd4e7，目录 afterimages/，源码分支 feature/afterimages。此前五个入口可直接访问。公开仓为静态发布仓。完整可构建源码用本机源分支或交接包内 app 目录。
+
+
+## 墨点山路评审版
+
+新增墨点底图、原画卡框、猫头标志、三段关卡短片和可循环主题曲。入口及逐项用途见[交接前评审稿](DOTTED_TRAIL.md)。

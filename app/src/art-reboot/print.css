@@ -1,0 +1,33 @@
+:root{--paper-white:#f1e6ca;--soot:#273c31;--clay:#93482d}
+.primary{isolation:isolate;position:relative;background:#27493a url('./grain.png');border:0;box-shadow:none;border-radius:48% 3% 6% 4% / 4% 12% 13% 7%}
+.primary:after,.album-tab:after{content:"";position:absolute;height:2px;bottom:4px;left:7%;right:9%;background:linear-gradient(93deg,transparent,#d0bd8790 10%,#d0bd8750 70%,transparent);transform:rotate(-.6deg);pointer-events:none}
+.tools button{border:0;border-bottom:1px dashed #a2a78a}.tools #sound:before{content:"";display:inline-block;margin-right:7px;width:15px;height:8px;background:radial-gradient(circle at 12% 64%,#a5b8a4 1px,transparent 2px),radial-gradient(circle at 44% 47%,#acb5a4 1.5px,transparent 2px),radial-gradient(circle at 82% 35%,#c4cbb3 2px,transparent 3px)}.tools #sound[aria-pressed=true]:before{filter:brightness(1.6)}
+.guidance,.map-key,.story-copy{background-image:url('./sprig.svg'),url('./grain.png');background-size:45px 45px,auto;background-repeat:no-repeat,repeat;background-position:top left,center}
+.map-key nav button,.catch-actions button,.directions button{border-radius:2% 6% 3% 7% / 8% 5% 11% 6%}
+.map-key nav button{background:linear-gradient(94deg,#b59e6924,#b59e690b 80%,transparent);border-bottom:1px dashed #a99872}
+.map-paint .open-way{animation:walk-ink 2.4s linear 3}@keyframes walk-ink{to{stroke-dashoffset:-5.8}}
+.map-paint .ready img{animation:land-ink .65s ease-out}@keyframes land-ink{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+.album-tab,.return-index,.cabinet button,.reward-slip{font:inherit;color:inherit;cursor:pointer}
+.album-tab,.return-index{position:relative;background:none;border:0;border-bottom:1px dashed #a89775;padding:9px 3px;color:#725432;min-height:42px}.album-tab{margin-top:12px}
+.reward-slip{display:flex;align-items:center;gap:14px;max-width:340px;width:100%;border:0;background:linear-gradient(97deg,#d9cba7,#efe4ca 72%,#e8dac1);border-left:3px solid #9b6540;box-shadow:1px 2px 0 #8d806144;text-align:left;padding:6px 12px;margin:12px 0 16px;transform:rotate(-.6deg);color:#3c4235}
+.reward-slip img{width:48px;height:48px;object-fit:cover;mix-blend-mode:multiply}.vista .reward-slip img{position:static}.reward-slip span{display:grid;gap:2px}.reward-slip small,.cab-head small,.card-face small{font-size:11px;letter-spacing:.22em;color:#805638}.reward-slip em{font-size:12px;font-style:normal;margin-left:auto}
+.cabinet{width:min(680px,93vw);max-height:90svh;border:1px solid #a08f6e;padding:clamp(16px,3vw,32px);background:#eee4ca url('./grain.png');color:#354235;box-shadow:0 20px 60px #06100cc0}
+.cabinet::backdrop{background:#102119cc;backdrop-filter:blur(3px)}.cab-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #9d9270;padding-bottom:10px}.cab-head h2{margin:0;font-size:clamp(25px,4vw,38px);letter-spacing:.15em}.cab-head button{border:0;background:none;min-height:42px}
+.cab-caption{font-size:14px;line-height:1.6;color:#655c48}.specimens{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.specimen{background:#e7d7b6 url('./grain.png');border:1px solid #b2a383;padding:5px;display:grid;place-items:center;align-content:center;gap:6px;aspect-ratio:4/4.5;min-width:0}.specimen img{width:89%;aspect-ratio:1;object-fit:cover;mix-blend-mode:multiply}.specimen b{font-size:15px}.unopened{background:none;border:1px dashed #baaf92;color:#837a65;text-align:center}.unopened span{font-size:27px}.unopened small{font-size:12px}
+.card-view{display:grid;place-items:center;perspective:1000px;margin:16px 0 5px}
+.folio-card{border:0;background:none;padding:0;width:min(300px,67vw,47svh);aspect-ratio: .72;position:relative;transform-style:preserve-3d;transition:transform .48s ease-in-out;box-shadow:2px 4px 12px #473a262b}
+.folio-card.turned{transform:rotateY(180deg)}.card-face{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#efe1c4 url('./grain.png');border:1px solid #a99b7a;isolation:isolate;padding:9%;color:#374537}
+.card-face:before,.card-face:after{content:"";position:absolute;inset:5px;pointer-events:none;background:url('./sprig.svg') top left/26% auto no-repeat,url('./sprig.svg') bottom right/0 no-repeat;z-index:1}.card-face:after{transform:rotate(180deg)}
+.card-face img{width:95%;height:59%;object-fit:contain;mix-blend-mode:multiply}.card-face>b{font-size:clamp(20px,2.8vw,30px);font-weight:600;letter-spacing:.14em}.card-face em{font-size:12px;font-style:normal;color:#795e41}
+.verso{transform:rotateY(180deg);background-color:#e8ddc1;gap:11px}.verso>i{font-size:15px;font-style:normal;color:var(--clay)}.verso>span{font-size:clamp(14px,1.2vw,17px);line-height:1.8;text-align:left;text-wrap:pretty}.return-index{display:block;margin:auto}
+.panel-window .gate-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.reading .gate-film.playing{opacity:1}
+.replay-wind{position:absolute;right:5px;top:5px;z-index:2;color:#f7efd7;background:#293d32df;border:0;min-height:32px;padding:3px 8px;font-size:12px}.replay-wind[hidden]{display:none}
+@media(max-width:600px){.specimens{gap:7px;grid-template-columns:repeat(2,1fr)}.specimen{aspect-ratio:1.25}.specimen img{width:55%}.map-key,.story-copy{background-size:28px 28px,auto}.card-face img{height:55%}.card-face small{font-size:10px}.reward-slip{margin-block:8px 12px}}
+@media(prefers-reduced-motion:reduce){.map-paint .open-way,.map-paint .ready img{animation:none}.folio-card{transition:none}}
+/* Let the specimen's painted paper dissolve into the card stock. */
+.card-face img,.specimen img{mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent),linear-gradient(0deg,transparent,#000 10% 90%,transparent);mask-composite:intersect}
+.pigment-drift{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pigment-drift i{position:absolute;width:4px;height:6px;border-radius:64% 30% 56% 24%;background:#788c75;opacity:0;animation:lift-pigment 2.7s var(--delay) ease-out 2}
+.pigment-drift i:nth-child(3n){background:#a66d4d;width:7px;height:4px}.pigment-drift i:nth-child(3n + 1){background:#b8a375;width:3px}
+@keyframes lift-pigment{15%{opacity:.8}75%{opacity:.5}to{transform:translate(17px,-29px) rotate(49deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pigment-drift{display:none}}

@@ -1,0 +1,19 @@
+{
+  "scenarios": 21,
+  "conditions": [
+    "pre-clear chance flunks",
+    "one guaranteed on third",
+    "preferred site pool",
+    "missing from other sites",
+    "no duplicate when collection complete",
+    "guest isolation"
+  ],
+  "seeds": 500,
+  "completeClimbs": 4500,
+  "firstSecondThird": [
+    925,
+    752,
+    2323
+  ],
+  "persistedAcrossReloads": true
+}

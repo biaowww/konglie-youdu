@@ -1,0 +1,139 @@
+{
+  "climb-piano.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 2,
+    "duration": "48.000000",
+    "max_dBFS": -1.58,
+    "rms_dBFS": -13.82,
+    "loopSeam": 0.0
+  },
+  "reunion-coda.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 2,
+    "duration": "12.500000",
+    "max_dBFS": -1.58,
+    "rms_dBFS": -13.34
+  },
+  "cue-found.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "1.609969",
+    "max_dBFS": -7.25,
+    "rms_dBFS": -22.92
+  },
+  "cue-hint.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "1.480000",
+    "max_dBFS": -5.51,
+    "rms_dBFS": -26.02
+  },
+  "cue-incorrect.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "1.270000",
+    "max_dBFS": -4.02,
+    "rms_dBFS": -28.79
+  },
+  "cue-ink.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "1.549969",
+    "max_dBFS": -6.44,
+    "rms_dBFS": -24.19
+  },
+  "cue-jade.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "1.319969",
+    "max_dBFS": -6.52,
+    "rms_dBFS": -22.78
+  },
+  "cue-slide.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "1.420000",
+    "max_dBFS": -7.4,
+    "rms_dBFS": -28.14
+  },
+  "cue-solve.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "1.640000",
+    "max_dBFS": -6.56,
+    "rms_dBFS": -22.56
+  },
+  "cue-step.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "1.339969",
+    "max_dBFS": -3.16,
+    "rms_dBFS": -26.27
+  },
+  "cue-turn.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "1.509969",
+    "max_dBFS": -7.74,
+    "rms_dBFS": -29.39
+  },
+  "folio-0.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "2.000000",
+    "max_dBFS": -1.3,
+    "rms_dBFS": -25.49
+  },
+  "folio-1.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "2.000000",
+    "max_dBFS": -3.11,
+    "rms_dBFS": -28.59
+  },
+  "folio-2.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "2.000000",
+    "max_dBFS": -5.0,
+    "rms_dBFS": -22.66
+  },
+  "folio-3.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "2.000000",
+    "max_dBFS": -9.94,
+    "rms_dBFS": -28.44
+  },
+  "folio-4.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "2.000000",
+    "max_dBFS": -11.66,
+    "rms_dBFS": -35.19
+  },
+  "folio-5.flac": {
+    "codec_name": "flac",
+    "sample_rate": "32000",
+    "channels": 1,
+    "duration": "2.000000",
+    "max_dBFS": -3.46,
+    "rms_dBFS": -27.12
+  }
+}

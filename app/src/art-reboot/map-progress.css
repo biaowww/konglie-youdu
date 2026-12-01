@@ -1,0 +1,71 @@
+/* The wash is confined to solved stretches. A harder knot opens a wider patch of paper. */
+.atlas.five-map .map-paint > .mountains {filter:grayscale(1)}
+.five-map .map-paint .traveller {
+  position:absolute;
+  width:clamp(39px,7.3%,65px);
+  aspect-ratio:166 / 158;
+  transform:translate(-50%,-100%);
+  z-index:3;
+  isolation:isolate;
+  mask:none;
+  mix-blend-mode:normal;
+  pointer-events:none;
+}
+.traveller svg {width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px #fff7e6)}
+.traveller:after {
+  content:'';position:absolute;bottom:-1px;left:35%;width:30%;height:4px;
+  border-radius:50%;background:#382f27;opacity:.48;z-index:-1;
+}
+.map-paint[data-walking] .traveller svg {animation:map-step .19s ease-in-out 3}
+@keyframes map-step {50% {transform:translateY(-3px) rotate(-4deg)}}
+.pigment-gauge {display:flex;align-items:center;gap:12px;margin:14px 0 4px;color:#394b46;font-size:14px}
+.pigment-marks {display:flex;align-items:center;gap:5px}
+.pigment-marks i {
+  display:block;width:15px;height:9px;transform:rotate(-18deg);
+  border-radius:69% 41% 60% 42%;border:1px solid #a09a88;background:#d4d1c7;
+}
+.pigment-marks .filled {border-color:#667e77;background:#467c75}
+.pigment-marks i:nth-child(2n).filled {background:#668b7f}
+.pigment-marks i.new-ink {animation:ink-earned .9s ease-out both}
+@keyframes ink-earned {from{transform:scale(.28) rotate(-22deg);opacity:.15}}
+.five-map .map-count {margin-top:.35em}
+.cross-leaf .clue-cut img,.world-pair .trial-portrait img,#field .plate:not(.fen-plate) {filter:grayscale(1)}
+.cross-leaf .pigment-drift {display:none}
+.outcome .story-art,.outcome video {animation:chapter-wash 1.7s ease-out both}
+@keyframes chapter-wash {from{filter:grayscale(1)}to{filter:grayscale(0)}}
+.shrine-response {
+  position:absolute;right:3%;bottom:4%;width:clamp(115px,28%,250px);
+  aspect-ratio:1.67;background:#c8c1ad;isolation:isolate;z-index:2;
+  border:3px solid #e8e0c9;box-shadow:0 1px 4px #2225;transform:rotate(-2deg);
+}
+.shrine-response .gate-film,.watch-response .gate-film {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.shrine-response .gate-film {filter:grayscale(.85)}
+.watch-response {position:absolute;inset:0}
+.watch-response .gate-film {opacity:0}
+.watch-response .gate-film.playing {opacity:1}
+.shrine-response .replay-wind {right:1px;top:auto;bottom:1px;font-size:12px}
+.homeward.return-film {
+  display:block;position:relative;overflow:hidden;isolation:isolate;
+  min-height:0;background:#262c28;
+}
+.return-film .return-view {height:min(69svh,670px);min-height:240px;background:#272c27}
+.return-film .return-view img {height:100%;width:100%;object-fit:contain}
+.return-film .return-copy {
+  position:absolute;left:3%;bottom:1rem;padding:3px 8px;
+  background:#eee6d8eb;color:#3e4136;display:flex;align-items:baseline;gap:8px;
+}
+.return-film .return-copy h1 {margin:0;font:500 clamp(17px,2.1vw,26px)/1.3 "Kaiti SC","Songti SC",serif}
+.return-film .return-copy small {font-size:11px;color:#514a40;letter-spacing:0}
+.return-film .turn-acts {position:absolute;right:3%;top:2%;margin:0;gap:6px}
+.return-film .turn-acts button {
+  color:#f9f3e7;background:#26372ee8;border:0;padding:4px 9px;min-height:35px;
+  text-decoration:none;font-size:13px;
+}
+@media(max-width:760px){
+  .return-film .return-view {height:min(62svh,540px);min-height:250px}
+  .pigment-gauge {margin-block:8px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .map-paint[data-walking] .traveller svg,.pigment-marks i.new-ink,.outcome .story-art,.outcome video {animation:none}
+}
+.shrine-response .shrine-still{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(.85)}

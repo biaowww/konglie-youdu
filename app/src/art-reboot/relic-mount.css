@@ -1,0 +1,29 @@
+.cabinet .card-face{
+  border:1px solid #756a48;border-radius:9px;
+  background:radial-gradient(ellipse at 45% 20%,#4f6761,#283e39 75%,#1d302b);
+  color:#f4ead0;isolation:isolate;overflow:hidden;
+  box-shadow:inset 0 0 0 3px #2d3a32,inset 0 0 0 4px #a2986e,inset 0 0 0 6px #26372f;
+  padding:16% 13%;
+}
+.cabinet .card-face::before{
+  content:'';position:absolute;inset:-5.5% -10%;z-index:-1;pointer-events:none;
+  background:linear-gradient(145deg,#e2cd89 4%,#a18d61 41%,#c6b07d 70%,#94805d 94%);
+  mask:var(--mount) center/100% 100% no-repeat;
+}
+.cabinet .card-face::after{
+  content:'';position:absolute;inset:8px;z-index:-1;opacity:.15;
+  background:repeating-linear-gradient(41deg,transparent 0 3px,#a8b5a8a1 3.5px 4px);
+}
+.cabinet .recto>img{
+  width:92%;height:52%;padding:0;object-fit:contain;mix-blend-mode:normal;
+  mask-image:radial-gradient(ellipse closest-side,#000 68%,#000e 80%,transparent 100%);
+}
+.cabinet .recto small,.cabinet .verso small{color:#e4d2a2;letter-spacing:.12em}
+.cabinet .card-face em{color:#e9d9b8}
+.cabinet .verso{background:linear-gradient(145deg,#41494c,#293538 69%,#202b2c)}
+.cabinet .verso::before{opacity:.55}
+.cabinet .verso>i{color:#e7c88b}
+.cabinet .verso>span{line-height:1.62;text-shadow:0 1px #162622}
+.cabinet .folio-card{border-radius:10px;box-shadow:1px 3px 2px #45453375,3px 9px 20px #25332c4d}
+/* Print the scanned pigment as pale ink on the dark cloth face. */
+.cabinet .recto>img{mix-blend-mode:screen;filter:invert(1) sepia(.65) saturate(.8);mask-image:radial-gradient(ellipse closest-side,#000 78%,transparent)}

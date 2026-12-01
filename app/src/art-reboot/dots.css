@@ -1,0 +1,15 @@
+.five-map .mountains{filter:none}
+.five-map .landmark{width:46px;height:46px;min-height:44px;justify-content:center;transform:translate(-50%,-50%);color:#293c40}
+.trail-mark,.dot-legend svg{width:32px;height:32px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.trail-mark{filter:drop-shadow(0 0 3px #fffcef);background:radial-gradient(ellipse,#f3f0e3 40%,#eee9dcb0 60%,transparent 72%);transform:rotate(-5deg)}
+.five-map .landmark.ready{color:#81391e}.five-map .landmark.ready:before{display:none}
+.five-map .landmark.ready .trail-mark{width:41px;height:41px}.five-map .landmark.done{color:#306657}
+.dot-legend{display:flex;flex-wrap:wrap;gap:5px 12px;color:#434e4b}.dot-legend span{display:flex;align-items:center;font-size:13px}.dot-legend svg{width:21px;height:21px}
+.five-map .future-way{stroke:#575a50;stroke-width:.46;stroke-dasharray:.45 1.1;opacity:.79}.five-map .open-way{stroke:#964627;stroke-width:.85;stroke-dasharray:.85 .8}
+.cabinet .album-cover{display:flex;align-items:center;gap:16px;margin:10px 0}.album-cover img{width:64px;height:91px;object-fit:contain}
+.card-face{background:#e5e4e9 var(--frame) center/100% 100% no-repeat;padding:17% 16%;gap:4px;border:0}
+.card-face:before,.card-face:after{content:none}.verso>span{font-size:clamp(12px,2.8vw,15px);line-height:1.58}
+.card-face img{width:95%;height:54%}.card-face>b{font-size:clamp(17px,2.1vw,24px)}.card-face small{letter-spacing:.08em}
+.five-map .future-way{stroke:#53594e;stroke-width:.54;stroke-dasharray:1.5 1;opacity:.84}
+.brand .brand-cat{width:26px;height:24px;object-fit:contain}
+@media(max-width:480px){#game>header{gap:4px}.brand{gap:4px}.brand strong{font-size:16px;white-space:nowrap;letter-spacing:.02em}.brand .brand-cat{width:19px;height:21px}.tools{gap:3px}.tools button{font-size:13px;padding-inline:4px;white-space:nowrap}}

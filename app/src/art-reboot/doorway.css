@@ -1,0 +1,38 @@
+@font-face{font-family:山中字;src:url('/assets/art-reboot/ink-headings.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+.door-cover{min-height:min(70svh,720px);position:relative;isolation:isolate;display:grid;grid-template-columns:1.5fr 1fr;background:#eee6d5 url('./grain.png');overflow:hidden}
+.door-cover>img{width:100%;height:100%;min-height:360px;object-fit:cover;mix-blend-mode:multiply;mask-image:linear-gradient(94deg,#000 85%,transparent)}
+.cover-copy{align-self:center;padding:clamp(18px,4vw,62px);color:#313d32}
+.cover-copy h1,.map-key h1,.story-copy h1,.return-copy h1,.fieldbook h2,.folio-head b,.bank{font-family:山中字,"Kaiti SC",serif;font-weight:400}
+.cover-copy h1{font-size:clamp(48px,6.4vw,94px);line-height:1.04;margin:12px 0;transform:rotate(-3deg);transform-origin:left}
+.cover-copy small,.fieldbook small{color:#77583c}
+.cover-copy p{line-height:1.85}.cover-copy .album-tab{display:block}
+.caption-role{display:block;font-size:.85em;letter-spacing:.07em}
+.unopened .faint-print{height:48%;width:85%;object-fit:contain;filter:grayscale(1) contrast(.7);opacity:.34;mix-blend-mode:multiply}
+.fieldbook{width:min(520px,94vw);max-height:87svh;overflow-y:auto;background:#eee6d3 url('./grain.png');color:#2d392f;border:0;border-left:4px solid #934c32;padding:clamp(16px,3vw,32px);box-shadow:0 14px 50px #09181266}
+.fieldbook::backdrop{background:#14251bd4}.fieldbook header{display:flex;justify-content:space-between;align-items:center;padding:0;background:none;color:inherit;border-bottom:1px solid #b6a583}
+.fieldbook h2{font-size:38px;line-height:1.1;margin:0 0 10px}.fieldbook p,.fieldbook dd{line-height:1.75}
+.fieldbook button{color:#463e30;background:transparent;border:0;border-bottom:1px dashed #a38b67;font:inherit;padding:6px 9px;min-height:44px}
+.fieldbook nav{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}.fieldbook button[aria-pressed=true]{border-bottom:3px solid #93482e;color:#833d28}
+.ink-entries{margin:10px 0}.ink-entries>div{padding:8px 0;border-bottom:1px solid #a58f652b}.ink-entries dt{font-weight:bold}.ink-entries dd{margin:3px 0;font-size:15px}
+.person,.poison-mark{font-family:山中字,"Kaiti SC",serif;font-size:1.5em;margin-right:9px;font-weight:400}
+.person-0{color:#364840}.person-1{color:#365e76}.person-2{color:#446540}.person-3{color:#934631}.poison-mark{color:var(--tint)}
+.desk-actions{display:grid;margin:10px 0;justify-items:start}.desk-actions button:first-child{font-weight:bold;color:#873f28}
+.five-map .mountains{filter:saturate(.58) contrast(.92)}
+.five-map .landmark{min-height:41px;justify-content:center;width:24%}
+.five-map .landmark span{font-family:山中字,"Kaiti SC",serif;font-size:clamp(17px,1.9vw,28px);font-weight:400;line-height:1.09;color:#263a31;background:linear-gradient(96deg,transparent,#ede4cfeb 14% 84%,transparent);padding:2px 8px;transform:rotate(-3deg);border:0;letter-spacing:.04em}
+.five-map .landmark small{font-family:"Songti SC",serif;font-size:clamp(10px,.88vw,13px);color:var(--tint);font-weight:bold}
+.five-map .landmark.ready span{border-bottom:2px solid #a2482b}
+.five-map .landmark.ready:before{content:'';width:9px;height:6px;background:#a2462c;border-radius:81% 25% 68% 19%;transform:rotate(-23deg)}
+.five-map .distant{opacity:.96}.five-map .future-way{stroke:#4b4438;stroke-width:.44;opacity:.72}
+.five-map .open-way{stroke:#a13f25;stroke-width:.83;stroke-dasharray:1.5 .85}
+.found-note{font-size:14px!important;color:#695839}.story-copy .quiet{margin:0 10px}.knock-reply{border-left:2px solid #9c6943;padding-left:12px}
+.cleared-wash img{animation:light-return 2s ease-out both}
+@keyframes light-return{from{filter:grayscale(1) brightness(.78)}to{filter:none}}
+.bank{position:absolute;color:#322c21;background:#f1e6cfd9;padding:3px 8px;top:12%;font-size:clamp(19px,2vw,30px);transform:rotate(-4deg)}.left-bank{left:6%}.right-bank{right:6%}
+.touch-paper{position:absolute;bottom:11%;left:50%;transform:translateX(-50%) rotate(-2deg);font:inherit;color:#653b25;white-space:nowrap;background:#f1e4c8eb;border:0;border-bottom:2px solid #9c5d39;min-height:42px;padding:5px 13px}
+.summit-pair.step-1 i:first-child{animation:bank-one-left .8s both}.summit-pair.step-1 i+i{animation:bank-one-right .8s both}
+.summit-pair.step-2 i:first-child{animation:bank-two-left .85s both}.summit-pair.step-2 i+i{animation:bank-two-right .85s both}
+@keyframes bank-one-left{from{transform:translate(-2%,-6%)}to{transform:translate(-1%,-2%)}}@keyframes bank-one-right{from{transform:translate(2%,6%)}to{transform:translate(1%,2%)}}
+@keyframes bank-two-left{from{transform:translate(-1%,-2%)}to{transform:none}}@keyframes bank-two-right{from{transform:translate(1%,2%)}to{transform:none}}
+@media(max-width:760px){.door-cover{grid-template-columns:1fr;min-height:0}.door-cover>img{height:34svh;min-height:0;mask-image:linear-gradient(#000 85%,transparent)}.cover-copy{padding:12px 23px 21px}.cover-copy h1{font-size:49px}.tools{gap:4px}.tools button{min-height:42px;padding:4px 6px}.five-map .landmark{width:27%}.bank{top:5%}}
+@media(prefers-reduced-motion:reduce){.cleared-wash img,.summit-pair.step-1 i,.summit-pair.step-2 i{animation:none!important}}
