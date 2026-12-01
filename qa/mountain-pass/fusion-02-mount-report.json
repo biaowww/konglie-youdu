@@ -1,6 +1,6 @@
 {
   "url": "http://127.0.0.1:7432/art-reboot.html",
-  "phase": "after",
+  "phase": "final",
   "devices": [
     {
       "width": 1440,
@@ -8,7 +8,11 @@
       "cards": [
         "idol",
         "affidavit"
-      ]
+      ],
+      "mounts": {
+        "idol": "paper",
+        "affidavit": "paper"
+      }
     },
     {
       "width": 375,
@@ -16,7 +20,11 @@
       "cards": [
         "idol",
         "affidavit"
-      ]
+      ],
+      "mounts": {
+        "idol": "paper",
+        "affidavit": "paper"
+      }
     },
     {
       "width": 812,
@@ -24,7 +32,11 @@
       "cards": [
         "idol",
         "affidavit"
-      ]
+      ],
+      "mounts": {
+        "idol": "paper",
+        "affidavit": "paper"
+      }
     }
   ],
   "problems": []

@@ -7,7 +7,8 @@
 - 源码：`biaowww/konglie-youdu` 的 `fusion/mountain-pass`，基于 ChatGPT `b6920a9`。
 - 发布：现有公开静态仓 `biaowww/konglie-youdu-preview` 的 `site/fusion/`，由原有 GitHub Pages 工作流发布；不新建开发仓、不覆盖 A／B 展台、`youdu-ink-preview/mountain-pass/` 或 V1。
 - 内容为纯静态浏览器游戏，无账号、后端、自定义域名或密钥。音乐在首次开始后才播放，收藏仅存当前浏览器。
-- 第一轮本地验收见 `docs/QA.md`；公开地址需在工作流完成后回读 HTML、字体、视频及关键路线。
+- 第一轮本地验收见 `docs/QA.md`。公开首跑发现一处 `.webp`／`.png` 后缀遗漏，已修复；按对应版本脚本在公开地址复跑 wind 130、wick 133、slip 130、borrow 136、late 119 项，全部通过，`problems: []`。报告为 `qa/mountain-pass/fusion-01-public-report.json`。
+- 第一轮源码提交 `cd411b3`，静态提交 `bdb5dee`；卡面及头像资源修正源码提交 `0557889`，静态提交 `036dbd6`。第二轮仍以 `/fusion/` 更新，试听页为 `/fusion/listening.html`。
 
 **11 月 29 日接手入口**　请取 feature/mountain-pass，先阅读 docs/MOUNTAIN_PASS.md，再读下方 11 月 28 日以前的开发要求和资产路径。新试玩 https://biaowww.github.io/youdu-ink-preview/mountain-pass/?v=60507bc 。源码包《空裂游渡-横屏山径-源码与验收.zip》。请优先评审忿阻路的实际后果，用落瓦巷试跑「引子 → 选择 → 解谜 → 结果」。这两项目前是融合规划。
 

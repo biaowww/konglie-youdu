@@ -12,9 +12,25 @@
 - 证据：`qa/mountain-pass/fusion-01-*.jpg`、`qa/mountain-pass/fusion-01-report.json`；验收脚本为 `qa/mountain-pass/check.mjs`。浏览器内置面板另走过封面 → 序章，确认实际画面。
 - 尚未替代团队试玩：路径是否易懂、触控手感与美术喜好仍需主创和首次玩家验收。
 
+## 融合第二轮 · 卡面与试听
+
+- `qa/mountain-pass/mount-review.mjs` 已用真实收藏界面检查“守隙猫像”“平安底联”：1440×900、375×812、812×375 三种尺寸，暖纸／深绿对照、正反面与缩略图均通过；无控制台或资源错误。暖纸保留墨点与旧纸本色，横屏卡背文字不再压在边花上。证据为 `fusion-02-*.jpg` 与 `fusion-02-mount-report.json`。
+- `qa/mountain-pass/listening-check.mjs` 十一项通过：开始前静音、地图播放、地图 0.33、解谜约 0.104355（−10 dB）、同轨连续过渡、合玉接管、停止、十二秒试听解码、三类音频不叠放、离页停止，以及 375px 手机布局无横向溢出。`problems: []`，报告在 `fusion-02-listening-report.json`。手机外放与耳机的实际听感仍需主创确认。
+- Seedance 的 46 秒请求被模型参数限制拒绝；另做一次 12 秒技术试听，成功生成音频。它不是完整配乐，也未接入正式游戏。平台、提示词、用量、实测时长和首尾样点见 `docs/FUSION.md`。
+- 美术采用仍需主创听感与视觉审核；浏览器解码通过不代表音乐风格或画面风格已获认可。
+
 **11 月 29 日接手入口**　请取 feature/mountain-pass，先阅读 docs/MOUNTAIN_PASS.md，再读下方 11 月 28 日以前的开发要求和资产路径。新试玩 https://biaowww.github.io/youdu-ink-preview/mountain-pass/?v=60507bc 。源码包《空裂游渡-横屏山径-源码与验收.zip》。请优先评审忿阻路的实际后果，用落瓦巷试跑「引子 → 选择 → 解谜 → 结果」。这两项目前是融合规划。
 
 **11 月 28 日现行基线**　[本机玩家](https://biaowww.github.io/youdu-ink-preview/ink-journey/?v=0680ec6) · [独立访客](https://biaowww.github.io/youdu-ink-preview/ink-journey/?seat=guest&v=0680ec6)。源分支 `feature/ink-journey`，静态部署 `0680ec6`。下面的旧版试玩、掉率和音乐开关仅供回溯；本版以《山色归途》验收记录为准。 [本轮验收、素材与限制](INK_JOURNEY.md)。
+
+## 融合第二轮 · 落瓦巷与全流程
+
+- 最新本机构建执行 `npm run build`、`npm run lint` 通过；`git diff --check` 通过。公开代码无 CloudBase、账号、后端、密钥或新增付费 SDK。
+- 五条真实浏览器路线全部通过：wind 135、wick 146、slip 142、borrow 148、late 124 项，`problems: []`。报告为 `qa/mountain-pass/fusion-02-flow-report.json`。
+- 落瓦巷实际验证：忿挡住出口并收紧爪；先查证再轻敲；第一次敲不会放行，第二声才抬爪；普通与困难关分别结算；提前点报验单不能绕过抬爪；未集齐时看完最后一件证物才完成。
+- 矮横屏收起重复前景，保证拨开瓦的按钮完整可见。该布局改动后再次完成 wick 146 项，报告为 `fusion-02-layout-report.json`。
+- 证据为 `fusion-02-eaves-*.jpg`。忿抬爪使用原有整幅 CG；减少动态效果的触控模式保留静帧与点播按钮。
+- 此验收不等于陌生玩家已理解全部因果，主创仍需确认文案、音乐风格和原画表现。
 
 ## V1：出城与 Pages 子路径候选版
 

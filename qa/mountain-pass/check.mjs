@@ -138,6 +138,7 @@ async function play(mobile,seed,mode) {
   const actual=[]
   const solved=[]
   let pigment=0,obtained=0
+  let referenceVolume=0
   async function replay(){
     for(let i=0;i<actual.length;i++){
       check('重走 '+actual[i],await content('.return-copy h1')===actual[i])
@@ -151,7 +152,8 @@ async function play(mobile,seed,mode) {
     check('山色只沿已解谜路线洇开',await ev('document.querySelectorAll(".map-paint mask").length')===solved.length)
     if(!stage){
       check('山图灰阶并能看清游',await ev('getComputedStyle(document.querySelector(".mountains")).filter.includes("grayscale(1)") && document.querySelector(".traveller").getBoundingClientRect().width>=36'))
-      check('墨点山路与五种图例',await ev('document.querySelector(".mountains").src.endsWith("dot-map.webp") && document.querySelectorAll(".dot-legend svg").length===5 && !document.querySelector(".landmark span")'));await take('map');device.layout=await ev('document.querySelector(".future-way").getAttribute("d")')}
+      check('墨点山路与五种图例',await ev('document.querySelector(".mountains").src.endsWith("dot-map.webp") && document.querySelectorAll(".dot-legend svg").length===5 && !document.querySelector(".landmark span")'));await take('map');device.layout=await ev('document.querySelector(".future-way").getAttribute("d")')
+      await pause(1050);referenceVolume=await ev('document.querySelector("#climb-theme").volume');check('地图音乐音量基准',referenceVolume>.3)}
     const restStage=mode==='late'?2:1
     const key=(stage===0?Number(mode==='wick'):stage===restStage?Number(mode==='slip'||mode==='late'):stage===3?Number(mode==='wick'):0)
     if(stage===1)check('第一条路限制后续可走地点',await ev('document.querySelectorAll(".landmark.ready").length')===(mode==='wick'?1:2))
@@ -181,6 +183,12 @@ async function play(mobile,seed,mode) {
     check('未解线索保持灰阶',await ev('getComputedStyle(document.querySelector(".clue-cut img")).filter.includes("grayscale(1)")'))
     if(!stage){await filmPlayed('.shrine-response');await take('shrine')}
     await go('enter')
+    for(let i=0;i<35;i++){
+      if(await ev('Math.abs(document.querySelector("#climb-theme").volume-'+referenceVolume*Math.pow(10,-10/20)+')<.012'))break
+      await pause(100)
+    }
+    device['mix-'+stage]=await ev('({map:'+referenceVolume+',puzzle:document.querySelector("#climb-theme").volume,paused:document.querySelector("#climb-theme").paused})')
+    check('解谜音乐比地图低约十分贝 '+stage,await ev('Math.abs(document.querySelector("#climb-theme").volume-'+referenceVolume*Math.pow(10,-10/20)+')<.012'))
     if(!stage){
       check('隐以手势引导首关',await exists('.first-gesture'))
       await ev('document.querySelector(".first-gesture img").decode()')
@@ -216,12 +224,30 @@ async function play(mobile,seed,mode) {
       await go('finish')
     }else if(await exists('[data-claim]')){
       solved.push('嗔')
+      check('忿实际挡住出口',await exists('.eaves-exit')&&await ev('document.querySelector("#mini").dataset.stage==="blocked"'))
+      await take('eaves-blocked')
+      await tap('.eaves-exit')
+      check('点出口后爪收紧且可以查证',await ev('document.querySelector(".trial-portrait").classList.contains("paw-tighten")&&document.querySelector("#mini").dataset.stage==="investigate"'))
+      if(mode!=='wick'){await tap('[data-inspect="2"]');await tap('[data-proof="2"]');check('证据错误可恢复',(await content('.puzzle-note')).includes('回答不了'))}
+      await tap('[data-inspect="1"]');check('听见瓦下小鼠',(await content('.puzzle-note')).includes('毫发无伤'))
+      const proof=(await content('[data-claim]')).includes('瓦')?0:1
+      await tap('[data-inspect="'+proof+'"]');await tap('[data-proof="'+proof+'"]')
+      check('先明白护鼠再敲门',await ev('document.querySelector("#mini").dataset.stage==="reply"'))
+      if(hard){await tap('.mark-2');check('未抬爪不能提前取证通关',await ev('document.querySelector("#mini").dataset.stage==="reply"&&document.querySelector("#game").dataset.phase==="inner"'))}
       await take('eaves')
-      for(let n=0;n<2&&await phase()==='inner';n++){
-        const proof=(await content('[data-claim]')).includes('瓦')?0:1
-        await tap('[data-inspect="2"]');await tap('[data-proof="2"]');check('证据错误可恢复',(await content('.puzzle-note')).includes('回答不了'))
-        await tap('[data-inspect="'+proof+'"]');await tap('[data-proof="'+proof+'"]')
+      await tap('[data-knock]')
+      check('只敲一下不能放行',await ev('document.querySelector("#mini").dataset.stage==="reply"&&document.querySelector(".trial-portrait").dataset.knocks==="1"'))
+      await pause(440);await tap('[data-knock]')
+      check('两声后忿主动抬爪',await ev('document.querySelector("#mini").dataset.stage==="open"&&document.querySelector(".trial-portrait").dataset.knocks==="2"&&!document.querySelector(".eaves-release").hidden'))
+      await take('eaves-release')
+      await tap('[data-take]')
+      device.eavesDifficulty=hard
+      if(await phase()==='inner'){
+        check('困难关需要补齐证物',await ev('document.querySelector("#mini").dataset.stage==="investigate"'))
+        const remaining=await ev('Array.from(document.querySelectorAll("[data-inspect]")).findIndex(el=>!el.textContent.startsWith("已看"))')
+        check('尚有一处痕迹未查',remaining>=0);await tap('[data-inspect="'+remaining+'"]');await take('eaves-evidence')
       }
+      check('拾起证物后小鼠放行',await phase()==='clear')
     }else if(await exists('.view-height')){
       solved.push('慢')
       const slider=await point('.view-height input')
@@ -271,6 +297,8 @@ async function play(mobile,seed,mode) {
     await tap('.touch-paper')
   }
   check('合玉切换独立终曲',await ev('document.querySelector("#climb-theme").currentSrc.endsWith("/reunion-coda.flac")&&!document.querySelector("#climb-theme").loop'))
+  for(let i=0;i<25&&!await ev('document.querySelector("#climb-theme").volume>.3');i++)await pause(100)
+  check('合玉音量展开',await ev('document.querySelector("#climb-theme").volume>.3'))
   await filmPlayed('.peak-film');await take('summit');await go('homeward')
   check('归途只留地点和镜次',await exists('.return-film')&&!await exists('.return-copy p'))
   await take('return')

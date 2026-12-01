@@ -1,5 +1,6 @@
 type Cue='step'|'ink'|'hint'|'jade'|'found'|'incorrect'|'solve'|'turn'|'slide'
 type Score='climb'|'reunion'
+type SoundScene='map'|'puzzle'|'story'|'reunion'
 const asset=(name:string)=>import.meta.env.BASE_URL+'assets/art-reboot/'+name+'.flac'
 const scoreFiles:Record<Score,string>={climb:'climb-piano',reunion:'reunion-coda'}
 const music=new Audio()
@@ -13,8 +14,23 @@ function preference(key:string){
 }
 let musicEnabled=preference('music'),effectsEnabled=preference('effects')
 let track:Score|undefined
+let scene:SoundScene='map'
+let fadeFrame=0,duckTimer=0,duckUntil=0
 let suspended=false
 let cuePlayer:HTMLAudioElement|undefined
+function rampVolume(duration=1000){
+  cancelAnimationFrame(fadeFrame)
+  const from=music.volume,start=performance.now()
+  const ducked=start<duckUntil
+  const target=ducked?(scene==='puzzle'?.035:.08):scene==='puzzle'?.33*Math.pow(10,-10/20):scene==='story'?.23:.33
+  const tick=(now:number)=>{
+    const progress=Math.min(1,Math.max(0,(now-start)/duration))
+    music.volume=from+(target-from)*progress
+    fadeFrame=progress<1?requestAnimationFrame(tick):0
+  }
+  fadeFrame=requestAnimationFrame(tick)
+}
+export function sceneScore(next:SoundScene){scene=next;rampVolume()}
 export const effectsOn=()=>effectsEnabled
 
 export function soundControls(){
@@ -37,11 +53,11 @@ function setTrack(next:Score){
   music.loop=next==='climb'
   playMusic()
 }
-export function startScore(){suspended=false;setTrack('climb')}
-export function reuniteScore(){if(track!=='reunion')setTrack('reunion')}
-export function suspendScore(){suspended=true;music.pause();cuePlayer?.pause()}
-export function resumeScore(){suspended=false;playMusic()}
-export function stopScore(){suspendScore();track=undefined;music.removeAttribute('src');delete music.dataset.score;music.load()}
+export function startScore(){suspended=false;scene='map';setTrack('climb')}
+export function reuniteScore(){scene='reunion';rampVolume();if(track!=='reunion')setTrack('reunion')}
+export function suspendScore(){suspended=true;cancelAnimationFrame(fadeFrame);clearTimeout(duckTimer);duckUntil=0;music.pause();cuePlayer?.pause()}
+export function resumeScore(){suspended=false;rampVolume();playMusic()}
+export function stopScore(){suspendScore();cancelAnimationFrame(fadeFrame);track=undefined;music.removeAttribute('src');delete music.dataset.score;music.load()}
 export function flipMusic(){
   musicEnabled=!musicEnabled
   syncButton('music','音乐',musicEnabled)
@@ -67,5 +83,9 @@ export function playCue(name:Cue){
   cuePlayer.pause()
   cuePlayer.src=asset('cue-'+name)
   cuePlayer.volume=.36
+  duckUntil=performance.now()+900
+  rampVolume(350)
+  clearTimeout(duckTimer)
+  duckTimer=window.setTimeout(()=>rampVolume(),950)
   void cuePlayer.play().catch(()=>{})
 }

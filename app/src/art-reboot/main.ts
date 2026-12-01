@@ -11,7 +11,7 @@ import './afterimages.css'
 import './dots.css'
 import './journey.css'
 import {teachFirstTrial} from './guidance'
-import {startScore,reuniteScore,suspendScore,resumeScore,stopScore,playCue} from './soundscape'
+import {startScore,reuniteScore,suspendScore,resumeScore,stopScore,playCue,sceneScore} from './soundscape'
 import {openDesk,guest} from './desk'
 import {testimony,perspective} from './testimony'
 import {replay,restore,fenScene,colophon} from './homeward'
@@ -85,6 +85,7 @@ function render() {
   }
   game.innerHTML = '<div class="shell">'+header()+views[phase]()+'<footer><span>空裂：游渡</span><span>'+(({comic:'归山序卷',title:'卦山来信',map:'卦山行旅',rest:'山中歇脚',summit:'山顶交界',fen:'山中有忿',replay:'回望卦山',colophon:'卷终'} as Record<string,string>)[phase]??sites[active].name)+'</span></footer></div>'
   game.dataset.phase = phase
+  sceneScore(phase==='summit'&&reunion===3?'reunion':phase==='inner'?'puzzle':phase==='map'?'map':'story')
   game.querySelectorAll('.watch-response,.shrine-response').forEach(el=>cueFilm(el,true))
   if(phase==='replay' && (finalWalk||replayStep<mountain.visited.length-1)){
     const pause=document.createElement('button');pause.className='quiet';pause.dataset.do='pause-film'

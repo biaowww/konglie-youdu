@@ -36,10 +36,12 @@ try{
     await call('Page.addScriptToEvaluateOnNewDocument',{source:'localStorage.setItem("youdu-dots-cards-v1",JSON.stringify(["idol","affidavit"]))'})
     await call('Page.navigate',{url})
     for(let i=0;i<100&&!await ev('!!document.querySelector("[data-cabinet]")');i++)await pause(100)
-    const device={width,height,cards:[]};report.devices.push(device)
+    const device={width,height,cards:[],mounts:{}};report.devices.push(device)
     await tap('[data-cabinet]');await take('index')
     for(const id of ['idol','affidavit']){
       await tap('[data-piece="'+id+'"]')
+      device.mounts[id]=await ev('document.querySelector(".card-view").dataset.mount')
+      if(device.mounts[id]!=='paper')throw Error('默认装裱不是暖纸 '+id)
       for(const mount of ['paper','ink']){
         await ev('document.querySelector(".card-view").dataset.mount='+JSON.stringify(mount))
         const image=await ev('(()=>{const img=document.querySelector(".recto>img"),card=document.querySelector(".folio-card").getBoundingClientRect(),r=img.getBoundingClientRect();return{loaded:img.complete&&img.naturalWidth>0,inside:r.left>=card.left&&r.right<=card.right&&r.top>=card.top&&r.bottom<=card.bottom}})()')
