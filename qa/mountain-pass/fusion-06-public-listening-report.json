@@ -1,0 +1,58 @@
+{
+  "url": "https://biaowww.github.io/konglie-youdu-preview/fusion/listening.html?v=7db1a52",
+  "checks": [
+    {
+      "label": "点击前全部静音",
+      "pass": true
+    },
+    {
+      "label": "地图主题实际播放",
+      "pass": true
+    },
+    {
+      "label": "地图使用基准音量",
+      "pass": true
+    },
+    {
+      "label": "主题使用四十八秒循环",
+      "pass": true
+    },
+    {
+      "label": "解谜音量比地图低十分贝",
+      "pass": true
+    },
+    {
+      "label": "切换为解谜专属音轨",
+      "pass": true
+    },
+    {
+      "label": "合玉接管并不循环",
+      "pass": true
+    },
+    {
+      "label": "停止同时停两轨",
+      "pass": true
+    },
+    {
+      "label": "十二秒试听真实解码",
+      "pass": true
+    },
+    {
+      "label": "主题试听不叠放生成音频",
+      "pass": true
+    },
+    {
+      "label": "离开页面即停止",
+      "pass": true
+    },
+    {
+      "label": "手机试听页无横向溢出",
+      "pass": true
+    }
+  ],
+  "problems": [],
+  "mapVolume": 0.33,
+  "puzzleVolume": 0.10435516278555652,
+  "puzzleSource": "https://biaowww.github.io/konglie-youdu-preview/fusion/assets/art-reboot/puzzle-theme-seedance.flac",
+  "hidden": true
+}

@@ -14,6 +14,7 @@
 - 公开验收报告：`qa/mountain-pass/fusion-02-public-flow-report.json`、`qa/mountain-pass/fusion-02-public-listening-report.json`。原 A／B 展台在发布前后无文件差异。
 - 漫画视觉修复源码提交 `f16b87a`，静态提交 `002548e`。公开 24 格检查无叠图、无画框比例失配、无资源错误；五条完整流程再次全部通过。报告为 `fusion-03-public-folio-report.json`、`fusion-03-public-flow-report.json`。下一轮地图、卡牌与叙事提案见 `docs/DESIGN_REVIEW.md`，不与本修复混为定稿。
 - Seedance 三轨源码提交 `70f4413`，静态提交 `d8d4d46`，试听入口补充提交 `089f148`。公开五路线 wind 138、wick 149、slip 145、borrow 151、late 127 项通过；试听页十二项通过，`problems: []`。报告为 `fusion-04-public-audio-flow-report.json`、`fusion-04-public-listening-report.json`。A 为主题编排，B／C 各自独立生成；保留听感审核，不称人工作曲定稿。
+- 五结上行路网与守闩终关源码提交 `7db1a52`，静态提交 `23f093b`，Pages 工作流 `46914210838` 成功。公开地址再次通过 wind 226、wick 229、slip 229、borrow 232、late 220 项及十二项试听检查，`problems: []`。报告为 `fusion-06-public-route-report.json`、`fusion-06-public-listening-report.json`。公开 `artReboot-CiODTPGP.js` 与本地 SHA-256 均为 `e0a708e168b10dd8ba59c5ce28537fa86a93ce541f63803feeabcc3f4110f077`。后续样关与纪事在本机验收，尚未包含在这个公开版本中。
 
 **11 月 29 日接手入口**　请取 feature/mountain-pass，先阅读 docs/MOUNTAIN_PASS.md，再读下方 11 月 28 日以前的开发要求和资产路径。新试玩 https://biaowww.github.io/youdu-ink-preview/mountain-pass/?v=60507bc 。源码包《空裂游渡-横屏山径-源码与验收.zip》。请优先评审忿阻路的实际后果，用落瓦巷试跑「引子 → 选择 → 解谜 → 结果」。这两项目前是融合规划。
 
