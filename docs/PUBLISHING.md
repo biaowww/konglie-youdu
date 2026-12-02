@@ -12,6 +12,7 @@
 - 第二轮源码提交 `22e2d4e`，静态提交 `3f49614`。试玩仍为 `/fusion/`，试听页为 `/fusion/listening.html`。公开五路线 wind 135、wick 146、slip 142、borrow 148、late 124 项全部通过；试听页十一项全部通过，二者 `problems: []`。
 - 公开游戏脚本与本地 `artReboot-Bbohs4Q5.js` 的 SHA-256 均为 `a411198866874c8d3d62b5d2e44f2b6282600d3d21002439462bb815951c03ea`；试听脚本 `listening-Di9VF7xi.js` 均为 `e4bd1b68698c098931f433ca60415f1cf9147560211aa81723fb7f65203bea27`。
 - 公开验收报告：`qa/mountain-pass/fusion-02-public-flow-report.json`、`qa/mountain-pass/fusion-02-public-listening-report.json`。原 A／B 展台在发布前后无文件差异。
+- 漫画视觉修复源码提交 `f16b87a`，静态提交 `002548e`。公开 24 格检查无叠图、无画框比例失配、无资源错误；五条完整流程再次全部通过。报告为 `fusion-03-public-folio-report.json`、`fusion-03-public-flow-report.json`。下一轮地图、卡牌与叙事提案见 `docs/DESIGN_REVIEW.md`，不与本修复混为定稿。
 
 **11 月 29 日接手入口**　请取 feature/mountain-pass，先阅读 docs/MOUNTAIN_PASS.md，再读下方 11 月 28 日以前的开发要求和资产路径。新试玩 https://biaowww.github.io/youdu-ink-preview/mountain-pass/?v=60507bc 。源码包《空裂游渡-横屏山径-源码与验收.zip》。请优先评审忿阻路的实际后果，用落瓦巷试跑「引子 → 选择 → 解谜 → 结果」。这两项目前是融合规划。
 

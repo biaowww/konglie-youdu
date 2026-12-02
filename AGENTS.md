@@ -2,8 +2,9 @@
 
 ## 关联位置速查
 
-- 主 GDD：`Drive/元艺极客和超元/ProjectBreach/游戏共创Callab（x甜菜）/02 GDD/空裂：游渡-主GDD.docx`
-- 关卡流程：`Drive/元艺极客和超元/ProjectBreach/游戏共创Callab（x甜菜）/02 GDD/游渡-关卡流程和解密.docx`
+- 主 GDD（SSOT，协作修订）：`Drive/元艺极客和超元/ProjectBreach/游戏共创Callab（x甜菜）/02 GDD/协作修订/空裂：游渡-主GDD-协作版.docx`
+- 关卡流程（SSOT，协作修订）：`Drive/元艺极客和超元/ProjectBreach/游戏共创Callab（x甜菜）/02 GDD/协作修订/游渡-关卡流程和解密-协作版.docx`
+- 原始 GDD 保留作历史底稿，不覆盖；新设计先以提案／批注讨论，确认后用黄色高亮回写协作版。
 - 美术：`Drive/元艺极客和超元/ProjectBreach/游戏共创Callab（x甜菜）/03 Art/`
 - AI 美术管线运行手册：`Drive/biaoOS/domains/konglie/assets/AI_Art_Pipeline_Runtime.md`（调用前必读）
 - 开发 PRD：`Drive/元艺极客和超元/ProjectBreach/游戏共创Callab（x甜菜）/ai-playground/空裂：游渡-完整开发PRD+agentEdited.docx`

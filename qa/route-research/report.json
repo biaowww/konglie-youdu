@@ -1,0 +1,439 @@
+{
+  "seeds": 1000,
+  "passed": 1000,
+  "checks": [
+    "只向更高层前进",
+    "节点标识唯一",
+    "每个节点都能从山脚到达",
+    "每个节点都能到达山顶",
+    "至少四条完整路线",
+    "路线均经过三层山路与山铺",
+    "不存在孤立岔口",
+    "连线不交叉",
+    "种子完全可复现"
+  ],
+  "distribution": {
+    "9 节点 / 4 条完整路线": 165,
+    "10 节点 / 6 条完整路线": 835
+  },
+  "examples": [
+    {
+      "graph": {
+        "seed": 0,
+        "nodes": [
+          {
+            "id": "start",
+            "x": 50,
+            "y": 94,
+            "kind": "start"
+          },
+          {
+            "id": "safe-foothill",
+            "x": 30.5,
+            "y": 76.8,
+            "kind": "knot"
+          },
+          {
+            "id": "hard-foothill",
+            "x": 70.3,
+            "y": 76.7,
+            "kind": "knot"
+          },
+          {
+            "id": "left-switchback",
+            "x": 29.4,
+            "y": 59,
+            "kind": "knot"
+          },
+          {
+            "id": "right-switchback",
+            "x": 71.2,
+            "y": 59.5,
+            "kind": "knot"
+          },
+          {
+            "id": "left-saddle",
+            "x": 32.7,
+            "y": 41.2,
+            "kind": "knot"
+          },
+          {
+            "id": "right-saddle",
+            "x": 69.1,
+            "y": 40.2,
+            "kind": "knot"
+          },
+          {
+            "id": "mountain-shop",
+            "x": 50,
+            "y": 25.3,
+            "kind": "shop"
+          },
+          {
+            "id": "summit",
+            "x": 50,
+            "y": 9,
+            "kind": "summit"
+          }
+        ],
+        "layers": [
+          [
+            {
+              "id": "start",
+              "x": 50,
+              "y": 94,
+              "kind": "start"
+            }
+          ],
+          [
+            {
+              "id": "safe-foothill",
+              "x": 30.5,
+              "y": 76.8,
+              "kind": "knot"
+            },
+            {
+              "id": "hard-foothill",
+              "x": 70.3,
+              "y": 76.7,
+              "kind": "knot"
+            }
+          ],
+          [
+            {
+              "id": "left-switchback",
+              "x": 29.4,
+              "y": 59,
+              "kind": "knot"
+            },
+            {
+              "id": "right-switchback",
+              "x": 71.2,
+              "y": 59.5,
+              "kind": "knot"
+            }
+          ],
+          [
+            {
+              "id": "left-saddle",
+              "x": 32.7,
+              "y": 41.2,
+              "kind": "knot"
+            },
+            {
+              "id": "right-saddle",
+              "x": 69.1,
+              "y": 40.2,
+              "kind": "knot"
+            }
+          ],
+          [
+            {
+              "id": "mountain-shop",
+              "x": 50,
+              "y": 25.3,
+              "kind": "shop"
+            }
+          ],
+          [
+            {
+              "id": "summit",
+              "x": 50,
+              "y": 9,
+              "kind": "summit"
+            }
+          ]
+        ],
+        "edges": [
+          [
+            "start",
+            "safe-foothill"
+          ],
+          [
+            "start",
+            "hard-foothill"
+          ],
+          [
+            "safe-foothill",
+            "left-switchback"
+          ],
+          [
+            "hard-foothill",
+            "right-switchback"
+          ],
+          [
+            "hard-foothill",
+            "left-switchback"
+          ],
+          [
+            "left-switchback",
+            "left-saddle"
+          ],
+          [
+            "right-switchback",
+            "right-saddle"
+          ],
+          [
+            "right-switchback",
+            "left-saddle"
+          ],
+          [
+            "left-saddle",
+            "mountain-shop"
+          ],
+          [
+            "right-saddle",
+            "mountain-shop"
+          ],
+          [
+            "mountain-shop",
+            "summit"
+          ]
+        ]
+      },
+      "journeys": [
+        [
+          "start",
+          "safe-foothill",
+          "left-switchback",
+          "left-saddle",
+          "mountain-shop",
+          "summit"
+        ],
+        [
+          "start",
+          "hard-foothill",
+          "right-switchback",
+          "right-saddle",
+          "mountain-shop",
+          "summit"
+        ],
+        [
+          "start",
+          "hard-foothill",
+          "right-switchback",
+          "left-saddle",
+          "mountain-shop",
+          "summit"
+        ],
+        [
+          "start",
+          "hard-foothill",
+          "left-switchback",
+          "left-saddle",
+          "mountain-shop",
+          "summit"
+        ]
+      ]
+    },
+    {
+      "graph": {
+        "seed": 2,
+        "nodes": [
+          {
+            "id": "start",
+            "x": 50,
+            "y": 94,
+            "kind": "start"
+          },
+          {
+            "id": "safe-foothill",
+            "x": 30.7,
+            "y": 77.3,
+            "kind": "knot"
+          },
+          {
+            "id": "hard-foothill",
+            "x": 68.9,
+            "y": 76.5,
+            "kind": "knot"
+          },
+          {
+            "id": "left-switchback",
+            "x": 28.9,
+            "y": 59,
+            "kind": "knot"
+          },
+          {
+            "id": "right-switchback",
+            "x": 71.6,
+            "y": 59.3,
+            "kind": "knot"
+          },
+          {
+            "id": "left-saddle",
+            "x": 30.9,
+            "y": 41.1,
+            "kind": "knot"
+          },
+          {
+            "id": "right-saddle",
+            "x": 68.8,
+            "y": 40.9,
+            "kind": "knot"
+          },
+          {
+            "id": "mountain-shop",
+            "x": 49.9,
+            "y": 24.2,
+            "kind": "shop"
+          },
+          {
+            "id": "summit",
+            "x": 50,
+            "y": 9,
+            "kind": "summit"
+          }
+        ],
+        "layers": [
+          [
+            {
+              "id": "start",
+              "x": 50,
+              "y": 94,
+              "kind": "start"
+            }
+          ],
+          [
+            {
+              "id": "safe-foothill",
+              "x": 30.7,
+              "y": 77.3,
+              "kind": "knot"
+            },
+            {
+              "id": "hard-foothill",
+              "x": 68.9,
+              "y": 76.5,
+              "kind": "knot"
+            }
+          ],
+          [
+            {
+              "id": "left-switchback",
+              "x": 28.9,
+              "y": 59,
+              "kind": "knot"
+            },
+            {
+              "id": "right-switchback",
+              "x": 71.6,
+              "y": 59.3,
+              "kind": "knot"
+            }
+          ],
+          [
+            {
+              "id": "left-saddle",
+              "x": 30.9,
+              "y": 41.1,
+              "kind": "knot"
+            },
+            {
+              "id": "right-saddle",
+              "x": 68.8,
+              "y": 40.9,
+              "kind": "knot"
+            }
+          ],
+          [
+            {
+              "id": "mountain-shop",
+              "x": 49.9,
+              "y": 24.2,
+              "kind": "shop"
+            }
+          ],
+          [
+            {
+              "id": "summit",
+              "x": 50,
+              "y": 9,
+              "kind": "summit"
+            }
+          ]
+        ],
+        "edges": [
+          [
+            "start",
+            "safe-foothill"
+          ],
+          [
+            "start",
+            "hard-foothill"
+          ],
+          [
+            "safe-foothill",
+            "left-switchback"
+          ],
+          [
+            "hard-foothill",
+            "right-switchback"
+          ],
+          [
+            "safe-foothill",
+            "right-switchback"
+          ],
+          [
+            "left-switchback",
+            "left-saddle"
+          ],
+          [
+            "right-switchback",
+            "right-saddle"
+          ],
+          [
+            "left-switchback",
+            "right-saddle"
+          ],
+          [
+            "left-saddle",
+            "mountain-shop"
+          ],
+          [
+            "right-saddle",
+            "mountain-shop"
+          ],
+          [
+            "mountain-shop",
+            "summit"
+          ]
+        ]
+      },
+      "journeys": [
+        [
+          "start",
+          "safe-foothill",
+          "left-switchback",
+          "left-saddle",
+          "mountain-shop",
+          "summit"
+        ],
+        [
+          "start",
+          "safe-foothill",
+          "left-switchback",
+          "right-saddle",
+          "mountain-shop",
+          "summit"
+        ],
+        [
+          "start",
+          "safe-foothill",
+          "right-switchback",
+          "right-saddle",
+          "mountain-shop",
+          "summit"
+        ],
+        [
+          "start",
+          "hard-foothill",
+          "right-switchback",
+          "right-saddle",
+          "mountain-shop",
+          "summit"
+        ]
+      ]
+    }
+  ]
+}
