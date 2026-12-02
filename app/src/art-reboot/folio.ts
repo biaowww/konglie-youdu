@@ -1,5 +1,6 @@
 import {film,cueFilm} from './motion'
 import './folio.css'
+import './folio-layout.css'
 import {effectsOn} from './soundscape'
 
 const shots = [
@@ -36,7 +37,7 @@ function bubbles(index:number,text:string){
 
 function panel(index: number, asset: (name: string) => string) {
   const shot = shots[index]
-  return `<figure class="ink-panel cut-${index}" data-panel="${index}" ${index===0?'data-action="petting"':''} aria-hidden="true">
+  return `<figure class="ink-panel cut-${index}" data-panel="${index}" data-ratio="${index===2?1:2}" data-shape="${index===2?'square':'wide'}" ${index===0?'data-action="petting"':''} aria-hidden="true">
     <div class="panel-window"><img src="${asset(shot.image)}" alt="${shot.alt}" draggable="false">
       ${index===0?film('door-rhythm','重听门响'):index===2?film('silent-city','再看空裂'):index===3?film('gate-wind','再听山风'):''}
       ${index===0?'<img class="petting-cut" src="'+asset('jade-whole')+'" alt="渡出门前抚过游的背，猫颈下仍是一整块刻有枝纹的圆玉">':''}
@@ -93,7 +94,7 @@ export function showPanel(index: number, furthest: number, move = true) {
       }, 1700)
     }
   } else {
-    firstPanel.removeAttribute('data-action')
+    firstPanel.dataset.action = 'door'
     pages.querySelectorAll('[data-panel]').forEach((panel,i)=>cueFilm(panel,i===index))
   }
   pages.scrollTo({ left, behavior: move && !reduced ? 'smooth' : 'instant' })

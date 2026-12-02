@@ -8,32 +8,10 @@
 .home-cover .turn-acts{display:flex;flex-wrap:wrap;gap:12px}
 .home-cover .home-found{display:block;margin-top:12px}
 .shell:has(.return-film)>header,.shell:has(.return-film)>footer{display:none}
-/* Keep the hand, whole jade and ears together in the tall opening panel. */
-.cut-0.reading .panel-window>.petting-cut{height:72%;object-fit:cover;object-position:71% 43%}
-.cut-0.reading .panel-window{background:#e7ddc5 url('./grain.png')}
-@media(min-width:741px){.cut-0.reading .panel-window>.petting-cut{height:80%;object-position:69% 45%}}
 .shell>header .tools>button{border:0;background:none;padding:4px;width:44px;height:44px;display:grid;place-items:center}
 .tools>button img{width:32px;height:32px;object-fit:contain}
 .rotate-note{display:none}
 @media(orientation:portrait) and (max-width:900px){.cover-copy .rotate-note{display:block;font-size:14px;color:#5e5b48;margin:.5em 0}}
-.comic-folio .folio-pages{grid-template-columns:1.65fr 1fr}
-.comic-folio .folio-pages:has(.leaf-3 .reading){grid-template-columns:1fr 1.65fr}
-.comic-folio .folio-cells:has(.reading){height:auto;grid-template-rows:auto clamp(64px,11vh,100px)}
-.comic-folio .ink-panel.reading{display:flex;flex-direction:column;overflow:visible;background:#f0e9d9}
-.comic-folio .reading .panel-window{position:relative;width:100%;height:clamp(145px,35svh,400px);flex:none;padding:0;background:#e5decb}
-.comic-folio .panel-window>img,.comic-folio .panel-window>.gate-film,.comic-folio .cut-0 .panel-window>img.petting-cut{object-fit:contain;object-position:center;transform:none}
-.comic-folio .cut-0 .panel-window>.petting-cut{height:100%;width:64%;left:0;clip-path:none;background:transparent}
-.comic-folio .cut-0 .panel-window>img:first-child,.comic-folio .cut-0 .panel-window>.gate-film{width:36%;left:64%;object-position:center}
-.comic-folio .cut-0:not(.reading) .panel-window>img:first-child{display:none}
-.comic-folio .cut-0:not(.reading) .panel-window>.petting-cut{width:100%}
-.comic-folio .cut-0[data-action="petting"] .panel-window>.petting-cut{width:100%;left:0}
-.comic-folio .cut-0[data-action="door"] .panel-window>img{display:none}
-.comic-folio .cut-0[data-action="door"] .panel-window>.gate-film{left:0;width:100%}
-.comic-folio .reading .folio-lettering{position:static;display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:6px 8px}
-.comic-folio .folio-lettering .folio-balloon{flex:1 1 150px;max-width:100%;font-size:clamp(13px,1vw,16px);padding:5px 8px}
-.comic-folio .reading .folio-speaker:not(:empty){align-self:flex-start}
-.comic-folio .folio-leaf:not(:has(.reading)) .folio-cells{height:100%;max-height:43svh}
-@media(orientation:landscape) and (max-height:540px){.comic-folio .folio-pages{display:flex}.comic-folio .folio-leaf{display:none}.comic-folio .folio-leaf:has(.reading){display:block;width:100%;padding:5px}.comic-folio .folio-cells:has(.reading){grid-template:1fr 1fr / 4fr 1fr;height:auto}.comic-folio .folio-cells .ink-panel.reading{grid-column:1;grid-row:1/3}.comic-folio .reading .panel-window{height:40svh}.folio-head{margin:0}.comic-folio .folio-nav{padding:3px 8px}.shell>footer{display:none}}
 .map-paint>.pigment-gauge,.map-paint>.map-legend{position:absolute;z-index:4;background:#f3efdfa8;padding:3px 6px;pointer-events:none}
 .map-paint>.pigment-gauge{left:1%;top:1%;margin:0}
 .map-paint>.map-legend{left:1%;bottom:1%}
@@ -51,7 +29,4 @@
  .atlas.five-map .map-key h1{font-size:24px;margin:4px 0}
  .atlas.five-map .map-key p,.atlas.five-map .map-key .map-count{font-size:13px;margin:4px 0}
  .atlas.five-map .map-key nav{margin:3px 0}
- .comic-folio .cut-2.reading,.comic-folio .cut-4.reading{display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
- .comic-folio :is(.cut-2,.cut-4).reading .panel-window{height:55svh}
- .comic-folio :is(.cut-2,.cut-4).reading .folio-lettering{display:grid}
 }

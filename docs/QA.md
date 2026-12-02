@@ -33,6 +33,14 @@
 - 在 `https://biaowww.github.io/konglie-youdu-preview/fusion/` 再次走完上述五条路线，数量相同，`problems: []`，报告为 `fusion-02-public-flow-report.json`。公开试听页十一项也通过，报告为 `fusion-02-public-listening-report.json`。桌面内置浏览器实际点击地图与解谜，确认状态切换和页面呈现。
 - 此验收不等于陌生玩家已理解全部因果，主创仍需确认文案、音乐风格和原画表现。
 
+## 漫画视觉优先修复 · 2026-12-02
+
+- `npm run build`、`npm run lint` 通过。`qa/mountain-pass/folio-check.mjs` 在 1440×900、768×1024、375×812、812×375 四种窗口逐格检查六格，共 24 个当前画面：无叠图、无画框比例失配、无浏览器／资源错误，未启用视频原生控制条。报告为 `fusion-03-folio-report.json`。
+- 首格离开后固定为敲门终帧，不再回到抚猫旧图；视频播放时隐藏对应静帧，减少动态效果时保留可点播静帧。
+- 清除历史样式中右侧 31% 的强制裁切。横幅和方幅由素材比例决定画框，桌面方幅采用图／文并排，手机横屏采用相应宽度，不再先固定高框再裁图。
+- 本次改动后重跑五条完整路线：wind 135、wick 146、slip 142、borrow 148、late 124 项，全部通过，`problems: []`。报告为 `fusion-03-flow-report.json`；实图见 `fusion-03-folio-desktop.jpg`、`fusion-03-folio-touch.jpg`。
+- 地图、卡牌、五毒机制和叙事扩写不属于这个修复版本，另行提案评审。
+
 ## V1：出城与 Pages 子路径候选版
 
 - `npm run build`、`npm run lint` 通过。

@@ -21,9 +21,6 @@
 .outcome img.story-art,.outcome .gate-film{object-fit:contain}
 .summit-pair.step-2 i{clip-path:none;transform:none!important;animation:none!important}
 .summit-pair.step-2 i+i{display:none}
-.cut-0 .panel-window>img:first-child,.cut-0 .panel-window>.gate-film{left:69%;width:31%;height:100%;object-fit:cover;object-position:90% center}
-.cut-0 .panel-window>img:first-child{position:absolute;inset-block:0}
-.cut-0 .panel-window>.petting-cut{position:absolute;inset:0 auto 0 0;width:71%;height:100%;object-fit:contain;background:#dfd6c3;object-position:center;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);pointer-events:none}
 @media(max-width:760px){.world-pair{display:block}.world-pair .place-before{display:none}.world-pair .trial-portrait{min-height:148px}.world-pair .trial-portrait img{object-fit:fill}.world-pair .evidence-mark{font-size:12px;min-height:36px}.world-pair figcaption{font-size:11px}.cross-leaf .clue-cut img{height:auto;min-height:125px;object-fit:contain}}
 @media(prefers-reduced-motion:reduce){.clue-cut{animation:none}.painted-trial.height-scene .trial-portrait img{transition:none}}
 
