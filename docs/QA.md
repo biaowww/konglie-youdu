@@ -41,6 +41,14 @@
 - 本次改动后重跑五条完整路线：wind 135、wick 146、slip 142、borrow 148、late 124 项，全部通过，`problems: []`。报告为 `fusion-03-flow-report.json`；实图见 `fusion-03-folio-desktop.jpg`、`fusion-03-folio-touch.jpg`。
 - 地图、卡牌、五毒机制和叙事扩写不属于这个修复版本，另行提案评审。
 
+## Seedance 三轨补充 · 2026-12-02
+
+- 三轨均为 Seedance：A 为认可动机编排的 48 秒循环，B 为 12.064 秒解谜薄编制，C 为 12.064 秒合玉尾声。未引入 Suno 或其他 MCP；不再以同轨降音量冒充变奏。模型、提示词、用量与音频参数见 `docs/FUSION.md`。
+- `npm run build`、`npm run lint` 通过。试听页十二项通过：开始前静音、A 实际播放、地图 0.33、B 低 10 dB、B 独立音轨、C 独立接管且不循环、停止、原始动机解码、互不叠音、离页停止、手机布局。报告为 `fusion-04-listening-report.json`。
+- 五条完整路线通过：wind 138、wick 149、slip 145、borrow 151、late 127，`problems: []`。验证包括解谜专属音轨、音量稳定、只关拟音后恢复、暂停／离页、合玉和重开。报告为 `fusion-04-audio-flow-report.json`。
+- 换轨逻辑修复了 `resumeScore()` 漏掉重新播放的问题；验收同时等待正确音轨与稳定音量，避免把淡出中途的音量经过误判为过渡完成。
+- 这些是技术验收，不替代手机外放、耳机与主创的音乐审美判断。A 不是一次生成的完整十六小节新曲。
+
 ## V1：出城与 Pages 子路径候选版
 
 - `npm run build`、`npm run lint` 通过。

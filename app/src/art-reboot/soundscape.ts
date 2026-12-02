@@ -1,8 +1,8 @@
 type Cue='step'|'ink'|'hint'|'jade'|'found'|'incorrect'|'solve'|'turn'|'slide'
-type Score='climb'|'reunion'
+type Score='climb'|'puzzle'|'reunion'
 type SoundScene='map'|'puzzle'|'story'|'reunion'
 const asset=(name:string)=>import.meta.env.BASE_URL+'assets/art-reboot/'+name+'.flac'
-const scoreFiles:Record<Score,string>={climb:'climb-piano',reunion:'reunion-coda'}
+const scoreFiles:Record<Score,string>={climb:'climb-theme-seedance',puzzle:'puzzle-theme-seedance',reunion:'reunion-coda-seedance'}
 const music=new Audio()
 music.id='climb-theme'
 music.preload='none'
@@ -15,14 +15,14 @@ function preference(key:string){
 let musicEnabled=preference('music'),effectsEnabled=preference('effects')
 let track:Score|undefined
 let scene:SoundScene='map'
-let fadeFrame=0,duckTimer=0,duckUntil=0
+let fadeFrame=0,duckTimer=0,duckUntil=0,trackTransition=0
 let suspended=false
 let cuePlayer:HTMLAudioElement|undefined
-function rampVolume(duration=1000){
+function rampVolume(duration=1000,targetOverride?:number){
   cancelAnimationFrame(fadeFrame)
   const from=music.volume,start=performance.now()
   const ducked=start<duckUntil
-  const target=ducked?(scene==='puzzle'?.035:.08):scene==='puzzle'?.33*Math.pow(10,-10/20):scene==='story'?.23:.33
+  const target=targetOverride??(ducked?(scene==='puzzle'?.035:.08):scene==='puzzle'?.33*Math.pow(10,-10/20):scene==='story'?.23:.33)
   const tick=(now:number)=>{
     const progress=Math.min(1,Math.max(0,(now-start)/duration))
     music.volume=from+(target-from)*progress
@@ -30,7 +30,19 @@ function rampVolume(duration=1000){
   }
   fadeFrame=requestAnimationFrame(tick)
 }
-export function sceneScore(next:SoundScene){scene=next;rampVolume()}
+export function sceneScore(next:SoundScene){
+  scene=next
+  const desired:Score=next==='puzzle'?'puzzle':next==='reunion'?'reunion':'climb'
+  if(track&&desired!==track){
+    const token=++trackTransition
+    rampVolume(450,0)
+    window.setTimeout(()=>{
+      if(token!==trackTransition)return
+      setTrack(desired)
+      rampVolume(550)
+    },450)
+  }else rampVolume()
+}
 export const effectsOn=()=>effectsEnabled
 
 export function soundControls(){
@@ -50,14 +62,14 @@ function setTrack(next:Score){
   track=next
   music.src=asset(scoreFiles[next])
   music.dataset.score=next
-  music.loop=next==='climb'
+  music.loop=next!=='reunion'
   playMusic()
 }
-export function startScore(){suspended=false;scene='map';setTrack('climb')}
-export function reuniteScore(){scene='reunion';rampVolume();if(track!=='reunion')setTrack('reunion')}
-export function suspendScore(){suspended=true;cancelAnimationFrame(fadeFrame);clearTimeout(duckTimer);duckUntil=0;music.pause();cuePlayer?.pause()}
-export function resumeScore(){suspended=false;rampVolume();playMusic()}
-export function stopScore(){suspendScore();cancelAnimationFrame(fadeFrame);track=undefined;music.removeAttribute('src');delete music.dataset.score;music.load()}
+export function startScore(){++trackTransition;suspended=false;scene='map';setTrack('climb')}
+export function reuniteScore(){++trackTransition;suspended=false;scene='reunion';if(track!=='reunion')setTrack('reunion');rampVolume()}
+export function suspendScore(){++trackTransition;suspended=true;cancelAnimationFrame(fadeFrame);clearTimeout(duckTimer);duckUntil=0;music.pause();cuePlayer?.pause()}
+export function resumeScore(){suspended=false;sceneScore(scene);playMusic()}
+export function stopScore(){suspendScore();track=undefined;music.removeAttribute('src');delete music.dataset.score;music.load()}
 export function flipMusic(){
   musicEnabled=!musicEnabled
   syncButton('music','音乐',musicEnabled)

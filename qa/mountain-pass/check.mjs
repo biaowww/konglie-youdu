@@ -111,7 +111,7 @@ async function play(mobile,seed,mode) {
   await tap('[data-leave]')
   await go('start')
   for(let i=0;i<80&&!await ev('document.querySelector("#climb-theme").currentTime>.05');i++)await pause(80)
-  check('开玩后四十八秒钢琴主题循环',await ev('document.querySelector("#climb-theme").currentSrc.endsWith("/climb-piano.flac")&&document.querySelector("#climb-theme").loop && Math.abs(document.querySelector("#climb-theme").duration-48)<.05 && !document.querySelector("#climb-theme").paused'))
+  check('开玩后四十八秒 Seedance 主题循环',await ev('document.querySelector("#climb-theme").currentSrc.endsWith("/climb-theme-seedance.flac")&&document.querySelector("#climb-theme").loop && Math.abs(document.querySelector("#climb-theme").duration-48)<.05 && !document.querySelector("#climb-theme").paused'))
   await tap('[data-settings]'); await tap('#music')
   check('只关音乐',await ev('document.querySelector("#climb-theme").paused&&document.querySelector("#effects").getAttribute("aria-pressed")==="true"'))
   await tap('#music');await tap('[data-desk=guide]')
@@ -121,7 +121,7 @@ async function play(mobile,seed,mode) {
   await ev('document.querySelector(".petting-cut").decode()');device.firstFrame=await ev(`({action:document.querySelector(".cut-0").dataset.action,pet:getComputedStyle(document.querySelector(".petting-cut")).display,door:getComputedStyle(document.querySelector(".cut-0 .panel-window>img:first-child")).display,video:getComputedStyle(document.querySelector(".cut-0 .gate-film")).display})`);check('首格任一时刻只显示一个画源',await ev(`(()=>{const first=document.querySelector(".cut-0");return['petting','door'].includes(first.dataset.action)&&Array.from(first.querySelectorAll('.panel-window>img,.panel-window>video')).filter(el=>{const s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)>.05}).length===1})()`))
   await filmPlayed('.reading');check('敲门时不叠静帧或抚猫画面',await ev(`document.querySelector(".cut-0").dataset.action==='door' && getComputedStyle(document.querySelector(".petting-cut")).display==='none' && Array.from(document.querySelectorAll(".cut-0 .panel-window>img,.cut-0 .panel-window>video")).filter(el=>{const s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)>.05}).length===1`))
   await take('opening')
-  await tap('[data-settings]');await tap('#effects');await tap('[data-desk=close]');check('可单独关拟音',await ev('document.querySelector("#folio-foley").paused && !document.querySelector("#climb-theme").paused'))
+  await tap('[data-settings]');await tap('#effects');await tap('[data-desk=close]');device.effectState=await ev('({themePaused:document.querySelector("#climb-theme").paused,themeSrc:document.querySelector("#climb-theme").currentSrc,foleyPaused:document.querySelector("#folio-foley").paused,effects:document.querySelector("#effects")?.getAttribute("aria-pressed"),preference:localStorage.getItem("youdu-audio-music"),ended:document.querySelector("#climb-theme").ended,time:document.querySelector("#climb-theme").currentTime,hidden:document.hidden,score:document.querySelector("#climb-theme").dataset.score,phase:document.querySelector("#game").dataset.phase})');check('可单独关拟音',await ev('document.querySelector("#folio-foley").paused && !document.querySelector("#climb-theme").paused'))
   await tap('[data-settings]');await tap('#effects');await tap('[data-desk=close]')
   await tap('.reading .replay-wind')
   for(let i=0;i<6;i++){
@@ -184,10 +184,11 @@ async function play(mobile,seed,mode) {
     if(!stage){await filmPlayed('.shrine-response');await take('shrine')}
     await go('enter')
     for(let i=0;i<35;i++){
-      if(await ev('Math.abs(document.querySelector("#climb-theme").volume-'+referenceVolume*Math.pow(10,-10/20)+')<.012'))break
+      if(await ev('document.querySelector("#climb-theme").dataset.score==="puzzle"&&Math.abs(document.querySelector("#climb-theme").volume-'+referenceVolume*Math.pow(10,-10/20)+')<.012'))break
       await pause(100)
     }
-    device['mix-'+stage]=await ev('({map:'+referenceVolume+',puzzle:document.querySelector("#climb-theme").volume,paused:document.querySelector("#climb-theme").paused})')
+    device['mix-'+stage]=await ev('({map:'+referenceVolume+',puzzle:document.querySelector("#climb-theme").volume,paused:document.querySelector("#climb-theme").paused,score:document.querySelector("#climb-theme").dataset.score,src:document.querySelector("#climb-theme").currentSrc})')
+    check('使用解谜专属变奏 '+stage,await ev('document.querySelector("#climb-theme").dataset.score==="puzzle"&&document.querySelector("#climb-theme").currentSrc.endsWith("/puzzle-theme-seedance.flac")'))
     check('解谜音乐比地图低约十分贝 '+stage,await ev('Math.abs(document.querySelector("#climb-theme").volume-'+referenceVolume*Math.pow(10,-10/20)+')<.012'))
     if(!stage){
       check('隐以手势引导首关',await exists('.first-gesture'))
@@ -296,7 +297,7 @@ async function play(mobile,seed,mode) {
     }
     await tap('.touch-paper')
   }
-  check('合玉切换独立终曲',await ev('document.querySelector("#climb-theme").currentSrc.endsWith("/reunion-coda.flac")&&!document.querySelector("#climb-theme").loop'))
+  check('合玉切换独立终曲',await ev('document.querySelector("#climb-theme").currentSrc.endsWith("/reunion-coda-seedance.flac")&&!document.querySelector("#climb-theme").loop'))
   for(let i=0;i<25&&!await ev('document.querySelector("#climb-theme").volume>.3');i++)await pause(100)
   check('合玉音量展开',await ev('document.querySelector("#climb-theme").volume>.3'))
   await filmPlayed('.peak-film');await take('summit');await go('homeward')
