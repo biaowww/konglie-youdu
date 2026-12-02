@@ -6,7 +6,7 @@ const lessons: Record<Trial, [string,string]> = {
   yi: ['[data-cell="0"]', '我的爪从这一格往旁边划，整排石纹都能动。也可以先点石头，再按箭头。'],
   tan: ['[data-drop]', '点一下袋里的东西就能放下。看看袋口还剩几格，再决定接什么。'],
   chen: ['.eaves-exit', '忿挡着出口。先点一下试试，再听瓦下，别急着赶它。'],
-  man: ['.view-height input', '站高了看不见脚下。把这根标尺拖向“低”，我们一起看看小鼠能看见什么。']
+  man: ['[data-track]', '先点“看……”认清谁够得着，再点对应动作。别按碑上的名次抢。']
 }
 
 export function teachFirstTrial(game:HTMLElement,kind:Trial){

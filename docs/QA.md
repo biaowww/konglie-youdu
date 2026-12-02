@@ -66,6 +66,16 @@
 - 三轨试听十二项与漫画四窗口二十四格回归通过，`problems: []`；报告为 `fusion-06-listening-report.json`、`fusion-06-folio-report.json`。构图比例、三轨按钮及 Seedance 播放行为未因地图改动回退。
 - 本记录是技术验收，不替代主创对地图可读性、终关难度与叙事感的试玩评审。公开发布后的复验另记于 `PUBLISHING.md`。
 
+## 可读性样关与游渡纪事 · 2026-12-02
+
+- `npm run build`、`npm run lint`、`node --check qa/mountain-pass/check.mjs`、`git diff --check` 通过。最终构建五路线全部通过：wind 237、wick 239、slip 238、borrow 241、late 229 项，`problems: []`。报告为 `fusion-07-flow-report.json`。
+- 落瓦巷以“出口受阻 → 听小鼠 → 看撑瓦爪 → 换侧双叩 → 忿主动抬爪 → 小鼠先走”完成；难关另查朽木。报验单只作可选故事，不再强制出示证物。
+- 慢关不再使用独立滑块。水落与涨水分别验证三步协作，原画上逐步出现绳段和绳结；普通与困难分支均实际走到。修复了父容器把提示按钮当作物件操作、清除 `signed-target` 的事件顺序问题，慢作为首关时的借光提示也已通过。
+- “游渡纪事”共八章，沿用旧物随机掉落与第五结保底，按固定顺序呈现章节标题、原画和短故事。检查锁定态、对应旧物解锁、少量关键字强调、原画解码、无第二层卡框及无横向溢出；访客不写本机档案。
+- 序章同步为五处心结，玩法手记、首关引导与收藏保底说明均更新。漫画四窗口二十四格回归通过，报告为 `fusion-07-folio-report.json`。
+- 实图：`fusion-07-story-page.jpg`、`fusion-07-story-touch.jpg`、`fusion-07-timeline-locked.jpg`、`fusion-07-cooperation.jpg`、`fusion-07-eaves.jpg`。桌面内置浏览器另实际走过“设定 → 收藏图志 → 游渡纪事”。
+- 这些是可玩候选与技术验收，不替代主创对首次理解成本、故事语气与原画风格的评审，也不自动更新主 GDD。公开复验另记于 `PUBLISHING.md`。
+
 ## V1：出城与 Pages 子路径候选版
 
 - `npm run build`、`npm run lint` 通过。

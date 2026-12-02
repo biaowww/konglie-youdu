@@ -1,4 +1,5 @@
 import './relic-mount.css'
+import './timeline.css'
 import {playCue} from './soundscape'
 import {guest} from './desk'
 const relics = {
@@ -12,6 +13,17 @@ const relics = {
   fen: {name:'忿 · 守闩相', type:'山中异相', place:'避风檐', hint:'接桥或避风后解结', inscription:'再摸一遍，就回去睡。', story:'门早闩好了。那人起来第三回，摸到的却是一只温热的爪子。第二天，忿身上多了一笔蓝痕。'}
 } as const
 export type Relic = keyof typeof relics
+const timeline:Relic[]=['idol','chi','tan','affidavit','yi','tide','fen','sprig']
+const stories:Record<Relic,{chapter:string,title:string,image:string,body:string}>={
+  idol:{chapter:'序 · 猫神',title:'一只耳朵听雨',image:'relic-idol-cut.png',body:'空裂后的第一场雨，神像左耳生苔，右耳仍是干灰。隐说它只能听见山中的旧事，<mark>不知道每个人的答案</mark>。它能做的，是把爪尖指向下一盏灯。'},
+  chi:{chapter:'第一幕 · 灯芯',title:'渡没说疼',image:'after-chi.webp',body:'渡剪下焦黑的灯芯，总说<mark>没事</mark>。游听见这两个字就躲到床下，门一响却抢先回答。它以为只要回得够快，家就不会安静。'},
+  tan:{chapter:'第二幕 · 旧铃',title:'也有可以不带的东西',image:'after-tan.webp',body:'搬家时，渡把每件旧物塞进箱子，游也把铃叼进窝。后来他清空一只抽屉，说<mark>想念不必装满</mark>。游把修过的旧铃放进去，只响一声，足够了。'},
+  affidavit:{chapter:'第三幕 · 门闩',title:'忿自己闩上了门',image:'fen-latch.webp',body:'空裂后，主人一遍遍摸门闩。忿想起他曾说“别再走了”，便自己把门扣死。它不是被迫看守，也不是生来凶恶；它只是认定，<mark>闩住就是保护</mark>。'},
+  yi:{chapter:'第四幕 · 鞋纹',title:'先听完，再回答',image:'fen-bridge.webp',body:'游认得渡右脚微微外撇，却还是跟错了几回。它停下来，先听水声、风声和门后的呼吸，再把爪落下。<mark>回应不是抢答</mark>，是知道自己在回应谁。'},
+  tide:{chapter:'第五幕 · 水线',title:'低处也有路',image:'inside-man.webp',body:'碑上的名次从没让小鼠先走。游系绳，忿托石，小鼠衔回绳头。水位线不再是谁压过谁的刻度，而是<mark>彼此叫醒</mark>的旧约定。'},
+  fen:{chapter:'第六幕 · 松爪',title:'没有输家',image:'fen-soft.webp',body:'两下轻叩之后，忿听见小鼠、主人，也听见门外的游。没有人赢过它。它自己选择抬闩，因为<mark>让你离开，不等于不要你回来</mark>。'},
+  sprig:{chapter:'第七幕 · 听雨',title:'答案还在路上',image:'yin-awakes.webp',body:'老树向阳的一面长青叶，背阴的一面总沾雨。隐不替游决定哪边才是归处。它只提醒：<mark>先听清，再选择回应</mark>；路要由游自己走完。'}
+}
 const isRelic=(v:unknown):v is Relic=>typeof v==='string' && Object.hasOwn(relics,v)
 const storeKey='youdu-dots-cards-v1'
 function read(key:string):Relic[]{
@@ -47,20 +59,35 @@ export const relicName=(id:Relic)=>relics[id].name
 export function rewardSlip(id:Relic){
   return '<button class="reward-slip" data-relic="'+id+'"><img src="'+asset(id)+'" alt=""><span><small>本程拾得 · 已收入收藏</small><b>'+relics[id].name+'</b></span><em>翻看 ↗</em></button>'
 }
+const storyArt=(id:Relic)=>import.meta.env.BASE_URL+'assets/art-reboot/'+stories[id].image
 export function openCabinet(first?:string){
   if(document.querySelector('.cabinet'))return
   const dialog=document.createElement('dialog')
-  dialog.className='cabinet';dialog.setAttribute('aria-label','山中物志')
+  dialog.className='cabinet';dialog.setAttribute('aria-label','山中物志与游渡纪事')
   document.body.append(dialog)
   let selected:Relic|undefined=isRelic(first)&&owned.has(first)?first:undefined
+  let storyId:Relic|undefined
+  let mode:'objects'|'stories'='objects'
   function paint(){
+    const tabs='<nav class="collection-tabs" aria-label="收藏分类"><button data-objects aria-pressed="'+(mode==='objects')+'">山中物志</button><button data-timeline aria-pressed="'+(mode==='stories')+'">游渡纪事　'+timeline.filter(id=>owned.has(id)).length+' / '+timeline.length+'</button></nav>'
+    const heading='<div class="cab-head"><div><small>'+(mode==='stories'?'沿途拾得的短故事':'山中物志')+'</small><h2>'+(mode==='stories'?'游渡纪事':'收藏图册')+'</h2></div><button data-leave aria-label="合起物志">合册　×</button></div>'+tabs
+    if(mode==='stories'){
+      const story=storyId?stories[storyId]:undefined
+      dialog.innerHTML=heading+(story&&storyId?
+        '<article class="story-spread" data-story="'+storyId+'" data-order="'+timeline.indexOf(storyId)+'"><small>'+story.chapter+'</small><h3>'+story.title+'</h3><img src="'+storyArt(storyId)+'" alt="'+story.title+'"><p>'+story.body+'</p><button class="return-index" data-story-index>←　回到纪事时间线</button></article>':
+        '<div class="timeline-shell"><p>解结时拾得的旧物，会解锁对应章节。每章按固定顺序阅读；再攀会遇到别的片段。</p><div class="story-track">'+timeline.map((id,i)=>{
+          const unlocked=owned.has(id),story=stories[id]
+          return '<button class="story-node '+(unlocked?'unlocked':'locked')+'" data-story="'+id+'" data-order="'+i+'" '+(unlocked?'':'disabled')+'><img src="'+storyArt(id)+'" alt=""><span>'+String(i+1).padStart(2,'0')+' · '+story.chapter+'</span><b>'+(unlocked?story.title:'尚未听见')+'</b></button>'
+        }).join('')+'</div></div>')
+      return
+    }
     const gallery=Object.entries(relics).map(([key,r])=>{
       const id=key as Relic
       return owned.has(id)?'<button class="specimen" data-piece="'+id+'"><img src="'+asset(id)+'" alt=""><b>'+r.name+'</b></button>':'<div class="specimen unopened"><img class="faint-print" src="'+asset(id)+'" alt=""><small>'+r.place+'</small><small>'+r.hint+'</small></div>'
     }).join('')
     const card=selected?relics[selected]:undefined
-    dialog.innerHTML='<div class="cab-head"><div><small>山中物志</small><h2>收藏图册</h2></div><button data-leave aria-label="合起物志">合册　×</button></div>'+(card&&selected?
-      '<div class="card-view" data-relic-view="'+selected+'" data-mount="'+(selected==='idol'||selected==='affidavit'?'paper':'ink')+'" style="--mount:url('+new URL(import.meta.env.BASE_URL+'assets/art-reboot/artist-rim.webp',document.baseURI).href+')"><button class="folio-card" data-flip aria-label="翻至卡背" aria-pressed="false"><span class="card-face recto"><small>'+card.type+'</small><img src="'+asset(selected)+'" alt="'+card.name+'的手绘图"><b>'+card.name+'</b><em>轻点翻面　↻</em></span><span class="card-face verso" aria-hidden="true"><small>'+card.place+' · 物记</small><b>'+card.name+'</b><i>'+card.inscription+'</i><span>'+card.story+'</span><em>再看正面　↻</em></span></button></div><button class="return-index" data-index>←　回到物志目录</button>':
+    dialog.innerHTML=heading+(card&&selected?
+      '<div class="card-view" data-relic-view="'+selected+'" data-mount="'+(selected==='idol'||selected==='affidavit'?'paper':'ink')+'" style="--mount:url('+new URL(import.meta.env.BASE_URL+'assets/art-reboot/artist-rim.webp',document.baseURI).href+')"><button class="folio-card" data-flip aria-label="翻至卡背" aria-pressed="false"><span class="card-face recto"><small>'+card.type+'</small><img src="'+asset(selected)+'" alt="'+card.name+'的手绘图"><b>'+card.name+'</b><em>轻点翻面　↻</em></span><span class="card-face verso" aria-hidden="true"><small>'+card.place+' · 物记</small><b>'+card.name+'</b><i>'+card.inscription+'</i><span>'+card.story+'</span><em>再看正面　↻</em></span></button></div><button class="return-index" data-story="'+selected+'">读这段旧事　→</button><button class="return-index" data-index>←　回到物志目录</button>':
       '<div class="album-cover"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/artist-card-cut.png" alt="画师的墨点原作与手绘卡框"><p class="cab-caption">'+(owned.size?'已收 '+owned.size+' 件。点开旧物，翻面读它的来历。':'游的口袋还是空的。路上解开心结，有时会拾到这些旧物。')+'<br>'+(!guest&&inherited.size?'旧版沿用 '+inherited.size+' 件。':'')+(priorHere?'此前已收 '+priorHere+' 件。':'')+'本次拾得 '+fresh.size+' 件。'+(isAlbumComplete()?'八件旧物已集齐，可以逐张翻阅来历。':'每次解结都有机会拾得。走完五结，至少带回一件尚未收藏的旧物。')+'</p></div><div class="specimens">'+gallery+'</div>')
   }
   dialog.addEventListener('close',()=>dialog.remove(),{once:true})
@@ -75,11 +102,14 @@ export function openCabinet(first?:string){
       el.querySelector('.recto')!.setAttribute('aria-hidden',String(back))
       el.querySelector('.verso')!.setAttribute('aria-hidden',String(!back));return
     }
-    const old=selected
-    if(el.hasAttribute('data-index'))selected=undefined
-    else if(isRelic(el.dataset.piece)&&owned.has(el.dataset.piece))selected=el.dataset.piece
+    if(el.hasAttribute('data-timeline')){mode='stories';storyId=undefined;selected=undefined}
+    else if(el.hasAttribute('data-objects')){mode='objects';storyId=undefined}
+    else if(el.hasAttribute('data-story-index'))storyId=undefined
+    else if(isRelic(el.dataset.story)&&owned.has(el.dataset.story)){mode='stories';storyId=el.dataset.story;selected=undefined}
+    else if(el.hasAttribute('data-index')){selected=undefined;mode='objects'}
+    else if(isRelic(el.dataset.piece)&&owned.has(el.dataset.piece)){selected=el.dataset.piece;mode='objects';storyId=undefined}
     paint()
-    dialog.querySelector<HTMLElement>(selected?'[data-flip]':'[data-piece="'+old+'"]')?.focus()
+    dialog.querySelector<HTMLElement>(mode==='stories'?(storyId?'[data-story-index]':'[data-timeline]'):(selected?'[data-flip]':'[data-objects]'))?.focus()
   }
   paint();dialog.showModal();dialog.querySelector<HTMLElement>(selected?'[data-flip]':'[data-leave]')?.focus()
 }

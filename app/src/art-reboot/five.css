@@ -18,8 +18,6 @@
 .evidence-list,.proofs,.queue,.ground-tracks{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0;min-height:30px}
 #mini :is(.evidence-list,.proofs,.queue,.ground-tracks) button{background:linear-gradient(105deg,#d0c09a65,#d0c09a1a);border:0;border-bottom:1px solid #a79a7b;padding:9px 8px;font:inherit;min-height:42px}
 #mini .proofs button{color:#883c2c}
-.view-height{display:flex;align-items:center;gap:8px;font-size:15px;color:#635541}
-.view-height input{min-width:90px;flex:1;accent-color:#785239;min-height:42px}
 .ground-tracks em{font-style:normal;color:#6a634f}
 .height-scene .trial-portrait img{height:145%;top:auto;bottom:calc(var(--eye-level) * -0.45);transition:bottom .3s}
 .summit-pair{position:relative;min-height:420px;isolation:isolate;background:#e9e3d1 url('./grain.png');overflow:hidden}

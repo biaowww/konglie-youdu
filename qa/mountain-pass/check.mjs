@@ -27,7 +27,7 @@ chrome.stdio[4].on('data',chunk=>{
       const {resolve,reject}=pending.get(event.id);pending.delete(event.id)
       if(event.error) reject(Error(event.error.message)); else resolve(event.result)
     } else if(event.method==='Runtime.exceptionThrown' || (event.method==='Runtime.consoleAPICalled'&&event.params.type==='error') || (event.method==='Network.responseReceived' && event.params.response.status>=400) || (event.method==='Network.loadingFailed' && !event.params.canceled)) {
-      problems.push({event:event.method,url:requests.get(event.sessionId+':'+event.params.requestId),detail:event.params.response?.url??event.params.exceptionDetails?.text??event.params.errorText??'console.error'})
+      problems.push({event:event.method,url:requests.get(event.sessionId+':'+event.params.requestId),detail:event.params.response?.url??event.params.exceptionDetails?.exception?.description??event.params.exceptionDetails?.text??event.params.errorText??'console.error'})
     }
   }
 })
@@ -92,7 +92,8 @@ async function play(mobile,seed,mode) {
   for(let i=0;i<180&&!await exists('[data-do=start]');i++)await pause(100)
   const beforeOwner=await ownerStore()
   check('顶栏只有两个图标按钮',await ev('document.querySelectorAll(".tools button").length===2 && document.querySelectorAll(".tools img").length===2'))
-  await tap('[data-settings]');await tap('[data-desk=album]');check('设置打开透明扉页',await ev('document.querySelector(".album-cover img").src.endsWith("artist-card-cut.png")'));await tap('[data-leave]');await tap('[data-desk=close]')
+  await tap('[data-settings]');await tap('[data-desk=album]');check('设置打开透明扉页',await ev('document.querySelector(".album-cover img").src.endsWith("artist-card-cut.png")'))
+  await tap('[data-timeline]');check('纪事按章节排列',await ev('document.querySelectorAll(".story-node").length===8&&Array.from(document.querySelectorAll(".story-node")).every((el,i)=>Number(el.dataset.order)===i)'));await take('timeline-locked');await tap('[data-objects]');await tap('[data-leave]');await tap('[data-desk=close]')
   const collectionFull=(await content('[data-cabinet]')).includes('8 / 8')
   check('可停留的中文封面',await phase()==='title')
   await ev('document.fonts.ready')
@@ -129,6 +130,7 @@ async function play(mobile,seed,mode) {
     for(let t=0;t<60&&!await ev('document.querySelector("#folio-foley").currentTime>.03');t++)await pause(70)
     check('本格拟音已解码 '+i,await ev('document.querySelector("#folio-foley").currentSrc.endsWith("folio-'+i+'.flac") && document.querySelector("#folio-foley").currentTime>.03'))
     check('两段原文在当前画格',await ev('document.querySelectorAll(".reading .folio-balloon").length===2 && (()=>{const a=document.querySelector(".reading .folio-lettering").getBoundingClientRect(),b=document.querySelector(".reading .panel-window").getBoundingClientRect();return a.top>=b.bottom-1 || a.left>=b.right-1})()'))
+    if(i===5)check('序章预告五处心结',(await content('.reading')).includes('五处心结'))
     if(i===0||i===2||i===4)await take('bubble-'+i)
   }
   await go('next')
@@ -155,7 +157,7 @@ async function play(mobile,seed,mode) {
       check('墨点山路与五种图例',await ev('document.querySelector(".mountains").src.endsWith("dot-map.webp") && document.querySelectorAll(".dot-legend svg").length===5 && !document.querySelector(".landmark span")'));await take('map');device.layout=await ev('document.querySelector(".future-way").getAttribute("d")')
       await pause(1050);referenceVolume=await ev('document.querySelector("#climb-theme").volume');check('地图音乐音量基准',referenceVolume>.3)}
     const restStage=5
-    const preferred=(stage===0?Number(mode==='wick'):stage===restStage?Number(mode==='slip'||mode==='late'):stage===3?Number(mode==='wick'):0)
+    const preferred=(stage===0?Number(mode==='wick'):stage===restStage?Number(mode==='slip'||mode==='late'):mode==='wind'||stage===3&&mode==='wick'?1:0)
     const key=await exists('.landmark.ready[data-do=route-'+preferred+']')?preferred:0
     if(stage===1)check('第一层后仍保留岔路',await ev('document.querySelectorAll(".landmark.ready").length')>=2)
     const landmark='.landmark.ready[data-do=route-'+key+']'
@@ -258,40 +260,39 @@ async function play(mobile,seed,mode) {
       await take('boss-release')
       await tap('[data-release]')
       check('忿亲手抬闩才完成终关',await phase()==='clear')
-    }else if(await exists('[data-claim]')){
+    }else if(await exists('.eaves-exit')){
       solved.push('嗔')
-      check('忿实际挡住出口',await exists('.eaves-exit')&&await ev('document.querySelector("#mini").dataset.stage==="blocked"'))
+      check('忿实际挡住出口',await ev('document.querySelector("#mini").dataset.stage==="blocked"'))
       await take('eaves-blocked')
       await tap('.eaves-exit')
-      check('点出口后爪收紧且可以查证',await ev('document.querySelector(".trial-portrait").classList.contains("paw-tighten")&&document.querySelector("#mini").dataset.stage==="investigate"'))
-      if(mode!=='wick'){await tap('[data-inspect="2"]');await tap('[data-proof="2"]');check('证据错误可恢复',(await content('.puzzle-note')).includes('回答不了'))}
-      await tap('[data-inspect="1"]');check('听见瓦下小鼠',(await content('.puzzle-note')).includes('毫发无伤'))
-      const proof=(await content('[data-claim]')).includes('瓦')?0:1
-      await tap('[data-inspect="'+proof+'"]');await tap('[data-proof="'+proof+'"]')
-      check('先明白护鼠再敲门',await ev('document.querySelector("#mini").dataset.stage==="reply"'))
-      if(hard){await tap('.mark-2');check('未抬爪不能提前取证通关',await ev('document.querySelector("#mini").dataset.stage==="reply"&&document.querySelector("#game").dataset.phase==="inner"'))}
+      check('点出口后爪收紧且可以观察',await ev('document.querySelector(".trial-portrait").classList.contains("paw-tighten")&&document.querySelector("#mini").dataset.stage==="observe"'))
+      await tap('[data-inspect="1"]');check('听见瓦下小鼠',(await content('.puzzle-note')).includes('毫发无伤'));await take('eaves-observation')
+      await tap('[data-inspect="3"]');check('看清忿在撑瓦护鼠',(await content('.puzzle-note')).includes('撑着斜瓦')||hard)
+      if(hard){check('难关还需看清断梁',await ev('document.querySelector("#mini").dataset.stage==="observe"'));await tap('[data-inspect="0"]');check('朽木与爪痕被区分',(await content('.puzzle-note')).includes('没有抓断'))}
+      check('看懂现场后才能双叩',await ev('document.querySelector("#mini").dataset.stage==="reply"')&&!await exists('[data-proof]'))
       await take('eaves')
       await tap('[data-knock]')
       check('只敲一下不能放行',await ev('document.querySelector("#mini").dataset.stage==="reply"&&document.querySelector(".trial-portrait").dataset.knocks==="1"'))
       await pause(440);await tap('[data-knock]')
       check('两声后忿主动抬爪',await ev('document.querySelector("#mini").dataset.stage==="open"&&document.querySelector(".trial-portrait").dataset.knocks==="2"&&!document.querySelector(".eaves-release").hidden'))
       await take('eaves-release')
+      await tap('.old-report summary')
+      check('报验单只是可选故事',await ev('document.querySelector(".old-report").open&&document.querySelector("#game").dataset.phase==="inner"'))
       await tap('[data-take]')
       device.eavesDifficulty=hard
-      if(await phase()==='inner'){
-        check('困难关需要补齐证物',await ev('document.querySelector("#mini").dataset.stage==="investigate"'))
-        const remaining=await ev('Array.from(document.querySelectorAll("[data-inspect]")).findIndex(el=>!el.textContent.startsWith("已看"))')
-        check('尚有一处痕迹未查',remaining>=0);await tap('[data-inspect="'+remaining+'"]');await take('eaves-evidence')
-      }
-      check('拾起证物后小鼠放行',await phase()==='clear')
-    }else if(await exists('.view-height')){
+      check('小鼠先走而非强制取证',await phase()==='clear')
+    }else if(await exists('.cooperation-scene')){
       solved.push('慢')
-      const slider=await point('.view-height input')
-      const left=await ev('document.querySelector(".view-height input").getBoundingClientRect().x+5')
-      await press(left,slider.y);await release(left,slider.y);await pause(120)
-      await tap('[data-track="0"]');await tap('[data-lead="2"]');check('顺序矛盾获反馈',(await content('.puzzle-note')).includes('绳'))
+      check('没有独立水位滑块',!await exists('.view-height'))
+      await tap('[data-track="2"]');await tap('[data-lead="2"]');check('顺序矛盾获反馈',(await content('.puzzle-note')).includes('绳'))
       const steps=(await content('.puzzle-head p')).includes('涨水')?[1,0,2]:[0,1,2]
-      for(let n=0;n<3&&await phase()==='inner';n++)await tap('[data-lead="'+steps[n]+'"]')
+      for(let n=0;n<3;n++){
+        if(hard)await tap('[data-track="'+steps[n]+'"]')
+        await tap('[data-lead="'+steps[n]+'"]')
+        if(n<2)check('协作第 '+(n+1)+' 步改变绳结',await ev('document.querySelector(".cooperation-scene").dataset.cooperation==="'+(n+1)+'"&&document.querySelectorAll(".rope-layer .rope-done").length==='+(n+1)))
+        if(n===1)await take('cooperation')
+      }
+      device.manWeather=await ev('document.querySelector(".cooperation-scene")?.dataset.weather??"completed"')
     }else if(await exists('.tiles')){
       solved.push('疑')
       for(let n=0;n<4&&await phase()==='inner';n++){await tap('[data-tip]');await tap('.pointed')}
@@ -320,7 +321,13 @@ async function play(mobile,seed,mode) {
     check('墨钱按实际难度发放',(await content('.route-sign')).includes(hard?'2 枚':'1 枚'))
     pigment+=hard?2:1
     check('本关新增墨量与累计山色',await ev('Number(document.querySelector("[data-pigment]").dataset.pigment)')===pigment&&await ev('document.querySelectorAll(".new-ink").length')===(hard?2:1))
-    if(await exists('[data-relic]')){obtained++;await tap('[data-relic]');await take('card-front');await tap('[data-flip]');check('收藏翻面',await exists('.folio-card.turned'));await tap('[data-leave]')}
+    if(await exists('[data-relic]')){
+      obtained++;await tap('[data-relic]');await take('card-front');await tap('[data-flip]');check('收藏翻面',await exists('.folio-card.turned'))
+      await tap('[data-story]');await ev('document.querySelector(".story-spread img").decode()')
+      check('原画纪事不套第二层卡框',await ev('document.querySelectorAll(".story-spread mark").length>=1&&document.querySelectorAll(".story-spread mark").length<=2&&document.querySelector(".story-spread img").naturalWidth>0&&!document.querySelector(".story-spread .folio-card")'))
+      check('纪事页面无横向溢出',await ev('document.querySelector(".cabinet").scrollWidth<=document.querySelector(".cabinet").clientWidth+1'));await take('story-page')
+      await tap('[data-story-index]');check('拾得旧物解锁对应纪事',await ev('document.querySelectorAll(".story-node:not(:disabled)").length>=1'));await tap('[data-objects]');await tap('[data-leave]')
+    }
     check('旧物不抢占过关主操作',await exists('[data-do=onward]')&&!await exists('dialog[open]'))
     if(stage===2||stage===6||stage===0&&mode==='wind'){
       await go('back');check('回望场景没有漂移猫影',!await exists('.ink-spirit'));await replay()

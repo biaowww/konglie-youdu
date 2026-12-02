@@ -355,7 +355,7 @@ game.addEventListener('click',e=>{
   if(phase!=='inner')return
   const target=e.target as Element
   if(target.closest('[data-dir],[data-cell],[data-drop],[data-fold],[data-catch],[data-lead]'))playCue('slide')
-  else if(target.closest('[data-inspect],[data-track],[data-proof],.evidence-mark'))playCue('turn')
+  else if(target.closest('[data-inspect],[data-track],.evidence-mark'))playCue('turn')
 },true)
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)suspendScore()
