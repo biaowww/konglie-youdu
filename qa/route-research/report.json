@@ -7,221 +7,547 @@
     "每个节点都能从山脚到达",
     "每个节点都能到达山顶",
     "至少四条完整路线",
-    "路线均经过三层山路与山铺",
+    "五类主题均出现且顺序可变",
+    "山铺位于高难度终关之前",
     "不存在孤立岔口",
     "连线不交叉",
     "种子完全可复现"
   ],
   "distribution": {
-    "9 节点 / 4 条完整路线": 165,
-    "10 节点 / 6 条完整路线": 835
+    "15 节点 / 15 条完整路线": 360,
+    "14 节点 / 12 条完整路线": 35,
+    "15 节点 / 12 条完整路线": 361,
+    "14 节点 / 9 条完整路线": 68,
+    "14 节点 / 10 条完整路线": 33,
+    "14 节点 / 11 条完整路线": 64,
+    "14 节点 / 13 条完整路线": 38,
+    "14 节点 / 6 条完整路线": 41
   },
   "examples": [
     {
       "graph": {
         "seed": 0,
-        "nodes": [
-          {
-            "id": "start",
-            "x": 50,
-            "y": 94,
-            "kind": "start"
-          },
-          {
-            "id": "safe-foothill",
-            "x": 30.5,
-            "y": 76.8,
-            "kind": "knot"
-          },
-          {
-            "id": "hard-foothill",
-            "x": 70.3,
-            "y": 76.7,
-            "kind": "knot"
-          },
-          {
-            "id": "left-switchback",
-            "x": 29.4,
-            "y": 59,
-            "kind": "knot"
-          },
-          {
-            "id": "right-switchback",
-            "x": 71.2,
-            "y": 59.5,
-            "kind": "knot"
-          },
-          {
-            "id": "left-saddle",
-            "x": 32.7,
-            "y": 41.2,
-            "kind": "knot"
-          },
-          {
-            "id": "right-saddle",
-            "x": 69.1,
-            "y": 40.2,
-            "kind": "knot"
-          },
-          {
-            "id": "mountain-shop",
-            "x": 50,
-            "y": 25.3,
-            "kind": "shop"
-          },
-          {
-            "id": "summit",
-            "x": 50,
-            "y": 9,
-            "kind": "summit"
-          }
-        ],
         "layers": [
           [
             {
               "id": "start",
-              "x": 50,
-              "y": 94,
-              "kind": "start"
+              "stop": "start",
+              "pos": [
+                50,
+                96
+              ],
+              "hard": false
             }
           ],
           [
             {
-              "id": "safe-foothill",
-              "x": 30.5,
-              "y": 76.8,
-              "kind": "knot"
+              "id": "foothill-0",
+              "stop": "chi",
+              "pos": [
+                30.3,
+                83
+              ],
+              "hard": false,
+              "theme": "chi"
             },
             {
-              "id": "hard-foothill",
-              "x": 70.3,
-              "y": 76.7,
-              "kind": "knot"
+              "id": "foothill-1",
+              "stop": "chi",
+              "pos": [
+                70.2,
+                83.4
+              ],
+              "hard": true,
+              "theme": "chi"
             }
           ],
           [
             {
-              "id": "left-switchback",
-              "x": 29.4,
-              "y": 59,
-              "kind": "knot"
+              "id": "switchback-0",
+              "stop": "yi",
+              "pos": [
+                24.6,
+                71.1
+              ],
+              "hard": false,
+              "theme": "yi"
             },
             {
-              "id": "right-switchback",
-              "x": 71.2,
-              "y": 59.5,
-              "kind": "knot"
+              "id": "switchback-1",
+              "stop": "yi",
+              "pos": [
+                50.9,
+                70.4
+              ],
+              "hard": true,
+              "theme": "yi",
+              "event": "memory"
+            },
+            {
+              "id": "switchback-2",
+              "stop": "yi",
+              "pos": [
+                76,
+                71.2
+              ],
+              "hard": false,
+              "theme": "yi"
             }
           ],
           [
             {
-              "id": "left-saddle",
-              "x": 32.7,
-              "y": 41.2,
-              "kind": "knot"
+              "id": "hollow-0",
+              "stop": "man",
+              "pos": [
+                29.5,
+                58.9
+              ],
+              "hard": false,
+              "theme": "man"
             },
             {
-              "id": "right-saddle",
-              "x": 69.1,
-              "y": 40.2,
-              "kind": "knot"
+              "id": "hollow-1",
+              "stop": "man",
+              "pos": [
+                70.3,
+                59
+              ],
+              "hard": true,
+              "theme": "man"
+            }
+          ],
+          [
+            {
+              "id": "saddle-0",
+              "stop": "tan",
+              "pos": [
+                30.1,
+                46.9
+              ],
+              "hard": false,
+              "theme": "tan"
+            },
+            {
+              "id": "saddle-1",
+              "stop": "tan",
+              "pos": [
+                69.4,
+                46.4
+              ],
+              "hard": true,
+              "theme": "tan"
+            }
+          ],
+          [
+            {
+              "id": "ridge-0",
+              "stop": "chen",
+              "pos": [
+                29.4,
+                35.6
+              ],
+              "hard": false,
+              "theme": "chen"
+            },
+            {
+              "id": "ridge-1",
+              "stop": "chen",
+              "pos": [
+                70.3,
+                34.9
+              ],
+              "hard": true,
+              "theme": "chen"
             }
           ],
           [
             {
               "id": "mountain-shop",
-              "x": 50,
-              "y": 25.3,
-              "kind": "shop"
+              "stop": "tea",
+              "pos": [
+                49.1,
+                24.8
+              ],
+              "hard": false
+            }
+          ],
+          [
+            {
+              "id": "summit-boss",
+              "stop": "boss",
+              "pos": [
+                48.9,
+                14.8
+              ],
+              "hard": true
             }
           ],
           [
             {
               "id": "summit",
-              "x": 50,
-              "y": 9,
-              "kind": "summit"
+              "stop": "top",
+              "pos": [
+                50,
+                6
+              ],
+              "hard": false
             }
           ]
         ],
         "edges": [
           [
             "start",
-            "safe-foothill"
+            "foothill-0"
           ],
           [
             "start",
-            "hard-foothill"
+            "foothill-1"
           ],
           [
-            "safe-foothill",
-            "left-switchback"
+            "foothill-0",
+            "switchback-0"
           ],
           [
-            "hard-foothill",
-            "right-switchback"
+            "foothill-0",
+            "switchback-1"
           ],
           [
-            "hard-foothill",
-            "left-switchback"
+            "foothill-1",
+            "switchback-2"
           ],
           [
-            "left-switchback",
-            "left-saddle"
+            "foothill-1",
+            "switchback-1"
           ],
           [
-            "right-switchback",
-            "right-saddle"
+            "switchback-0",
+            "hollow-0"
           ],
           [
-            "right-switchback",
-            "left-saddle"
+            "switchback-1",
+            "hollow-1"
           ],
           [
-            "left-saddle",
+            "switchback-1",
+            "hollow-0"
+          ],
+          [
+            "switchback-2",
+            "hollow-1"
+          ],
+          [
+            "hollow-0",
+            "saddle-0"
+          ],
+          [
+            "hollow-1",
+            "saddle-1"
+          ],
+          [
+            "hollow-1",
+            "saddle-0"
+          ],
+          [
+            "saddle-0",
+            "ridge-0"
+          ],
+          [
+            "saddle-1",
+            "ridge-1"
+          ],
+          [
+            "saddle-0",
+            "ridge-1"
+          ],
+          [
+            "ridge-0",
             "mountain-shop"
           ],
           [
-            "right-saddle",
+            "ridge-1",
             "mountain-shop"
           ],
           [
             "mountain-shop",
+            "summit-boss"
+          ],
+          [
+            "summit-boss",
             "summit"
           ]
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "x": 50,
+            "y": 96,
+            "kind": "start",
+            "theme": "start"
+          },
+          {
+            "id": "foothill-0",
+            "x": 30.3,
+            "y": 83,
+            "kind": "knot",
+            "theme": "chi"
+          },
+          {
+            "id": "foothill-1",
+            "x": 70.2,
+            "y": 83.4,
+            "kind": "knot",
+            "theme": "chi"
+          },
+          {
+            "id": "switchback-0",
+            "x": 24.6,
+            "y": 71.1,
+            "kind": "knot",
+            "theme": "yi"
+          },
+          {
+            "id": "switchback-1",
+            "x": 50.9,
+            "y": 70.4,
+            "kind": "story",
+            "theme": "yi"
+          },
+          {
+            "id": "switchback-2",
+            "x": 76,
+            "y": 71.2,
+            "kind": "knot",
+            "theme": "yi"
+          },
+          {
+            "id": "hollow-0",
+            "x": 29.5,
+            "y": 58.9,
+            "kind": "knot",
+            "theme": "man"
+          },
+          {
+            "id": "hollow-1",
+            "x": 70.3,
+            "y": 59,
+            "kind": "knot",
+            "theme": "man"
+          },
+          {
+            "id": "saddle-0",
+            "x": 30.1,
+            "y": 46.9,
+            "kind": "knot",
+            "theme": "tan"
+          },
+          {
+            "id": "saddle-1",
+            "x": 69.4,
+            "y": 46.4,
+            "kind": "knot",
+            "theme": "tan"
+          },
+          {
+            "id": "ridge-0",
+            "x": 29.4,
+            "y": 35.6,
+            "kind": "knot",
+            "theme": "chen"
+          },
+          {
+            "id": "ridge-1",
+            "x": 70.3,
+            "y": 34.9,
+            "kind": "knot",
+            "theme": "chen"
+          },
+          {
+            "id": "mountain-shop",
+            "x": 49.1,
+            "y": 24.8,
+            "kind": "shop",
+            "theme": "tea"
+          },
+          {
+            "id": "summit-boss",
+            "x": 48.9,
+            "y": 14.8,
+            "kind": "boss",
+            "theme": "boss"
+          },
+          {
+            "id": "summit",
+            "x": 50,
+            "y": 6,
+            "kind": "summit",
+            "theme": "top"
+          }
         ]
       },
       "journeys": [
         [
           "start",
-          "safe-foothill",
-          "left-switchback",
-          "left-saddle",
+          "foothill-0",
+          "switchback-0",
+          "hollow-0",
+          "saddle-0",
+          "ridge-0",
           "mountain-shop",
+          "summit-boss",
           "summit"
         ],
         [
           "start",
-          "hard-foothill",
-          "right-switchback",
-          "right-saddle",
+          "foothill-0",
+          "switchback-0",
+          "hollow-0",
+          "saddle-0",
+          "ridge-1",
           "mountain-shop",
+          "summit-boss",
           "summit"
         ],
         [
           "start",
-          "hard-foothill",
-          "right-switchback",
-          "left-saddle",
+          "foothill-0",
+          "switchback-1",
+          "hollow-1",
+          "saddle-1",
+          "ridge-1",
           "mountain-shop",
+          "summit-boss",
           "summit"
         ],
         [
           "start",
-          "hard-foothill",
-          "left-switchback",
-          "left-saddle",
+          "foothill-0",
+          "switchback-1",
+          "hollow-1",
+          "saddle-0",
+          "ridge-0",
           "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-0",
+          "switchback-1",
+          "hollow-1",
+          "saddle-0",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-0",
+          "switchback-1",
+          "hollow-0",
+          "saddle-0",
+          "ridge-0",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-0",
+          "switchback-1",
+          "hollow-0",
+          "saddle-0",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-2",
+          "hollow-1",
+          "saddle-1",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-2",
+          "hollow-1",
+          "saddle-0",
+          "ridge-0",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-2",
+          "hollow-1",
+          "saddle-0",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-1",
+          "hollow-1",
+          "saddle-1",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-1",
+          "hollow-1",
+          "saddle-0",
+          "ridge-0",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-1",
+          "hollow-1",
+          "saddle-0",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-1",
+          "hollow-0",
+          "saddle-0",
+          "ridge-0",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-1",
+          "hollow-0",
+          "saddle-0",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
           "summit"
         ]
       ]
@@ -229,208 +555,494 @@
     {
       "graph": {
         "seed": 2,
-        "nodes": [
-          {
-            "id": "start",
-            "x": 50,
-            "y": 94,
-            "kind": "start"
-          },
-          {
-            "id": "safe-foothill",
-            "x": 30.7,
-            "y": 77.3,
-            "kind": "knot"
-          },
-          {
-            "id": "hard-foothill",
-            "x": 68.9,
-            "y": 76.5,
-            "kind": "knot"
-          },
-          {
-            "id": "left-switchback",
-            "x": 28.9,
-            "y": 59,
-            "kind": "knot"
-          },
-          {
-            "id": "right-switchback",
-            "x": 71.6,
-            "y": 59.3,
-            "kind": "knot"
-          },
-          {
-            "id": "left-saddle",
-            "x": 30.9,
-            "y": 41.1,
-            "kind": "knot"
-          },
-          {
-            "id": "right-saddle",
-            "x": 68.8,
-            "y": 40.9,
-            "kind": "knot"
-          },
-          {
-            "id": "mountain-shop",
-            "x": 49.9,
-            "y": 24.2,
-            "kind": "shop"
-          },
-          {
-            "id": "summit",
-            "x": 50,
-            "y": 9,
-            "kind": "summit"
-          }
-        ],
         "layers": [
           [
             {
               "id": "start",
-              "x": 50,
-              "y": 94,
-              "kind": "start"
+              "stop": "start",
+              "pos": [
+                50,
+                96
+              ],
+              "hard": false
             }
           ],
           [
             {
-              "id": "safe-foothill",
-              "x": 30.7,
-              "y": 77.3,
-              "kind": "knot"
+              "id": "foothill-0",
+              "stop": "man",
+              "pos": [
+                29.9,
+                83
+              ],
+              "hard": false,
+              "theme": "man"
             },
             {
-              "id": "hard-foothill",
-              "x": 68.9,
-              "y": 76.5,
-              "kind": "knot"
+              "id": "foothill-1",
+              "stop": "man",
+              "pos": [
+                70.5,
+                83.2
+              ],
+              "hard": true,
+              "theme": "man"
             }
           ],
           [
             {
-              "id": "left-switchback",
-              "x": 28.9,
-              "y": 59,
-              "kind": "knot"
+              "id": "switchback-0",
+              "stop": "yi",
+              "pos": [
+                23.1,
+                71.1
+              ],
+              "hard": false,
+              "theme": "yi"
             },
             {
-              "id": "right-switchback",
-              "x": 71.6,
-              "y": 59.3,
-              "kind": "knot"
+              "id": "switchback-1",
+              "stop": "yi",
+              "pos": [
+                50.7,
+                71
+              ],
+              "hard": true,
+              "theme": "yi",
+              "event": "memory"
+            },
+            {
+              "id": "switchback-2",
+              "stop": "yi",
+              "pos": [
+                75.9,
+                70.4
+              ],
+              "hard": false,
+              "theme": "yi"
             }
           ],
           [
             {
-              "id": "left-saddle",
-              "x": 30.9,
-              "y": 41.1,
-              "kind": "knot"
+              "id": "hollow-0",
+              "stop": "chi",
+              "pos": [
+                29.6,
+                59.6
+              ],
+              "hard": false,
+              "theme": "chi"
             },
             {
-              "id": "right-saddle",
-              "x": 68.8,
-              "y": 40.9,
-              "kind": "knot"
+              "id": "hollow-1",
+              "stop": "chi",
+              "pos": [
+                69.8,
+                59.5
+              ],
+              "hard": true,
+              "theme": "chi"
+            }
+          ],
+          [
+            {
+              "id": "saddle-0",
+              "stop": "tan",
+              "pos": [
+                30.4,
+                47.3
+              ],
+              "hard": false,
+              "theme": "tan"
+            },
+            {
+              "id": "saddle-1",
+              "stop": "tan",
+              "pos": [
+                69.7,
+                46.7
+              ],
+              "hard": true,
+              "theme": "tan"
+            }
+          ],
+          [
+            {
+              "id": "ridge-0",
+              "stop": "chen",
+              "pos": [
+                29.2,
+                34.6
+              ],
+              "hard": false,
+              "theme": "chen"
+            },
+            {
+              "id": "ridge-1",
+              "stop": "chen",
+              "pos": [
+                69.2,
+                34.5
+              ],
+              "hard": true,
+              "theme": "chen"
             }
           ],
           [
             {
               "id": "mountain-shop",
-              "x": 49.9,
-              "y": 24.2,
-              "kind": "shop"
+              "stop": "tea",
+              "pos": [
+                49.7,
+                25
+              ],
+              "hard": false
+            }
+          ],
+          [
+            {
+              "id": "summit-boss",
+              "stop": "boss",
+              "pos": [
+                49.6,
+                14.8
+              ],
+              "hard": true
             }
           ],
           [
             {
               "id": "summit",
-              "x": 50,
-              "y": 9,
-              "kind": "summit"
+              "stop": "top",
+              "pos": [
+                50,
+                6
+              ],
+              "hard": false
             }
           ]
         ],
         "edges": [
           [
             "start",
-            "safe-foothill"
+            "foothill-0"
           ],
           [
             "start",
-            "hard-foothill"
+            "foothill-1"
           ],
           [
-            "safe-foothill",
-            "left-switchback"
+            "foothill-0",
+            "switchback-0"
           ],
           [
-            "hard-foothill",
-            "right-switchback"
+            "foothill-0",
+            "switchback-1"
           ],
           [
-            "safe-foothill",
-            "right-switchback"
+            "foothill-1",
+            "switchback-2"
           ],
           [
-            "left-switchback",
-            "left-saddle"
+            "foothill-1",
+            "switchback-1"
           ],
           [
-            "right-switchback",
-            "right-saddle"
+            "switchback-0",
+            "hollow-0"
           ],
           [
-            "left-switchback",
-            "right-saddle"
+            "switchback-1",
+            "hollow-1"
           ],
           [
-            "left-saddle",
+            "switchback-1",
+            "hollow-0"
+          ],
+          [
+            "switchback-2",
+            "hollow-1"
+          ],
+          [
+            "hollow-0",
+            "saddle-0"
+          ],
+          [
+            "hollow-1",
+            "saddle-1"
+          ],
+          [
+            "hollow-0",
+            "saddle-1"
+          ],
+          [
+            "saddle-0",
+            "ridge-0"
+          ],
+          [
+            "saddle-1",
+            "ridge-1"
+          ],
+          [
+            "saddle-0",
+            "ridge-1"
+          ],
+          [
+            "ridge-0",
             "mountain-shop"
           ],
           [
-            "right-saddle",
+            "ridge-1",
             "mountain-shop"
           ],
           [
             "mountain-shop",
+            "summit-boss"
+          ],
+          [
+            "summit-boss",
             "summit"
           ]
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "x": 50,
+            "y": 96,
+            "kind": "start",
+            "theme": "start"
+          },
+          {
+            "id": "foothill-0",
+            "x": 29.9,
+            "y": 83,
+            "kind": "knot",
+            "theme": "man"
+          },
+          {
+            "id": "foothill-1",
+            "x": 70.5,
+            "y": 83.2,
+            "kind": "knot",
+            "theme": "man"
+          },
+          {
+            "id": "switchback-0",
+            "x": 23.1,
+            "y": 71.1,
+            "kind": "knot",
+            "theme": "yi"
+          },
+          {
+            "id": "switchback-1",
+            "x": 50.7,
+            "y": 71,
+            "kind": "story",
+            "theme": "yi"
+          },
+          {
+            "id": "switchback-2",
+            "x": 75.9,
+            "y": 70.4,
+            "kind": "knot",
+            "theme": "yi"
+          },
+          {
+            "id": "hollow-0",
+            "x": 29.6,
+            "y": 59.6,
+            "kind": "knot",
+            "theme": "chi"
+          },
+          {
+            "id": "hollow-1",
+            "x": 69.8,
+            "y": 59.5,
+            "kind": "knot",
+            "theme": "chi"
+          },
+          {
+            "id": "saddle-0",
+            "x": 30.4,
+            "y": 47.3,
+            "kind": "knot",
+            "theme": "tan"
+          },
+          {
+            "id": "saddle-1",
+            "x": 69.7,
+            "y": 46.7,
+            "kind": "knot",
+            "theme": "tan"
+          },
+          {
+            "id": "ridge-0",
+            "x": 29.2,
+            "y": 34.6,
+            "kind": "knot",
+            "theme": "chen"
+          },
+          {
+            "id": "ridge-1",
+            "x": 69.2,
+            "y": 34.5,
+            "kind": "knot",
+            "theme": "chen"
+          },
+          {
+            "id": "mountain-shop",
+            "x": 49.7,
+            "y": 25,
+            "kind": "shop",
+            "theme": "tea"
+          },
+          {
+            "id": "summit-boss",
+            "x": 49.6,
+            "y": 14.8,
+            "kind": "boss",
+            "theme": "boss"
+          },
+          {
+            "id": "summit",
+            "x": 50,
+            "y": 6,
+            "kind": "summit",
+            "theme": "top"
+          }
         ]
       },
       "journeys": [
         [
           "start",
-          "safe-foothill",
-          "left-switchback",
-          "left-saddle",
+          "foothill-0",
+          "switchback-0",
+          "hollow-0",
+          "saddle-0",
+          "ridge-0",
           "mountain-shop",
+          "summit-boss",
           "summit"
         ],
         [
           "start",
-          "safe-foothill",
-          "left-switchback",
-          "right-saddle",
+          "foothill-0",
+          "switchback-0",
+          "hollow-0",
+          "saddle-0",
+          "ridge-1",
           "mountain-shop",
+          "summit-boss",
           "summit"
         ],
         [
           "start",
-          "safe-foothill",
-          "right-switchback",
-          "right-saddle",
+          "foothill-0",
+          "switchback-0",
+          "hollow-0",
+          "saddle-1",
+          "ridge-1",
           "mountain-shop",
+          "summit-boss",
           "summit"
         ],
         [
           "start",
-          "hard-foothill",
-          "right-switchback",
-          "right-saddle",
+          "foothill-0",
+          "switchback-1",
+          "hollow-1",
+          "saddle-1",
+          "ridge-1",
           "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-0",
+          "switchback-1",
+          "hollow-0",
+          "saddle-0",
+          "ridge-0",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-0",
+          "switchback-1",
+          "hollow-0",
+          "saddle-0",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-0",
+          "switchback-1",
+          "hollow-0",
+          "saddle-1",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-2",
+          "hollow-1",
+          "saddle-1",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-1",
+          "hollow-1",
+          "saddle-1",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-1",
+          "hollow-0",
+          "saddle-0",
+          "ridge-0",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-1",
+          "hollow-0",
+          "saddle-0",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
+          "summit"
+        ],
+        [
+          "start",
+          "foothill-1",
+          "switchback-1",
+          "hollow-0",
+          "saddle-1",
+          "ridge-1",
+          "mountain-shop",
+          "summit-boss",
           "summit"
         ]
       ]

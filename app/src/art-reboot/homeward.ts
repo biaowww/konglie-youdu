@@ -14,7 +14,9 @@ const shots:Record<Stop,[string,string]>={
   man:['after-man','青苔爬过碑上的名次。石缝里的细绳沾上土黄，这回谁都看得见它从哪里来。'],
   tea:['yin-awakes','亭边又见一片青叶。雨过了，叶尖还替另一边的山挂着一滴水。'],
   eaves:['owner-shadow','门闩上有一圈淡黄的灯光。门里的人终于睡着，爪印还在门外。'],
-  top:['peak-together','山这边的呼吸和山那边的掌心，终于落在同一张纸上。']
+  top:['peak-together','山这边的呼吸和山那边的掌心，终于落在同一张纸上。'],
+  boss:['fen-soft','忿把爪从闩上收回来。门里那位，终于肯自己推门。'],
+  start:['door-rhythm','山脚的第一声敲门，还是习惯先替别人回答。']
 }
 const pigmentKey='youdu-afterimages-pigment-v1'
 const colour:Partial<Record<Stop,number>>={}

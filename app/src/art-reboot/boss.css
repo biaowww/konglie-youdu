@@ -1,0 +1,9 @@
+#mini .boss-options{display:grid;gap:8px;margin:12px 0}
+#mini .boss-options button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:44px;padding:10px 12px;background:#e4dbc4;border:0;border-bottom:1px solid #a79a7b;color:#354637;text-align:left;font:inherit}
+#mini .boss-options button strong{font-weight:500}
+#mini .boss-options button span{font-size:13px;line-height:1.5;color:#71624b}
+#mini .boss-options [data-rush]{color:#87503a;border-bottom-style:dotted}
+.trial-portrait[data-boss="release"]>img{filter:grayscale(.1)}
+.trial-portrait[data-boss="doors"]>img,.trial-portrait[data-boss="listen"]>img{filter:grayscale(.75)}
+.boss-stage{line-height:1.65}
+@media(max-width:760px){#mini .boss-options button{padding:8px 10px}}

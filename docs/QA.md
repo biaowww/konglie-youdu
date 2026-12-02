@@ -56,6 +56,16 @@
 - 试听页改为明确 A／B／C 三个播放按钮：A 归山主题、B 解谜变奏、C 合玉尾声。原始十二秒动机只作对照样本，不称第四轨。十二项检查通过，报告为 `fusion-05-listening-report.json`，实图为 `fusion-05-three-tracks.jpg`。
 - `npm run build`、`npm run lint` 通过。按用户批注，下一轮改为五类主题换序＋剧情／商铺＋高难度终关，不把山铺作为终点。
 
+## 五结上行路网与守闩终关 · 2026-12-02
+
+- 正式游戏与验证脚本共用 `route-model.ts`。1000／1000 个种子通过上行、可达、五类主题、山铺位于终关前、无交叉与复现检查；721 张为 15 节点，279 张为 14 节点，完整路线为 6–15 条。报告为 `qa/route-research/report.json`，样图为 `seed-0.svg(.png)`、`seed-2.svg(.png)`。
+- `npm run build`、`npm run lint`、`node --check qa/mountain-pass/check.mjs`、`git diff --check` 通过。
+- 最终构建的真实 Chrome 五路线全部通过：wind 226、wick 229、slip 229、borrow 232、late 220 项，`problems: []`。每局均完成五类五毒、山铺备战、守闩终关、山顶、归途和卷尾，覆盖桌面、375×812 与 812×375 触控、灯／签／借光、访客隔离及重开。报告为 `fusion-06-route-report.json`，实图为 `fusion-06-map.jpg`、`fusion-06-boss.jpg`、`fusion-06-boss-touch.jpg`、`fusion-06-colophon.jpg`。
+- 终关实际验证“辨错门可恢复 → 双扣 → 一下不放行 → 两下后听回应 → 忿亲手抬闩”；不再误用落瓦巷标签。第四、五结都有独立过场回声，收藏保底说明同步为五结。
+- 归途停顿的根因是旧测试只等约 21 秒，而新归途为八幕。计时器和源码断点确认八次推进与 `leave-replay` 正常；测试改为按实际幕数等待，不跳过归途。
+- 三轨试听十二项与漫画四窗口二十四格回归通过，`problems: []`；报告为 `fusion-06-listening-report.json`、`fusion-06-folio-report.json`。构图比例、三轨按钮及 Seedance 播放行为未因地图改动回退。
+- 本记录是技术验收，不替代主创对地图可读性、终关难度与叙事感的试玩评审。公开发布后的复验另记于 `PUBLISHING.md`。
+
 ## V1：出城与 Pages 子路径候选版
 
 - `npm run build`、`npm run lint` 通过。

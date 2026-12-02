@@ -19,6 +19,7 @@ import {rollRelic, type Relic, album, openCabinet} from './reliquary'
 import { Mountain, sites, type Trial } from './trail'
 import { encounter, mini, cleared, rest, summit } from './chapters'
 import { bridge, market } from './puzzles'
+import {bossEncounter,bossCleared,bossMini,bossPuzzle} from './boss'
 type Phase = 'comic' | 'title' | 'map' | 'outer' | 'guide' | 'inner' | 'clear' | 'rest' | 'summit' | 'fen' | 'replay' | 'colophon'
 const newMountain = () => new Mountain(crypto.getRandomValues(new Uint32Array(1))[0])
 let mountain = newMountain()
@@ -75,16 +76,18 @@ function render() {
   window.clearTimeout(hintTimer); window.clearTimeout(fenTimer); pointer = null
   const views:Record<Phase,()=>string>={
     comic:()=>comicSpread(art), title:titlePage, map:()=>mountain.draw(art),
-    outer:()=>encounter(active,false,art,mountain.knotsCleared===0),guide:()=>encounter(active,true,art,mountain.knotsCleared===0),
-    inner:()=>active==='chi'?inner():mini(active,art),
-    clear:()=>cleared(active,art,reward,earned,mountain.knotsCleared,mountain.pigment), rest:()=>rest(mountain.current?.stop==='tea',art,mountain),
+    outer:()=>mountain.current?.stop==='boss'?bossEncounter(art,false):encounter(active,false,art,mountain.knotsCleared===0),guide:()=>mountain.current?.stop==='boss'?bossEncounter(art,true):encounter(active,true,art,mountain.knotsCleared===0),
+    inner:()=>mountain.current?.stop==='boss'?bossMini(art):active==='chi'?inner():mini(active,art),
+    clear:()=>mountain.visited.at(-1)?.stop==='boss'?bossCleared(art,earned,mountain.pigment):cleared(active,art,reward,earned,mountain.knotsCleared,mountain.pigment), rest:()=>rest(mountain.current?.stop==='tea',art,mountain),
     summit:()=>summit(reunion,art),
     fen:()=>fenScene(meeting,fenStep,art),
     replay:()=>replay(mountain.visited,replayStep,finalWalk,art),
     colophon:()=>colophon(mountain,art,shared,found)
   }
-  game.innerHTML = '<div class="shell">'+header()+views[phase]()+'<footer><span>空裂：游渡</span><span>'+(({comic:'归山序卷',title:'卦山来信',map:'卦山行旅',rest:'山中歇脚',summit:'山顶交界',fen:'山中有忿',replay:'回望卦山',colophon:'卷终'} as Record<string,string>)[phase]??sites[active].name)+'</span></footer></div>'
+  const place=phase==='clear'?mountain.visited.at(-1)?.stop:mountain.current?.stop
+  game.innerHTML = '<div class="shell">'+header()+views[phase]()+'<footer><span>空裂：游渡</span><span>'+(({comic:'归山序卷',title:'卦山来信',map:'卦山行旅',rest:'山中歇脚',summit:'山顶交界',fen:'山中有忿',replay:'回望卦山',colophon:'卷终'} as Record<string,string>)[phase]??(place?sites[place].name:sites[active].name))+'</span></footer></div>'
   game.dataset.phase = phase
+  game.dataset.place = place?sites[place].name:sites[active].name
   sceneScore(phase==='summit'&&reunion===3?'reunion':phase==='inner'?'puzzle':phase==='map'?'map':'story')
   game.querySelectorAll('.watch-response,.shrine-response').forEach(el=>cueFilm(el,true))
   if(phase==='replay' && (finalWalk||replayStep<mountain.visited.length-1)){
@@ -103,7 +106,7 @@ function render() {
       assist=()=>{const i=words.findIndex(w=>w.id!==undefined&&!collected.has(w.id));if(i<0)return false;showHint(false);game.querySelector('[data-glyph="'+i+'"]')?.classList.add('signed-target');return true}
     }else{
       const puzzles={yi:bridge,tan:market,chen:testimony,man:perspective}
-      assist=puzzles[active](host!,mountain.random,mountain.hard,()=>advance('finish'))
+      assist=mountain.current?.stop==='boss'?bossPuzzle(host!,mountain.random,mountain.lantern,()=>advance('finish')):puzzles[active](host!,mountain.random,mountain.hard,()=>advance('finish'))
     }
     const help=document.createElement('button')
     help.className='ask-slip';help.dataset.askSlip=''
@@ -143,7 +146,8 @@ function advance(key: string) {
     const node=mountain.choose(Number(key.slice(6)));if(!node)return
     if(node.stop==='top'){reunion=0;meetFen('peak')}
     else if(node.stop==='tea'||node.stop==='eaves'){phase='rest'}
-    else {active=node.stop;phase='outer'}
+    else if(node.stop==='boss'){active='chen';phase='outer'}
+    else {active=node.stop as Trial;phase='outer'}
   }
   if(phase==='fen'){
     if(key==='push'&&meeting==='gate'&&fenStep===0)fenStep=1
@@ -167,8 +171,8 @@ function advance(key: string) {
     let leave=true
     if(key==='buy-slip'&&tea&&mountain.ink>=1){mountain.ink--;mountain.slips++}
     else if(key==='buy-wick'&&tea&&mountain.ink>=2){mountain.ink-=2;mountain.lantern=true}
-    else if(key==='take-wind'&&!tea){mountain.wind=true;mountain.slips+=2}
-    else if(key==='borrow'&&!tea)mountain.loan=true
+    else if(key==='take-wind'){mountain.wind=true;mountain.slips+=2}
+    else if(key==='borrow')mountain.loan=true
     else leave=key==='rested'
     if(leave){mountain.complete();phase='map'}
   }
@@ -188,7 +192,7 @@ function advance(key: string) {
     focus={x:words[0].x,y:words[0].y} }
   if(key==='finish'&&phase==='inner'&&mountain.current){
     const resting=mountain.visited.find(n=>n.stop==='tea'||n.stop==='eaves')
-    reward=found?undefined:rollRelic(active,resting?.stop,mountain.rewardRandom,mountain.knotsCleared>=2)
+    reward=found?undefined:rollRelic(active,resting?.stop,mountain.rewardRandom,mountain.knotsCleared>=4)
     if(reward)found=reward
     playCue(reward?'found':'solve')
     earned=mountain.hard?2:1;mountain.ink+=earned;mountain.complete();restore(mountain.visited,earned-1);phase='clear'

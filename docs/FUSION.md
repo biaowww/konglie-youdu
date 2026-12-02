@@ -3,12 +3,13 @@
 试玩：https://biaowww.github.io/konglie-youdu-preview/fusion/
 分场景试听：https://biaowww.github.io/konglie-youdu-preview/fusion/listening.html
 
-第二轮游戏源码为 `22e2d4e`，公开静态提交为 `3f49614`；漫画修复源码为 `f16b87a`，Seedance 三轨源码为 `70f4413`。后续文档提交不改变这些构建。公开五路线与十一项试听检查均通过，详见 `PUBLISHING.md` 与 `QA.md`。
+第二轮游戏源码为 `22e2d4e`，公开静态提交为 `3f49614`；漫画修复源码为 `f16b87a`，Seedance 三轨源码为 `70f4413`。当前公开修复版为源码 `7b9d7a2`、静态提交 `37189ef`；新地图与终关已通过本机五路线验收，公开地址待本轮发布。历史验收见 `PUBLISHING.md` 与 `QA.md`。
 
 ## 下一轮设计评审与漫画修复
 
 - `docs/DESIGN_REVIEW.md` 是待主创讨论的路网、卡牌、玩法与角色提案，不是定稿；主文档对齐 `02 GDD/协作修订`。
-- `tools/route-research.mjs` 仅验证路网骨架，不接入正式游戏。1000 个种子通过检查，分布为 165 张 9 节点／4 条完整路线、835 张 10 节点／6 条完整路线。
+- `app/src/art-reboot/route-model.ts` 已是正式游戏与 `tools/route-research.mjs` 共用的路网。五类主题各出现一次且换序，山铺之后接高难度守闩终关与山顶。1000 个种子通过上行、可达、五类主题、山铺位置、无交叉与复现检查；721 张为 15 节点，279 张为 14 节点，完整路线为 6–15 条，分布见 `qa/route-research/report.json`。
+- 终关采用“辨认双扣 → 两次轻叩 → 听回应 → 忿主动抬闩”。稳焰灯和问路签指向正确门，错误门可恢复；不增加战斗或装备数值表。
 - 漫画源码 `f16b87a` 按素材比例排版，离开后首格固定为敲门终帧；公开 24 格与五路线验收通过，详见 `docs/QA.md`。
 
 ## 基线与边界
