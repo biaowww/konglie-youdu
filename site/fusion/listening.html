@@ -9,15 +9,16 @@
   <style>
     *{box-sizing:border-box}body{margin:0;background:#1d3029;color:#2e382c;font-family:"Songti SC","Noto Serif CJK SC",serif}main{width:min(92vw,820px);margin:5svh auto;padding:clamp(24px,5vw,60px);background:#eee7d4;border:1px solid #a29a7c}h1{font-weight:500;font-size:clamp(28px,5vw,44px);margin:8px 0 18px}p{line-height:1.8}small{color:#805638;letter-spacing:.1em}section{padding:25px 0;border-top:1px dotted #948a6c}h2{font-size:21px;font-weight:500}button,audio{font:inherit}button{min-height:44px;padding:8px 16px;border:1px solid #7e806a;background:transparent;color:inherit;margin:0 8px 8px 0}button[aria-pressed="true"]{background:#283e39;color:#f4ead0}audio{width:100%;margin-top:10px}.note{font-size:14px;color:#6d624f}a{color:inherit}#status{min-height:1.8em;color:#6b563a}
   </style>
-  <script type="module" crossorigin src="./assets/listening-Di9VF7xi.js"></script>
+  <script type="module" crossorigin src="./assets/listening-CEt8OxO6.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/soundscape-BF6r_4DC.js">
 </head>
 <body><main id="listening">
   <small>空裂：游渡 · 声音工作样</small><h1>让线索留在前面。</h1>
-  <p>音乐不抢先于点击播放。切换地图与解谜时，同一首歌在一秒内过渡，解谜段比地图低 10 dB。</p>
-  <section><h2>一 · 地图切入解谜</h2><p class="note">现版程序作曲试听，不冒充正式配乐。</p><button data-scene="map" aria-pressed="false">地图 · 原音量</button><button data-scene="puzzle" aria-pressed="false">解谜 · −10 dB</button><button data-stop>暂停</button><p id="status" aria-live="polite">点“地图”开始。</p></section>
-  <section><h2>二 · 合玉尾声</h2><p class="note">独立短曲，自然结束，不循环。</p><button data-coda aria-pressed="false">听合玉尾声</button></section>
-  <section><h2>三 · Seedance 十二秒动机试验</h2><p class="note">模型 doubao-seedance-2-5-260628 · 2026-12-01 · AAC 原音轨无损转封装 FLAC。仅验证生成能力，尚未通过主创听感审核，未接入游戏。</p><audio controls preload="metadata" src="./assets/art-reboot/audition-climb-seedance.flac"></audio><p class="note">46 秒请求不受当前模型支持，因此这里没有完整十六小节或循环接缝的验收结论。请用播放器实际听一遍，再决定是否采用这条生成路线。</p></section>
+  <p>音乐不抢先于点击播放。地图与解谜各自拥有音轨，在一秒内淡出、换轨、淡入；解谜段比地图低 10 dB。</p>
+  <section><h2>一 · 地图切入解谜</h2><p class="note">Seedance A／B 双轨，真实使用游戏内的换轨与混音逻辑；不是人工作曲定稿。</p><button data-scene="map" aria-pressed="false">地图 · 原音量</button><button data-scene="puzzle" aria-pressed="false">解谜 · −10 dB</button><button data-stop>暂停</button><p id="status" aria-live="polite">点“地图”开始。</p></section>
+  <section><h2>二 · 合玉尾声</h2><p class="note">Seedance C · 独立短曲，自然结束，不循环。</p><button data-coda aria-pressed="false">听合玉尾声</button></section>
+  <section><h2>三 · Seedance 十二秒动机试验</h2><p class="note">模型 doubao-seedance-2-5-260628 · 2026-12-01 · AAC 原音轨无损转封装 FLAC。保留原始动机供溯源与比较，不直接循环播放；A 为主题编排，B／C 各自独立生成。</p><audio controls preload="metadata" src="./assets/art-reboot/audition-climb-seedance.flac"></audio><p class="note">46 秒请求不受当前模型支持，因此这里没有完整十六小节或循环接缝的验收结论。请用播放器实际听一遍，再决定是否采用这条生成路线。</p></section>
   <p><a href="./index.html">← 回到融合试玩</a></p>
 </main></body>
 </html>
