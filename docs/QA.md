@@ -74,7 +74,8 @@
 - “游渡纪事”共八章，沿用旧物随机掉落与第五结保底，按固定顺序呈现章节标题、原画和短故事。检查锁定态、对应旧物解锁、少量关键字强调、原画解码、无第二层卡框及无横向溢出；访客不写本机档案。
 - 序章同步为五处心结，玩法手记、首关引导与收藏保底说明均更新。漫画四窗口二十四格回归通过，报告为 `fusion-07-folio-report.json`。
 - 实图：`fusion-07-story-page.jpg`、`fusion-07-story-touch.jpg`、`fusion-07-timeline-locked.jpg`、`fusion-07-cooperation.jpg`、`fusion-07-eaves.jpg`。桌面内置浏览器另实际走过“设定 → 收藏图志 → 游渡纪事”。
-- 这些是可玩候选与技术验收，不替代主创对首次理解成本、故事语气与原画风格的评审，也不自动更新主 GDD。公开复验另记于 `PUBLISHING.md`。
+- 公开地址再次完成同样五路线，数量为 wind 237、wick 239、slip 238、borrow 241、late 229，`problems: []`；公开漫画二十四格与十二项试听也通过。报告为 `fusion-07-public-flow-report.json`、`fusion-07-public-folio-report.json`、`fusion-07-public-listening-report.json`。
+- 这些是可玩候选与技术验收，不替代主创对首次理解成本、故事语气与原画风格的评审，也不自动更新主 GDD。发布信息另记于 `PUBLISHING.md`。
 
 ## V1：出城与 Pages 子路径候选版
 
