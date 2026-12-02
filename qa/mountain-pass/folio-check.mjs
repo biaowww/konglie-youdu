@@ -45,6 +45,7 @@ try{
     const device={width,height,frames:[]};report.devices.push(device)
     for(let index=0;index<6;index++){
       const state=await ev(`(()=>{const first=document.querySelector('.cut-0'),visible=Array.from(first.querySelectorAll('.panel-window>img,.panel-window>video')).filter(img=>{const s=getComputedStyle(img);return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)>.05}).map(el=>({tag:el.tagName,src:el.getAttribute('src')}));const panel=document.querySelector('.ink-panel.reading'),frame=panel.querySelector('.panel-window').getBoundingClientRect();return{index:${index},action:first.dataset.action,visible,frameRatio:frame.width/frame.height,expectedRatio:Number(panel.dataset.ratio??(${index}===2?1:2)),videoState:Array.from(first.querySelectorAll('video')).map(v=>({opacity:getComputedStyle(v).opacity,className:v.className,current:v.dataset.current,time:v.currentTime})),nativeVideoControls:Array.from(document.querySelectorAll('video')).some(v=>v.controls)}})()`)
+      state.layout=await ev(`(()=>{const leaves=Array.from(document.querySelectorAll('.folio-leaf')).filter(el=>el.getBoundingClientRect().width>0).map(el=>{const r=el.getBoundingClientRect();return{width:r.width,height:r.height}});return{equal:leaves.length===1||leaves.every(r=>Math.abs(r.width-leaves[0].width)<2&&Math.abs(r.height-leaves[0].height)<2),previewFull:Array.from(document.querySelectorAll('.ink-panel:not(.reading)')).every(panel=>{const r=panel.getBoundingClientRect(),w=panel.querySelector('.panel-window').getBoundingClientRect();return r.height<3||Math.abs(r.height-w.height)<=2})}})()`)
       state.width=width;state.height=height;device.frames.push(state)
       const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:86})
       fs.writeFileSync(path.join(output,`${phase}-${width}x${height}-${index}.jpg`),Buffer.from(shot.data,'base64'))
@@ -56,6 +57,7 @@ try{
   const duplicates=report.devices.flatMap(device=>device.frames.filter(frame=>frame.index>0&&frame.visible.length!==1).map(frame=>({width:device.width,index:frame.index,visible:frame.visible})))
   const ratios=report.devices.flatMap(device=>device.frames.filter(frame=>Math.abs(frame.frameRatio-frame.expectedRatio)>.025).map(frame=>({width:device.width,index:frame.index,actual:frame.frameRatio,expected:frame.expectedRatio})))
   report.duplicates=duplicates;report.ratioMismatches=ratios
-  if(duplicates.length||ratios.length||problems.length)throw Error('漫画画面状态或比例验收失败')
+  report.layoutFailures=report.devices.flatMap(device=>device.frames.filter(frame=>!frame.layout.equal||!frame.layout.previewFull).map(frame=>({width:device.width,index:frame.index,...frame.layout})))
+  if(duplicates.length||ratios.length||report.layoutFailures.length||problems.length)throw Error('漫画画面状态或比例验收失败')
 }catch(error){report.error=String(error);process.exitCode=1}
-finally{fs.writeFileSync(path.join(output,phase+'-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({phase,duplicates:report.duplicates,ratioMismatches:report.ratioMismatches,problems:problems.length,error:report.error}));chrome.kill()}
+finally{fs.writeFileSync(path.join(output,phase+'-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({phase,duplicates:report.duplicates,ratioMismatches:report.ratioMismatches,layoutFailures:report.layoutFailures,problems:problems.length,error:report.error}));chrome.kill()}

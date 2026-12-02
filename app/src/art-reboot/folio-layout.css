@@ -1,9 +1,11 @@
-.comic-folio .folio-pages{grid-template-columns:1.35fr 1fr}
-.comic-folio .folio-pages:has(.leaf-3 .reading){grid-template-columns:1fr 1.35fr}
-.comic-folio .folio-cells{height:auto}
-.comic-folio .folio-cells:has(.reading){grid-template: auto / repeat(2,minmax(0,1fr));height:auto}
-.comic-folio .folio-leaf:not(:has(.reading)) .folio-cells{height:auto;max-height:none;grid-template-rows:auto}
-.comic-folio .ink-panel:not(.reading){align-self:center}
+.comic-folio .folio-pages,.comic-folio .folio-pages:has(.leaf-3 .reading){grid-template-columns:repeat(2,minmax(0,1fr))}
+.comic-folio .folio-leaf{display:flex;flex-direction:column}
+.comic-folio .folio-cells{height:auto;flex:1}
+.comic-folio .folio-cells:has(.reading){grid-template: auto / repeat(2,minmax(0,1fr));height:auto;flex:0 0 auto}
+.comic-folio .folio-leaf:not(:has(.reading)) .folio-cells{height:100%;max-height:none;grid-template-rows:repeat(2,minmax(0,1fr))}
+.comic-folio .ink-panel:not(.reading){align-self:stretch;height:100%;min-height:0}
+.comic-folio .ink-panel:not(.reading) .panel-window{height:100%;aspect-ratio:auto}
+.comic-folio .ink-panel:not(.reading) .panel-window>img{object-fit:cover}
 .comic-folio .panel-window{height:auto;aspect-ratio:2;position:relative}
 .comic-folio [data-ratio="1"] .panel-window{aspect-ratio:1}
 .comic-folio .panel-window>img,.comic-folio .panel-window>.gate-film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transform:none}

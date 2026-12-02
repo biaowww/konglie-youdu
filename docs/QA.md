@@ -50,6 +50,12 @@
 - 公开地址再次完成五条路线与十二项试听检查，`problems: []`，报告为 `fusion-04-public-audio-flow-report.json`、`fusion-04-public-listening-report.json`。
 - 这些是技术验收，不替代手机外放、耳机与主创的音乐审美判断。A 不是一次生成的完整十六小节新曲。
 
+## 等宽书页与三轨入口 · 2026-12-02
+
+- 左右书页等宽，预览格填满可用高度；当前阅读格仍保留素材比例。24 格检查无叠图、无比例失配、无书页尺寸／预览空白问题，报告为 `fusion-05-layout-report.json`，实图为 `fusion-05-folio-desktop.jpg`。
+- 试听页改为明确 A／B／C 三个播放按钮：A 归山主题、B 解谜变奏、C 合玉尾声。原始十二秒动机只作对照样本，不称第四轨。十二项检查通过，报告为 `fusion-05-listening-report.json`，实图为 `fusion-05-three-tracks.jpg`。
+- `npm run build`、`npm run lint` 通过。按用户批注，下一轮改为五类主题换序＋剧情／商铺＋高难度终关，不把山铺作为终点。
+
 ## V1：出城与 Pages 子路径候选版
 
 - `npm run build`、`npm run lint` 通过。

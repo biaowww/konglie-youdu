@@ -5,6 +5,7 @@
 - 主 GDD（SSOT，协作修订）：`Drive/元艺极客和超元/ProjectBreach/游戏共创Callab（x甜菜）/02 GDD/协作修订/空裂：游渡-主GDD-协作版.docx`
 - 关卡流程（SSOT，协作修订）：`Drive/元艺极客和超元/ProjectBreach/游戏共创Callab（x甜菜）/02 GDD/协作修订/游渡-关卡流程和解密-协作版.docx`
 - 原始 GDD 保留作历史底稿，不覆盖；新设计先以提案／批注讨论，确认后用黄色高亮回写协作版。
+- 文档式 Q&A：`02 GDD/协作修订/游渡-下一轮设计评审提案.docx`。读取全部 Word 批注并保留用户 `e29187` 的内容；回复使用新批注，保存前在本地 `release/` 留备份。不要把讨论提案当作主 GDD 定稿。
 - 美术：`Drive/元艺极客和超元/ProjectBreach/游戏共创Callab（x甜菜）/03 Art/`
 - AI 美术管线运行手册：`Drive/biaoOS/domains/konglie/assets/AI_Art_Pipeline_Runtime.md`（调用前必读）
 - 开发 PRD：`Drive/元艺极客和超元/ProjectBreach/游戏共创Callab（x甜菜）/ai-playground/空裂：游渡-完整开发PRD+agentEdited.docx`
