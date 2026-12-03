@@ -31,9 +31,9 @@ const scenes={
     end:'桥面合上，只有一串湿鞋印朝着山顶。忿先让我的爪落稳，才把自己的爪收回来。',
     heading:'脚印朝山上去',card:'拓下的鞋纹',memory:'渡走湿路时右脚总稍稍往外撇。游认得这道弯，隔着雾也认得。'},
   tan:{
-    outer:'渡寄出的家书和旧鱼铃被扣在集市。忿收下每一样落物，连抬爪替我指路的空都没有。',
-    line:'“这包要是明天用得上呢？”包袱绳崩开时，它先护住了我脚边的那封信。',
-    inner:'布袋容量有限。接住渡的家书和旧鱼铃，点袋里的杂物就能放下。错过的东西还会落回来。',
+    outer:'集市要收了。渡的家书、旧鱼铃和灯芯都在摊上。游想把它们全带走，却发现一拿满，就听不见半玉的回应。',
+    line:'“留一件给别人，也算给自己留条路。”',
+    inner:'先点每件旧物听懂它，再点一次决定带不带。带走什么，会改变后面的观察与行动。',
     end:'信纸上印着一圈鱼铃的锈。渡记得我爱听这声响。我把两件东西贴在一起，铃轻轻响了。',
     heading:'有两样值得带走',card:'鱼形旧铃',memory:'铃舌掉过一次。渡用烧黑的小铜丝修好，从此它只响很轻的一声。'}
 }
@@ -64,12 +64,10 @@ export function mini(kind:Trial,art:Art){
 export function cleared(kind:Trial,art:Art,reward:Relic|undefined,earn:number,index:number,pigment=earn){
   const s=scenes[kind]
   const result=kind==='yi'?sites.yi.image:'after-'+kind
-  return '<section class="story-page"><div class="after-scene cleared-wash outcome"><img class="story-art" src="'+art(result)+'" alt="'+s.heading+'">'+(kind==='yi'?film('fen-bridge','再看忿松爪'):kind==='chi'?film('chi-step','再看游踏上石阶'):film('after-'+kind,{tan:'再听旧铃',chen:'再看瓦下',man:'再看水落'}[kind]))+'</div><div class="story-copy"><small>卦山行旅　／　解开第'+index+'处心结</small><h1>'+s.heading+'</h1><p>'+s.end+'</p><p class="knock-reply">'+['半玉轻震。山那边，渡第一次听见我走路的声音。','我敲了敲半玉。渡回了两声，这次听得清了。','山顶传来两声轻叩。我抬头，已经看得见渡的手。','我把一路听见的声音收进半玉。门后不再只有“没事”。','守闩的暗号从山下传回来。渡在山那边，等我一起回答。'][index-1]+'</p>'+'<p class="route-sign">带回墨钱 '+earn+' 枚。'+(earn===2?'两墨沿山脊洇开。':'一墨在脚下洇开。')+'</p>'+pigmentGauge(pigment,earn)+(reward?rewardSlip(reward):'')+go('沿复色的路继续','onward')+'<button class="quiet" data-do="back">回望来路</button>'+'</div></section>'
+  return '<section class="story-page"><div class="after-scene cleared-wash outcome"><img class="story-art" src="'+art(result)+'" alt="'+s.heading+'">'+(kind==='yi'?film('fen-bridge','再看忿松爪'):kind==='chi'?film('chi-step','再看游踏上石阶'):film('after-'+kind,{tan:'再听旧铃',chen:'再看瓦下',man:'再看水落'}[kind]))+'</div><div class="story-copy"><small>卦山行旅　／　解开第'+index+'处心结</small><h1>'+s.heading+'</h1><p>'+s.end+'</p><p class="knock-reply">'+['半玉轻震。山那边，渡第一次听见我走路的声音。','我敲了敲半玉。渡回了两声，这次听得清了。','山顶传来两声轻叩。我抬头，已经看得见渡的手。','我把一路听见的声音收进半玉。门后不再只有“没事”。','守闩的暗号从山下传回来。渡在山那边，等我一起回答。'][index-1]+'</p>'+'<p class="route-sign">山色 +'+earn+' 墨。'+(earn===2?'两墨沿山脊洇开。':'一墨在脚下洇开。')+'</p>'+pigmentGauge(pigment,earn)+(reward?rewardSlip(reward):'')+go('沿复色的路继续','onward')+'<button class="quiet" data-do="back">回望来路</button>'+'</div></section>'
 }
-export function rest(tea:boolean,art:Art,m:Mountain){
-  const choice=(name:string,key:string,ok=true)=>'<button class="quiet" data-do="'+key+'" '+(ok?'':'disabled')+'>'+name+'</button>'
-  const goods=tea?choice('一墨 · 换一支问路签','buy-slip',m.ink>=1)+choice('两墨 · 改稳焰灯，余途险题变缓','buy-wick',m.ink>=2)+choice('接下风灯 · 得两签，余途皆险','take-wind')+choice('借一束光 · 免费指点一次','borrow'):choice('借一束光 · 免费指点一次','borrow')+choice('接下风灯 · 得两签，余途皆险','take-wind')
-  return '<section class="story-page"><img class="story-art" src="'+art(tea?'yin-awakes':'owner-shadow')+'" alt="'+(tea?'隐在猫神像旁看店':'门后有人起身查闩')+'"><div class="story-copy"><small>'+m.purse()+'</small><h1>'+(tea?'听雨亭 · 只做一单':'檐下两盏灯')+'</h1><p>'+(tea?'隐摊开毛爪，墨钱把它染成了花脸。“庙里说，指路不得收费。灯油那边，可没接到通知。”它只够送你一程。':'门里的人睡了，忿还在值夜。“借光不用还。拿风灯的话，倒有两张签作工钱。就是上山会迎风。”')+'</p><div class="turn-acts">'+goods+go('收起行囊，继续走','rested')+'</div></div></section>'
+export function rest(_tea:boolean,art:Art,m:Mountain){
+  return '<section class="story-page"><img class="story-art" src="'+art('owner-shadow')+'" alt="门后有人终于睡着，门外还留着一盏灯"><div class="story-copy"><small>'+m.purse()+(_tea?' · 听雨亭':' · 半山回声')+'</small><h1>半山 · 两盏灯</h1><p>门里的人终于睡下。忿没有再拦路，只把门闩轻轻扶着。游坐下来听了一会儿：有人守夜，不等于要把谁留下。</p><p>这里没有东西要买。带上来的信物，已经够你走完这条路。</p><div class="turn-acts">'+go('记住灯光，继续走','rested')+'</div></div></section>'
 }
 export function summit(step:number,art:Art){
   if(step===3)return '<section class="story-page"><div class="after-scene peak-film"><img class="story-art" src="'+art('peak-together')+'" alt="手与爪在纸缝处相遇，两半玉合成一枚">'+film('summit-answer','再看这一叩')+'</div><div class="story-copy"><small>山顶交界　／　重逢</small><h1>第三下，是我敲的。</h1><p>渡摸到我耳后的硬毛，手停了。“我赶着出门的那些年，你连睡觉也朝着门。”这回他把手放平。我自己凑过去。两半玉磕出一声，接缝还在。</p>'+go('带渡走一遍来时路','homeward')+'</div></section>'

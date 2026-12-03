@@ -1,17 +1,18 @@
 import {clearSign,signTarget} from './guidance'
 import {playCue} from './soundscape'
+import type {Approach} from './trail'
 import './chen-scene.css'
 
 type Art=(name:string)=>string
 type Observation='beam'|'paw'|'mouse'
-type Action='stabilize'|'guide'|'release'|'rush'
+type Action='stabilize'|'guide'|'release'|'rush'|'cover'
 type Aid=()=>boolean
 
 export function chenMini(art:Art){
   return '<section class="trial-paper chen-live"><div class="chen-stage trial-portrait"><img class="chen-art" draggable="false" src="'+art('chen-scene-v1')+'" alt="游在左侧观察，断梁在左，忿在右侧撑瓦，小鼠在瓦下，右下有空隙"></div><div id="mini"></div></section>'
 }
 
-export function testimony(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void):Aid{
+export function testimony(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void,approach?:Approach):Aid{
   const observations:{id:Observation,label:string,x:number,y:number,line:string}[]=[
     {id:'beam',label:'看断梁',x:7,y:10,line:'梁心已经朽空。直接拨瓦，整片都会滑下来。'},
     {id:'paw',label:'看撑瓦的爪',x:62,y:34,line:'忿的爪一直承受斜瓦的重量。它若先松爪，小鼠就危险了。'},
@@ -21,7 +22,7 @@ export function testimony(host:HTMLElement,random:()=>number,hard:boolean,win:()
   const scene=host.closest('.chen-live')!.querySelector<HTMLElement>('.chen-stage')!
   const image=scene.querySelector<HTMLImageElement>('.chen-art')!
   const seen=new Set<Observation>()
-  let stable=false,safe=false
+  let stable=false,safe=false,covered=false
   host.innerHTML='<div class="puzzle-head"><small>游 · 落瓦巷</small><h2>先别碰瓦。</h2><p>要穿过去，但别让任何人受伤。先看梁、爪和小鼠，再决定怎么做。</p></div><div class="chen-actions"></div><p class="puzzle-note" aria-live="polite"></p>'
   const note=host.querySelector<HTMLElement>('.puzzle-note')!
   for(const item of observations){
@@ -44,7 +45,8 @@ export function testimony(host:HTMLElement,random:()=>number,hard:boolean,win:()
     image.src=import.meta.env.BASE_URL+'assets/art-reboot/'+(safe?'chen-mouse-safe-v1':'chen-scene-v1')+'.webp'
     image.alt=safe?'小鼠已经到右下空地，忿仍撑瓦，游在观察':'游在左侧观察，断梁在左，忿在右侧撑瓦，小鼠在瓦下，右下有空隙'
     scene.querySelectorAll<HTMLButtonElement>('[data-observe]').forEach(mark=>mark.classList.toggle('observed',seen.has(mark.dataset.observe as Observation)))
-    host.querySelector('.chen-actions')!.innerHTML=seen.size===3?'<button data-action="stabilize" '+(stable?'disabled':'')+'>'+(stable?'梁已稳住':'用半玉稳住断梁')+'</button><button data-action="guide" '+(safe?'disabled':'')+'>'+(safe?'小鼠已脱险':'把光落在右下空隙')+'</button><button data-action="release">让忿慢慢松爪</button><button class="chen-rush" data-action="rush">直接拨开瓦</button>':''
+    const cover=approach?.flame?'<button data-action="cover" '+(covered?'disabled':'')+'>'+(covered?'灯已罩住':'罩住灯火，听小鼠')+'</button>':''
+    host.querySelector('.chen-actions')!.innerHTML=seen.size===3?cover+'<button data-action="stabilize" '+(stable?'disabled':'')+'>'+(stable?'梁已稳住':'用半玉稳住断梁')+'</button><button data-action="guide" '+(safe?'disabled':'')+'>'+(safe?'小鼠已脱险':'把光落在右下空隙')+'</button><button data-action="release">让忿慢慢松爪</button><button class="chen-rush" data-action="rush">直接拨开瓦</button>':''
   }
   function observe(id:Observation){
     seen.add(id)
@@ -65,6 +67,13 @@ export function testimony(host:HTMLElement,random:()=>number,hard:boolean,win:()
       playCue('incorrect')
       return
     }
+    if(action==='cover'){
+      covered=true
+      note.textContent='游先把灯火罩暗。小鼠终于敢从瓦下探出头。'
+      playCue('turn')
+      draw()
+      return
+    }
     if(action==='stabilize'){
       if(stable){note.textContent='梁已经稳住了。';return}
       stable=true
@@ -74,7 +83,8 @@ export function testimony(host:HTMLElement,random:()=>number,hard:boolean,win:()
       return
     }
     if(action==='guide'){
-      if(hard&&!stable){note.textContent='梁还在晃。小鼠一动，瓦也会动。先稳梁，再引它出来。';playCue('incorrect');return}
+      if(approach?.flame&&!covered){note.textContent='光太亮，小鼠不敢探头。先罩住灯，再引它去空隙。';playCue('incorrect');return}
+      if(hard&&!stable&&!approach?.bell){note.textContent='梁还在晃。小鼠一动，瓦也会动。先稳梁，再引它出来。';playCue('incorrect');return}
       if(safe){note.textContent='小鼠已经在右下的空地上。';return}
       safe=true
       note.textContent='游没有碰鼠，只把光落在右下空隙。小鼠沿着没有落瓦的地方出去了。'

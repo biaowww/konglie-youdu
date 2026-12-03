@@ -2,14 +2,17 @@ import './map-progress.css'
 import {knots} from './fieldbook'
 import {generateRoute,routeCurve,seeded,start,type RouteNode,type RouteEdge} from './route-model'
 export type Trial = 'chi' | 'yi' | 'tan' | 'chen' | 'man'
+export type PathKind = 'flame' | 'bell' | 'cord'
+export type Approach = {flame:boolean,bell:boolean,cord:boolean,keepsakes:Set<'letter'|'bell'|'wick'>}
 type Node=RouteNode
 export const sites:Record<string,{name:string,task:string,image:string,marker:string,poison?:string}>={
   chi: {name:'山腰古寺', task:'提灯辨影', image:'lanterns', marker:'site-chi', poison:'痴'},
   yi: {name:'回身桥',task:'滑纹接桥',image:'fen-bridge',marker:'site-yi',poison:'疑'},
-  tan: {name:'松下集',task:'接物取舍',image:'fen-market',marker:'site-tan',poison:'贪'},
+  tan: {name:'松下集',task:'旧物取舍',image:'fen-market',marker:'site-tan',poison:'贪'},
   chen:{name:'落瓦巷',task:'勘验瓦响',image:'ember-eaves',marker:'site-rest',poison:'嗔'},
   man:{name:'量高坪',task:'俯身认路',image:'rank-stones',marker:'site-yi',poison:'慢'},
-  tea: {name:'听雨亭',task:'备战终关',image:'site-rest',marker:'site-rest'},
+  tea: {name:'听雨亭',task:'听雨歇脚',image:'site-rest',marker:'site-rest'},
+  eaves: {name:'半山回声',task:'听一段旧事',image:'owner-shadow',marker:'site-rest'},
   boss: {name:'守闩终关',task:'听懂忿的阻拦',image:'fen-latch',marker:'site-chi'},
   top: {name:'山顶交界',task:'与渡重逢',image:'peak-apart',marker:'site-chi'},
 }
@@ -21,7 +24,7 @@ const markPaths = {
   top:'<path d="M16 6a11 11 0 1 0 0 22l-3-7 4-5-3-5zm5 1 3 7-4 5 3 6q14-9-2-18Z"/>'
 }
 function mark(n:Node,hard:boolean){
-  const key=n.stop==='top'||n.stop==='tea'||n.stop==='boss'?n.stop:hard?'hard':'trial'
+  const key=n.stop==='eaves'?'tea':n.stop==='top'||n.stop==='tea'||n.stop==='boss'?n.stop:hard?'hard':'trial'
   return '<svg class="trail-mark" viewBox="0 0 36 36" aria-hidden="true">'+markPaths[key]+'</svg>'
 }
 export function pigmentGauge(total:number,added=0){
@@ -43,14 +46,10 @@ export class Mountain{
   readonly rewardRandom:()=>number
   readonly layers:Node[][]
   readonly edges:RouteEdge[]
-  readonly restStage=5
   readonly visited:Node[]=[]
+  readonly keepsakes=new Set<'letter'|'bell'|'wick'>()
   current:Node|null=null
-  slips=1
-  ink=0
-  lantern=false
-  wind=false
-  loan=false
+  path?:PathKind
   constructor(seed:number){
     const route=generateRoute(seed)
     this.layers=route.layers.slice(1)
@@ -91,16 +90,17 @@ export class Mountain{
     try{await slide.finished}finally{slide.cancel();board.removeAttribute('data-walking')}
     return board.isConnected&&!document.querySelector('dialog[open]')&&!document.hidden
   }
-  difficulty(n:Node){return n.stop==='boss'||((n.hard||this.wind)&&!this.lantern)}
+  difficulty(n:Node){return n.stop==='boss'||n.hard}
+  get lantern(){return this.path==='flame'}
   get knotsCleared(){return this.visited.filter(n=>'poison' in sites[n.stop]).length}
   get hard(){return this.current?this.difficulty(this.current):false}
   kind(n:Node){
     if(n.stop==='top')return '交界'
-    if(n.stop==='tea')return '山铺'
-    if(n.stop==='boss')return '高难度终关'
+    if(n.stop==='eaves')return '回声'
+    if(n.stop==='boss')return '最终揭示'
     return (this.difficulty(n)?'险关':'普通关')+'·'+sites[n.stop].poison
   }
-  purse(){return '问路签 '+this.slips+'　墨钱 '+this.ink+(this.lantern?'　稳焰灯':this.wind?'　迎风':'')+(this.loan?'　借光一次':'')}
+  purse(){return this.path?({flame:'稳焰灯',bell:'旧鱼铃',cord:'麻绳短笺'} as const)[this.path]:'未选信物'}
   draw(asset:(k:string)=>string){
     const choices=this.choices,stage=this.visited.length
     const current=this.visited.at(-1)?.pos??start
@@ -119,15 +119,15 @@ export class Mountain{
       return idx>=0?'<button '+attr+' class="landmark ready" data-do="route-'+idx+'" aria-label="前往'+sites[n.stop].name+'">'+inside+'</button>':'<div '+attr+' class="landmark '+(done?'done':'distant')+'">'+inside+'</div>'
     }).join('')
     const routeNote=(n:Node)=>{
-      if(n.stop==='tea')return '备战终关'
-      if(n.stop==='boss')return this.lantern?'稳焰灯照出伪闩 · 两墨':'高难度终关 · 两墨'
+      if(n.stop==='eaves')return '听半山旧事'
+      if(n.stop==='boss')return '最终揭示 · 山色二墨'
       if(n.stop==='top')return '回应渡的暗号'
       const ahead=this.layers[stage+1]?.filter(next=>this.connected(stage+1,n,next))??[]
       const next=ahead.length===1?' · 通往'+sites[ahead[0].stop].name:' · 后有岔路'
-      const effect=n.hard&&this.lantern?'稳焰灯已减弱 · 一墨':this.difficulty(n)?'难题 · 两墨':'一墨'
+      const effect=this.difficulty(n)?'多一步 · 山色二墨':'山色一墨'
       return effect+next
     }
     const selectedPaths=choices.map((n,i)=>{const road=routeCurve(current,n.pos);return road?'<path class="open-way" data-walk-to="'+i+'" d="'+road+'"/>':''}).join('')
-    return '<section class="atlas five-map"><div class="map-paint"><img class="mountains" src="'+asset('dot-map')+'" alt="卦山五结及完整岔路"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="soft-ink" filterUnits="userSpaceOnUse" x="-25" y="-25" width="150" height="150"><feGaussianBlur stdDeviation="2.2"/></filter></defs>'+paintedGround(this.visited,asset)+'<path class="future-way" d="'+roads.join(' ')+'"/>'+selectedPaths+'<path class="walked" d="'+route+'"/></svg>'+signs+'<span class="traveller '+(stage?'at-stop':'')+'" style="left:'+current[0]+'%;top:'+current[1]+'%" role="img" aria-label="游在'+(this.visited.length?sites[this.visited.at(-1)!.stop].name:'山脚')+'"><svg viewBox="78 110 166 158" aria-hidden="true"><image href="'+asset('you-icon')+'" width="366" height="512"/></svg></span><span class="map-start">山脚</span>'+pigmentGauge(this.pigment)+'<div class="map-legend"><div class="dot-legend">'+(['trial','hard','tea','boss','top'] as const).map((k,i)=>'<span><svg viewBox="0 0 36 36" aria-hidden="true">'+markPaths[k]+'</svg>'+['解结','险关','山铺','终关','山顶'][i]+'</span>').join('')+'</div></div></div><aside class="map-key"><small>五结山图　／　'+this.purse()+'</small><h1>往山那边去</h1><p>五类心结换序。备好灯与签，再听终关的回答。</p><div class="map-count">已解 '+this.knotsCleared+' / 5</div><nav>'+choices.map((n,i)=>'<button data-do="route-'+i+'"><strong>'+('poison' in sites[n.stop]?knots[n.stop as Trial].action:sites[n.stop].task)+'</strong><span>'+sites[n.stop].name+' · '+this.kind(n)+'　'+routeNote(n)+'</span></button>').join('')+'</nav></aside></section>'
+    return '<section class="atlas five-map"><div class="map-paint"><img class="mountains" src="'+asset('dot-map')+'" alt="卦山五结及完整岔路"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="soft-ink" filterUnits="userSpaceOnUse" x="-25" y="-25" width="150" height="150"><feGaussianBlur stdDeviation="2.2"/></filter></defs>'+paintedGround(this.visited,asset)+'<path class="future-way" d="'+roads.join(' ')+'"/>'+selectedPaths+'<path class="walked" d="'+route+'"/></svg>'+signs+'<span class="traveller '+(stage?'at-stop':'')+'" style="left:'+current[0]+'%;top:'+current[1]+'%" role="img" aria-label="游在'+(this.visited.length?sites[this.visited.at(-1)!.stop].name:'山脚')+'"><svg viewBox="78 110 166 158" aria-hidden="true"><image href="'+asset('you-icon')+'" width="366" height="512"/></svg></span><span class="map-start">山脚</span>'+pigmentGauge(this.pigment)+'<div class="map-legend"><div class="dot-legend">'+(['trial','hard','tea','boss','top'] as const).map((k,i)=>'<span><svg viewBox="0 0 36 36" aria-hidden="true">'+markPaths[k]+'</svg>'+['解结','险关','回声','终关','山顶'][i]+'</span>').join('')+'</div></div></div><aside class="map-key"><small>五结山图　／　'+this.purse()+'</small><h1>往山那边去</h1><p>五类心结换序。信物改变观察与行动，不替你作答。</p><div class="map-count">已解 '+this.knotsCleared+' / 5</div><nav>'+choices.map((n,i)=>'<button data-do="route-'+i+'"><strong>'+('poison' in sites[n.stop]?knots[n.stop as Trial].action:sites[n.stop].task)+'</strong><span>'+sites[n.stop].name+' · '+this.kind(n)+'　'+routeNote(n)+'</span></button>').join('')+'</nav></aside></section>'
   }
 }

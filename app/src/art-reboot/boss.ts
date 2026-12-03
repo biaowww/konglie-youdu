@@ -16,7 +16,7 @@ export function bossMini(art:Art){
 }
 
 export function bossCleared(art:Art,earned:number,pigment=earned){
-  return '<section class="story-page"><div class="after-scene cleared-wash outcome"><img class="story-art" src="'+art('fen-soft')+'" alt="忿收起了扣在门闩上的爪子"></div><div class="story-copy"><small>守闩终关　／　忿亲手抬闩</small><h1>闩开了，路还在。</h1><p>忿没有把主人交给谁。它只是把爪从闩上收回来。门里那位，也终于肯自己推门。</p><p class="knock-reply">我没有再推。门后先响了两下，这一次，是里面的人回答我。</p><p class="route-sign">带回墨钱 '+earned+' 枚。稳焰灯和问路签，都留在了真正用得上的地方。</p>'+pigmentGauge(pigment,earned)+'<button class="primary" data-do="onward">去山顶，听渡的回答<span aria-hidden="true">→</span></button><button class="quiet" data-do="back">回望来路</button></div></section>'
+  return '<section class="story-page"><div class="after-scene cleared-wash outcome"><img class="story-art" src="'+art('fen-soft')+'" alt="忿收起了扣在门闩上的爪子"></div><div class="story-copy"><small>守闩终关　／　忿亲手抬闩</small><h1>闩开了，路还在。</h1><p>忿没有把主人交给谁。它只是把爪从闩上收回来。门里那位，也终于肯自己推门。</p><p class="knock-reply">我没有再推。门后先响了两下，这一次，是里面的人回答我。</p><p class="route-sign">山色 +'+earned+' 墨。信物改变了上山的方式，最后开门的是忿自己。</p>'+pigmentGauge(pigment,earned)+'<button class="primary" data-do="onward">去山顶，听渡的回答<span aria-hidden="true">→</span></button><button class="quiet" data-do="back">回望来路</button></div></section>'
 }
 
 export function bossPuzzle(host:HTMLElement,random:()=>number,lantern:boolean,win:()=>void):Aid{

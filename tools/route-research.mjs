@@ -10,7 +10,7 @@ function generate(seed){
   const route=generateRoute(seed)
   return{...route,nodes:route.layers.flat().map(node=>({
     id:node.id,x:node.pos[0],y:node.pos[1],
-    kind:node.stop==='start'?'start':node.stop==='tea'?'shop':node.stop==='boss'?'boss':node.stop==='top'?'summit':node.event==='memory'?'story':'knot',
+    kind:node.stop==='start'?'start':node.stop==='eaves'?'story':node.stop==='boss'?'boss':node.stop==='top'?'summit':node.event==='memory'?'story':'knot',
     theme:node.stop,
   }))}
 }
@@ -41,7 +41,7 @@ function validate(graph){
   const journeys=paths(graph)
   checks['至少四条完整路线']=journeys.length>=4
   checks['五类主题均出现且顺序可变']=journeys.every(journey=>new Set(journey.slice(1,6).map(id=>nodes.get(id).theme)).size===5)
-  checks['山铺位于高难度终关之前']=journeys.every(journey=>journey[6]==='mountain-shop'&&journey[7]==='summit-boss'&&journey[8]==='summit')
+  checks['半山回声位于终关之前']=journeys.every(journey=>journey[6]==='mountain-echo'&&journey[7]==='summit-boss'&&journey[8]==='summit')
   checks['不存在孤立岔口']=graph.nodes.every(node=>node.id==='start'||graph.edges.some(([,to])=>to===node.id))
   const crossings=[]
   for(let i=0;i<lines.length;i++)for(let j=i+1;j<lines.length;j++){
@@ -56,12 +56,12 @@ function validate(graph){
 }
 function svg(graph){
   const nodes=new Map(graph.nodes.map(node=>[node.id,node]))
-  const color={start:'#4b5e4d',knot:'#87503a',story:'#65705b',shop:'#536c5a',boss:'#99452f',summit:'#99452f'}
+  const color={start:'#4b5e4d',knot:'#87503a',story:'#65705b',boss:'#99452f',summit:'#99452f'}
   const lines=graph.edges.map(([a,b])=>{
     const from=nodes.get(a),to=nodes.get(b),bend=(from.x+to.x)/2
     return `<path d="M${from.x} ${from.y} Q${bend} ${(from.y+to.y)/2} ${to.x} ${to.y}" fill="none" stroke="#74654e" stroke-width=".36" stroke-dasharray="1.1 .8"/>`
   }).join('')
-  const dots=graph.nodes.map(node=>`<g><circle cx="${node.x}" cy="${node.y}" r="2.2" fill="${color[node.kind]}"/><text x="${node.x+3.5}" y="${node.y+1}" font-size="2.6" fill="#354236">${({start:'山脚',story:'旧事',shop:'山铺',boss:'终关',summit:'两界交界'})[node.kind]??trialLabels[node.theme]}</text></g>`).join('')
+  const dots=graph.nodes.map(node=>`<g><circle cx="${node.x}" cy="${node.y}" r="2.2" fill="${color[node.kind]}"/><text x="${node.x+3.5}" y="${node.y+1}" font-size="2.6" fill="#354236">${({start:'山脚',story:'旧事',boss:'终关',summit:'两界交界'})[node.kind]??trialLabels[node.theme]}</text></g>`).join('')
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#eee7d4"/><path d="M2 82Q14 70 8 55T19 30M95 82Q83 70 90 52T82 23" fill="none" stroke="#c2c5b3" stroke-width="5" stroke-linecap="round" stroke-dasharray=".2 2.5"/>${lines}${dots}</svg>`
 }
 for(const name of ['seed-0.svg','seed-0.svg.png','seed-1.svg','seed-1.svg.png','seed-2.svg','seed-2.svg.png'])fs.rmSync(path.join(out,name),{force:true})

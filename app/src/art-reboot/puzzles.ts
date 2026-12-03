@@ -1,4 +1,7 @@
 import {clearSign,fenInset,signTarget} from './guidance'
+import type {Approach} from './trail'
+
+export {market} from './market-scene'
 
 const forms = [
   ['叶','M7 24Q7 7 28 6Q29 23 9 25ZM7 27L23 12'],
@@ -36,7 +39,7 @@ function solve(board:number[]):Move|undefined{
     if(links(shift(board,move)).length)return move
   }
 }
-export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void){
+export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void,approach?:Approach){
   const goal=hard?9:6
   const roll=()=>Math.floor(random()*4)
   function deal(){
@@ -121,7 +124,7 @@ export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>v
     directions.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('pointed',i===hint.dir))
   }
   host.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{clearSign(host);note.classList.remove('ink-hint');directions.querySelectorAll('.pointed').forEach(b=>b.classList.remove('pointed'));board=original.slice();count=0;chosen=0;draw();note.textContent='桥石回到了起点。'}
-  draw();note.textContent='也可以先点一块桥石，再点箭头移动。'
+  draw();note.textContent=approach?.keepsakes.has('letter')?'家书背面记着渡右脚外撇的记法。先看哪一道纹朝右上。':'也可以先点一块桥石，再点箭头移动。'
   return ()=>{
     const hint=solve(board)
     if(locked||!hint)return false
@@ -131,107 +134,6 @@ export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>v
     signTarget(host,'[data-dir="'+hint.dir+'"]')
     note.classList.add('ink-hint')
     note.textContent='隐按住了'+lane+'。点亮起的“'+['←','→','↑','↓'][hint.dir]+'”，'+dirNames[hint.dir]+'移一格，三道纹就能接上。'
-    return true
-  }
-}
-const loads=[
-  {letter:3,bell:1,junk:'晒谷的空袋',size:3,line:'它把三只空袋叠得很齐。“家里断过粮，叠好了，好像就还满着。”'},
-  {letter:1,bell:3,junk:'冬天的厚被',size:4,line:'它把厚被也推过来。“上回他在门口等了一夜，天亮才想起来冷。”'},
-  {letter:2,bell:2,junk:'旧藤筐',size:3,line:'它先放进一只旧筐。“这个要还能用，他就不必再跑一趟集。”'},
-  {letter:3,bell:2,junk:'成串的铜钱',size:4,line:'它舍不得放下铜钱。“他以前每次回家，都要先数一遍。”'},
-  {letter:2,bell:1,junk:'补过的布卷',size:3,line:'它把布卷压进袋底。“他给我缝过三回窝，总会用得上的。”'}
-]
-export function market(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void){
-  const load=loads[Math.floor(random()*loads.length)]
-  const spare=hard?0:1+Math.floor(random()*2)
-  const capacity=load.letter+load.bell+spare
-  const objects=[
-    {name:'铜钱',size:1},{name:load.junk,size:Math.min(capacity,load.size)},
-    {name:'旧鱼铃',size:load.bell},{name:'渡的家书',size:load.letter}
-  ]
-  const bag:number[]=[1]
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches
-  let index=0,paused=still,folded=false
-  const order=[0,1,0,2,3,1]
-  for(let i=order.length-1;i>0;i--){
-    const j=Math.floor(random()*(i+1))
-    const original=order[i]
-    order[i]=order[j];order[j]=original
-  }
-  host.innerHTML='<div class="puzzle-head"><small>解结 ／ 贪</small><h2>带得走的家当</h2><p>袋子能装'+capacity+'格。留住渡的家书和旧鱼铃，其余行李可以放下。</p><div class="bag-aim"></div></div><div class="fall-field"><button class="falling"></button></div><div class="catch-actions"><button data-catch>接住</button><button data-pass>放它过去</button><button data-pause>慢点看</button></div><div class="satchel"></div><div class="puzzle-note" aria-live="polite"></div>'
-  const falling=host.querySelector<HTMLButtonElement>('.falling')!,bagBox=host.querySelector<HTMLElement>('.satchel')!,note=host.querySelector<HTMLElement>('.puzzle-note')!
-  const pauseButton=host.querySelector<HTMLButtonElement>('[data-pause]')!
-  const size=(k:number)=>folded&&k===1?1:objects[k].size
-  const weight=()=>bag.reduce((sum,k)=>sum+size(k),0)
-  const key=()=>order[index%order.length]
-  function drawBag(){
-    host.querySelector('.bag-aim')!.innerHTML=[3,2].map(k=>'<span class="'+(bag.includes(k)?'kept':'')+'">'+(bag.includes(k)?'已留':'待收')+' · '+objects[k].name+' '+size(k)+'格</span>').join('')
-    bagBox.innerHTML='<div class="capacity"><strong>布袋　'+weight()+' / '+capacity+'</strong><span>'+Array.from({length:capacity},(_,i)=>i<weight()?'▰':'▱').join('')+'</span></div><div class="bag-items">'+bag.map((k,i)=>'<button data-drop="'+i+'" aria-label="放下'+objects[k].name+'">'+icon(k+4)+objects[k].name+' '+size(k)+'格　↓</button>').join('')+
-      (bag.includes(1)&&!folded&&spare?' <button data-fold>请忿重新捆紧 · 压成一格</button>':'')+'</div>'
-  }
-  function drawObject(){
-    const k=key(),obj=objects[k]
-    falling.innerHTML=icon(k+4)+'<span>'+obj.name+' · '+size(k)+'格</span>'
-    falling.setAttribute('aria-label','接住'+obj.name);falling.dataset.item=String(k)
-    falling.style.left=(17+random()*63)+'%';falling.style.animation='none';void falling.offsetWidth
-    falling.style.animation='fall '+(7+random()*4)+'s linear both';falling.style.animationPlayState=paused?'paused':'running'
-    host.querySelector('[data-catch]')!.textContent='接住'+obj.name
-  }
-  function hold(){
-    paused=true;falling.style.animationPlayState='paused'
-    pauseButton.textContent='继续落物'
-  }
-  function next(){clearSign(host);note.classList.remove('ink-hint');index++;drawObject()}
-  function take(){
-    const k=key(),obj=objects[k]
-    if(k>=2&&bag.includes(k)){note.textContent='袋里已经有'+obj.name+'。这一件就留给下一个人。';next();return}
-    if(weight()+size(k)>capacity){
-      note.textContent='忿托住了'+obj.name+'。还差 '+(weight()+size(k)-capacity)+' 格，点袋里一件行李放下，再接。'
-      hold();return
-    }
-    bag.push(k);drawBag()
-    if(bag.includes(2)&&bag.includes(3)){win();return}
-    note.textContent=obj.name+'进袋了。还要找到'+(bag.includes(2)?'渡的家书':bag.includes(3)?'旧鱼铃':'旧鱼铃和渡的家书')+'。'
-    next()
-  }
-  falling.onclick=take;falling.onanimationend=()=>{if(!still&&!paused)next()}
-  if(still)pauseButton.hidden=true
-  host.querySelector<HTMLButtonElement>('[data-catch]')!.onclick=take
-  host.querySelector<HTMLButtonElement>('[data-pass]')!.onclick=next
-  pauseButton.onclick=()=>{
-    paused=!paused;falling.style.animationPlayState=paused?'paused':'running'
-    pauseButton.textContent=paused?'继续落物':'慢点看'
-  }
-  bagBox.onclick=e=>{
-    const b=(e.target as Element).closest<HTMLElement>('button');if(!b)return
-    clearSign(host);note.classList.remove('ink-hint')
-    if(b.hasAttribute('data-fold')){
-      folded=true
-      note.textContent='忿重新打了结。'+load.junk+'现在占一格。它把余下的袋口留给了你。'
-    }else{
-      const [k]=bag.splice(Number(b.dataset.drop),1)
-      note.textContent=k===1?'忿把'+load.junk+'留在檐下，迟迟没松爪。“我以为他牵挂的东西，全要我背着。”':'放下了'+objects[k].name+'。袋口松了一些。'
-    }
-    fenInset(host,'market','赭红的忿抱着旧行李，绳结慢慢松开')
-    drawBag()
-  }
-  drawBag();drawObject();note.textContent=load.line
-  if(still)note.textContent+=' 点“放它过去”看下一件。'
-  return ()=>{
-    hold()
-    const k=key()
-    const wanted=k>=2&&!bag.includes(k)
-    let selector='[data-pass]',message='眼前是'+objects[k].name+'。'+(k<2?'袋口要留给信和铃。':'这件你已经收过了。')+'点“放它过去”。'
-    if(wanted){
-      if(weight()+size(k)<=capacity){selector='[data-catch]';message=objects[k].name+'需要 '+size(k)+' 格，空位够。点“接住'+objects[k].name+'”。'}
-      else{
-        const junk=bag.findIndex(item=>item<2)
-        selector='[data-drop="'+junk+'"]'
-        message=objects[k].name+'需要 '+size(k)+' 格。先点袋里的“'+objects[bag[junk]].name+'”腾位，再接眼前这件。'
-      }
-    }
-    signTarget(host,selector);note.classList.add('ink-hint')
-    note.textContent='问路签 · 隐按住落物。'+message
     return true
   }
 }

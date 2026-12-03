@@ -1,11 +1,12 @@
 import {clearSign,signTarget} from './guidance'
 import {playCue} from './soundscape'
+import type {Approach} from './trail'
 import './cooperation.css'
 
 export {testimony} from './chen-scene'
 
 type Aid=()=>boolean
-export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void):Aid{
+export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void,approach?:Approach):Aid{
   const flood=random()<.5
   const tracks=[
     {actor:'小鼠',object:flood?'水洞':'窄洞',action:'衔绳',why:flood?'洞里有水。先把绳圈放进水里，小鼠才能衔住带过去。':'只有小鼠能穿过窄洞，把露在外面的绳头衔回来。',path:'M454 225 Q385 218 315 200'},
@@ -15,7 +16,7 @@ export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:
   const steps=flood?[1,0,2]:[0,1,2]
   const order=random()<.5?[2,0,1]:[1,2,0]
   const seen=new Set<number>()
-  let placed=0
+  let placed=approach?.cord?1:0
   host.innerHTML='<div class="puzzle-head"><small>解结 ／ 慢</small><h2>谁够得着，谁先来。</h2><p>'+(flood?'涨水了。先放绳，再让小鼠带过去，最后托石。':'水落了。小鼠衔绳，游来系牢，忿最后托石。')+'</p></div><div class="ground-tracks">'+order.map(i=>'<div class="cooperation-step"><button data-track="'+i+'">看'+tracks[i].object+'</button><button data-lead="'+i+'">'+tracks[i].actor+tracks[i].action+'</button></div>').join('')+'</div><p class="puzzle-note" aria-live="polite"></p>'
   const note=host.querySelector<HTMLElement>('.puzzle-note')!
   const scene=host.closest('.trial-paper')!.querySelector<HTMLElement>('.trial-portrait')!

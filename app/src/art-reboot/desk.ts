@@ -27,7 +27,7 @@ export function openDesk(first:'settings'|'guide'|'pause',resume:()=>void,exit:(
       body='<nav aria-label="手记章节">'+topics.map(([id,name])=>'<button data-topic="'+id+'" aria-pressed="'+(id===topic)+'">'+name+'</button>').join('')+'</nav>'+chapter(topic)
     }else if(page==='confirm'){
       title=pending==='guest'?'换下一位观众？':pending==='owner'?'回到本机手记？':'结束这次攀登？'
-      body='<p>'+(pending==='guest'?'下一位从空白物志开始。本机玩家的收藏会保留。':pending==='owner'?'这位观众的临时行程到此结束。':'将回到游戏封面。本程路线与墨钱结束，已收藏的卡保留。')+'</p>'+button('yes','确定')+button('cancel','再想想')
+      body='<p>'+(pending==='guest'?'下一位从空白物志开始。本机玩家的收藏会保留。':pending==='owner'?'这位观众的临时行程到此结束。':'将回到游戏封面。本程路线结束，已收藏的卡保留。')+'</p>'+button('yes','确定')+button('cancel','再想想')
     }else{
       const shelf=page==='shelf'
       title=shelf?'卦山来信':'山间歇脚'

@@ -31,7 +31,7 @@ export function generateRoute(seed:number){
   const layers:RouteNode[][]=[
     [{id:'start',stop:'start',pos:start,hard:false}],
     ...tiers,
-    [{id:'mountain-shop',stop:'tea',pos:[50,25],hard:false}],
+    [{id:'mountain-echo',stop:'eaves',pos:[50,25],hard:false}],
     [{id:'summit-boss',stop:'boss',pos:[50,15],hard:true}],
     [{id:'summit',stop:'top',pos:[50,6],hard:false}],
   ]

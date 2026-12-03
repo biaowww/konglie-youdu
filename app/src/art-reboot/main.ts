@@ -10,17 +10,19 @@ import './doorway.css'
 import './afterimages.css'
 import './dots.css'
 import './journey.css'
+import './chi-lamps.css'
 import {teachFirstTrial} from './guidance'
 import {startScore,reuniteScore,suspendScore,resumeScore,stopScore,playCue,sceneScore} from './soundscape'
 import {openDesk,guest} from './desk'
 import {testimony,perspective} from './testimony'
 import {replay,restore,fenScene,colophon} from './homeward'
 import {rollRelic, type Relic, album, openCabinet} from './reliquary'
-import { Mountain, sites, type Trial } from './trail'
+import { Mountain, sites, type Trial, type PathKind } from './trail'
 import { encounter, mini, cleared, rest, summit } from './chapters'
 import { bridge, market } from './puzzles'
 import {bossEncounter,bossCleared,bossMini,bossPuzzle} from './boss'
-type Phase = 'comic' | 'title' | 'map' | 'outer' | 'guide' | 'inner' | 'clear' | 'rest' | 'summit' | 'fen' | 'replay' | 'colophon'
+import {originChoices} from './origins'
+type Phase = 'comic' | 'title' | 'path' | 'map' | 'outer' | 'guide' | 'inner' | 'clear' | 'rest' | 'summit' | 'fen' | 'replay' | 'colophon'
 const newMountain = () => new Mountain(crypto.getRandomValues(new Uint32Array(1))[0])
 let mountain = newMountain()
 let active:Trial='chi'
@@ -50,7 +52,6 @@ const positions = [
 let words=positions.map(w=>({...w}))
 let focus = { x: 22, y: 44 }
 let pointer: { id: number, x: number, y: number, moved: boolean } | null = null
-let fenShown = false
 let hintActive = false
 
 const action = (label: string, key: string) => '<button class="primary" data-do="' + key + '">' + label + '<span aria-hidden="true">→</span></button>'
@@ -65,7 +66,7 @@ function titlePage() {
   return '<section class="door-cover"><img src="'+art('door-rhythm')+'" alt="门里，渡的手停在半空；门前，游抬头等他"><div class="cover-copy"><small>'+(guest?'展场访客':'归山序卷')+'</small><h1>空裂：游渡</h1><p>一扇门，隔开了一人一猫。<br>今晚，陪游去找渡。</p>'+action('翻开序章','start')+'<p class="rotate-note">将手机横过来，可以展开整页漫画。</p>'+album()+'</div></section>'
 }
 function inner() {
-  return '<section class="play-layout"><div class="scene inner" id="field" aria-label="探灯字场">' + plate('inside-chi','蓝灯的倒影悬在石阶上，远处只有一盏真灯') + plate('fen','', 'fen-plate') +
+  return '<section class="play-layout"><div class="scene inner" id="field" aria-label="探灯字场">' + plate('inside-chi','蓝灯的倒影悬在石阶上，远处只有一盏真灯') + '<div class="oil-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
   '<div class="scene-label">山腰古寺　／　提灯寻声</div><div class="progress" aria-label="收回的声音"><span>玉玦</span> <strong id="count">0 / 3</strong></div>' +
   '<div class="glyphs">' + words.map((w,i)=>'<button class="glyph" data-glyph="'+i+'" aria-label="辨认第'+(i+1)+'道灯影" style="left:'+w.x+'%;top:'+w.y+'%">'+w.char+'</button>').join('') +
   '</div><div class="fog"></div><div class="lens"></div><div class="wisp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="echo" aria-live="polite"></div></div>' +
@@ -75,7 +76,7 @@ function render() {
   window.clearTimeout(replayTimer)
   window.clearTimeout(hintTimer); window.clearTimeout(fenTimer); pointer = null
   const views:Record<Phase,()=>string>={
-    comic:()=>comicSpread(art), title:titlePage, map:()=>mountain.draw(art),
+    comic:()=>comicSpread(art), title:titlePage, path:()=>originChoices(art), map:()=>mountain.draw(art),
     outer:()=>mountain.current?.stop==='boss'?bossEncounter(art,false):encounter(active,false,art,mountain.knotsCleared===0),guide:()=>mountain.current?.stop==='boss'?bossEncounter(art,true):encounter(active,true,art,mountain.knotsCleared===0),
     inner:()=>mountain.current?.stop==='boss'?bossMini(art):active==='chi'?inner():mini(active,art),
     clear:()=>mountain.visited.at(-1)?.stop==='boss'?bossCleared(art,earned,mountain.pigment):cleared(active,art,reward,earned,mountain.knotsCleared,mountain.pigment), rest:()=>rest(mountain.current?.stop==='tea',art,mountain),
@@ -85,9 +86,10 @@ function render() {
     colophon:()=>colophon(mountain,art,shared,found)
   }
   const place=phase==='clear'?mountain.visited.at(-1)?.stop:mountain.current?.stop
-  game.innerHTML = '<div class="shell">'+header()+views[phase]()+'<footer><span>空裂：游渡</span><span>'+(({comic:'归山序卷',title:'卦山来信',map:'卦山行旅',rest:'山中歇脚',summit:'山顶交界',fen:'山中有忿',replay:'回望卦山',colophon:'卷终'} as Record<string,string>)[phase]??(place?sites[place].name:sites[active].name))+'</span></footer></div>'
+  game.innerHTML = '<div class="shell">'+header()+views[phase]()+'<footer><span>空裂：游渡</span><span>'+(({comic:'归山序卷',title:'卦山来信',path:'山脚信物',map:'卦山行旅',rest:'山中歇脚',summit:'山顶交界',fen:'山中有忿',replay:'回望卦山',colophon:'卷终'} as Record<string,string>)[phase]??(place?sites[place].name:sites[active].name))+'</span></footer></div>'
   game.dataset.phase = phase
   game.dataset.place = place?sites[place].name:sites[active].name
+  game.dataset.path = mountain.path??''
   sceneScore(phase==='summit'&&reunion===3?'reunion':phase==='inner'?'puzzle':phase==='map'?'map':'story')
   game.querySelectorAll('.watch-response,.shrine-response').forEach(el=>cueFilm(el,true))
   if(phase==='replay' && (finalWalk||replayStep<mountain.visited.length-1)){
@@ -103,34 +105,26 @@ function render() {
     let assist:()=>boolean
     if(active==='chi'){
       bindField()
-      assist=()=>{const i=words.findIndex(w=>w.id!==undefined&&!collected.has(w.id));if(i<0)return false;showHint(false);game.querySelector('[data-glyph="'+i+'"]')?.classList.add('signed-target');return true}
+      assist=()=>{const i=words.findIndex(w=>w.id!==undefined&&!collected.has(w.id));if(i<0)return false;showHint(false);return true}
     }else{
       const puzzles={yi:bridge,tan:market,chen:testimony,man:perspective}
-      assist=mountain.current?.stop==='boss'?bossPuzzle(host!,mountain.random,mountain.lantern,()=>advance('finish')):puzzles[active](host!,mountain.random,mountain.hard,()=>advance('finish'))
+      const approach={flame:mountain.path==='flame'||mountain.keepsakes.has('wick'),bell:mountain.path==='bell'||mountain.keepsakes.has('bell'),cord:mountain.path==='cord',keepsakes:mountain.keepsakes}
+      assist=mountain.current?.stop==='boss'?bossPuzzle(host!,mountain.random,mountain.lantern,()=>advance('finish')):puzzles[active](host!,mountain.random,mountain.hard,()=>advance('finish'),approach)
     }
     const help=document.createElement('button')
     help.className='ask-slip';help.dataset.askSlip=''
-    function label(){
-      help.disabled=!mountain.loan&&mountain.slips===0
-      const guide=mountain.current?.stop==='chen'?'半玉指向观察处':'请隐指路'
-      help.textContent=(mountain.hard?'险径':'普通关')+'　／　'+(mountain.loan?guide+' · 免费一次':guide+' · 用一支签（余 '+mountain.slips+'）')
-    }
-    label();(host??game.querySelector('.guidance')!).append(help)
+    help.textContent=(mountain.hard?'险径':'普通关')+' · 半玉指向一个观察处'
+    help.disabled=false;(host??game.querySelector('.guidance')!).append(help)
     help.onclick=()=>{
       const marked=game.querySelector<HTMLElement>('.signed-target')
       if(marked){marked.focus({preventScroll:true});return}
-      const borrowed=mountain.loan
-      if(!borrowed&&!mountain.slips)return
-      if(borrowed)mountain.loan=false;else mountain.slips--
-      if(!assist()){if(borrowed)mountain.loan=true;else mountain.slips++}else playCue('hint')
-      label()
+      if(!assist())help.disabled=true;else playCue('hint')
     }
     if(!mountain.knotsCleared)teachFirstTrial(game,active)
   }
 }
 function advance(key: string) {
-  if(key==='meet'||key==='join')playCue('jade')
-  else if(key==='take-wind'||key==='buy-slip'||key==='buy-wick')playCue('ink')
+  if(key==='meet'||key==='join'||key.startsWith('path-'))playCue('jade')
   else if(key==='cross')playCue('step')
   if (phase === 'comic' && (key === 'next' || key === 'previous')) {
     if (key === 'next' && frame === panelCount - 1) {
@@ -143,6 +137,7 @@ function advance(key: string) {
     }
   }
   if (key === 'start' && phase==='title'){phase='comic';startScore();playFolioSound(0)}
+  if(phase==='path'&&key.startsWith('path-')){mountain.path=key.slice(5) as PathKind;phase='map'}
   if (phase==='map' && key.startsWith('route-')) {
     const node=mountain.choose(Number(key.slice(6)));if(!node)return
     if(node.stop==='top'){reunion=0;meetFen('peak')}
@@ -153,7 +148,8 @@ function advance(key: string) {
   if(phase==='fen'){
     if(key==='push'&&meeting==='gate'&&fenStep===0)fenStep=1
     if(key==='listen'&&meeting==='gate')fenStep=2
-    if(key==='walk'&&(meeting==='hearth'||(meeting==='gate'&&fenStep===2)))phase='map'
+    if(key==='walk'&&meeting==='hearth')phase='map'
+    else if(key==='walk'&&meeting==='gate'&&fenStep===2)phase='path'
     if((key==='lend'||key==='sit')&&meeting==='peak'){shared=key==='lend';fenStep=shared?1:2}
     if(key==='cross'&&meeting==='peak'&&fenStep>0)phase='summit'
   }
@@ -163,20 +159,11 @@ function advance(key: string) {
   if(key==='homeward'&&phase==='summit'&&reunion===3)startReplay(true)
   if(key==='look-back'&&phase==='colophon')startReplay(true)
   if(key==='new-walk'&&phase==='colophon'){
-    mountain=newMountain();found=undefined;reward=undefined;reunion=0;shared=false;finalWalk=false;phase='map';startScore()
+    mountain=newMountain();found=undefined;reward=undefined;reunion=0;shared=false;finalWalk=false;phase='path';startScore()
   }
   if(key==='onward'&&phase==='clear'){if(mountain.knotsCleared===2)meetFen('hearth');else phase='map'}
   if(key==='back'&&phase==='clear')startReplay(false)
-  if(phase==='rest'){
-    const tea=mountain.current?.stop==='tea'
-    let leave=true
-    if(key==='buy-slip'&&tea&&mountain.ink>=1){mountain.ink--;mountain.slips++}
-    else if(key==='buy-wick'&&tea&&mountain.ink>=2){mountain.ink-=2;mountain.lantern=true}
-    else if(key==='take-wind'){mountain.wind=true;mountain.slips+=2}
-    else if(key==='borrow')mountain.loan=true
-    else leave=key==='rested'
-    if(leave){mountain.complete();phase='map'}
-  }
+  if(phase==='rest'&&key==='rested'){mountain.complete();phase='map'}
   if(phase==='replay'){
     if(key==='pause-film')paused=!paused
     if(key==='forward')replayStep=Math.min(replayStep+1,mountain.visited.length-1)
@@ -188,15 +175,16 @@ function advance(key: string) {
     }
   }
   if (key === 'meet') phase = 'guide'
-  if (key === 'enter') { phase = 'inner'; collected.clear(); fenShown = false; hintActive = false; const mirror=mountain.random()<.5
-    words=positions.map(w=>({...w,x:mirror?100-w.x:w.x,y:w.y+Math.round(mountain.random()*6)-3}))
+  if (key === 'enter') { phase = 'inner'; collected.clear(); hintActive = false; const mirror=mountain.random()<.5
+    words=positions.filter(w=>mountain.path!=='flame'&&!mountain.keepsakes.has('wick')||w.id!==undefined).map(w=>({...w,x:mirror?100-w.x:w.x,y:w.y+Math.round(mountain.random()*6)-3}))
+    if(mountain.path==='bell'||mountain.keepsakes.has('bell'))words.push({x:58,y:34,char:'吟'},{x:31,y:65,char:'回'})
     focus={x:words[0].x,y:words[0].y} }
   if(key==='finish'&&phase==='inner'&&mountain.current){
     const resting=mountain.visited.find(n=>n.stop==='tea'||n.stop==='eaves')
     reward=found?undefined:rollRelic(active,resting?.stop,mountain.rewardRandom,mountain.knotsCleared>=4)
     if(reward)found=reward
     playCue(reward?'found':'solve')
-    earned=mountain.hard?2:1;mountain.ink+=earned;mountain.complete();restore(mountain.visited,earned-1);phase='clear'
+    earned=mountain.hard?2:1;mountain.complete();restore(mountain.visited,earned-1);phase='clear'
   }
   render()
 }
@@ -220,8 +208,8 @@ function showHint(sound=true) {
   const i = words.findIndex(w=>w.id !== undefined && !collected.has(w.id))
   if (i < 0) return
   const w = words[i]; hintActive = true
-  focusAt(w.x,w.y)
-  setGuide('玉玦朝这里轻轻一跳。','看亮处：痴，外面是病字旁，里面是“知”。点它，听听渡留下了什么。')
+  focusAt(Math.min(92,w.x+7),Math.max(8,w.y-5))
+  setGuide('这一带的回声似曾相识。','别只追最亮的灯。把光在附近慢慢移动，听清哪一声像渡，再决定点不点。')
   if(sound)playCue('hint')
 }
 function remind() {
@@ -266,13 +254,7 @@ function pick(i: number) {
     setGuide('是渡的声音。','玉玦重新温了起来。带着他的声音，看看山那边。')
     document.querySelector('.hint')!.outerHTML=action('循声望去','finish'); return
   }
-  if (!fenShown) {
-    fenShown=true; s.classList.add('fen')
-    setGuide('“又叫你走。”忿把耳朵压平了。','我把玉往它面前推了一点。可以让它也听听，或继续拖灯寻找。')
-    const hint=document.querySelector<HTMLButtonElement>('.hint')!
-    hint.dataset.do='listen-together';hint.textContent='让忿听一声'
-    fenTimer=window.setTimeout(()=>s.classList.remove('fen'),4200)
-  } else setGuide('渡的声音接上了。','“游，我在……”他在哪里？还有最后一个字，拖灯去照照别处。')
+  setGuide('渡的声音接上了。','“游，我在……”他在哪里？还有最后一个字，拖灯去照照别处。')
   remind()
 }
 function bindField() {
