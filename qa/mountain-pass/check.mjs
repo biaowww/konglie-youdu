@@ -211,7 +211,7 @@ async function play(mobile,seed,mode) {
       })`)}
       check('终关不沿用落瓦巷标签',await ev('document.querySelector(".place-before figcaption").textContent==="山中 · 守闩终关"&&document.querySelector("#game").dataset.place==="守闩终关"'))
     }
-    check('进入对应关卡绘景',await ev('Array.from(document.querySelectorAll("#field img,.trial-portrait img"),x=>x.src)').then(list=>list.includes(inside)))
+    check('进入对应关卡绘景',await ev('Array.from(document.querySelectorAll("#field img,.trial-portrait img"),x=>x.src)').then(list=>kind==='chen'?list.some(src=>src.endsWith("/chen-scene-v1.webp")):list.includes(inside)))
     check('只在谜题里用签',await exists('[data-ask-slip]')&&!await exists('[data-relic]'))
     if(stage===0){
       const field=await content('#mini').catch(()=>content('#count'))
@@ -260,27 +260,37 @@ async function play(mobile,seed,mode) {
       await take('boss-release')
       await tap('[data-release]')
       check('忿亲手抬闩才完成终关',await phase()==='clear')
-    }else if(await exists('.eaves-exit')){
+    }else if(await exists('.chen-stage')){
       solved.push('嗔')
-      check('忿实际挡住出口',await ev('document.querySelector("#mini").dataset.stage==="blocked"'))
-      await take('eaves-blocked')
-      await tap('.eaves-exit')
-      check('点出口后爪收紧且可以观察',await ev('document.querySelector(".trial-portrait").classList.contains("paw-tighten")&&document.querySelector("#mini").dataset.stage==="observe"'))
-      await tap('[data-inspect="1"]');check('听见瓦下小鼠',(await content('.puzzle-note')).includes('毫发无伤'));await take('eaves-observation')
-      await tap('[data-inspect="3"]');check('看清忿在撑瓦护鼠',(await content('.puzzle-note')).includes('撑着斜瓦')||hard)
-      if(hard){check('难关还需看清断梁',await ev('document.querySelector("#mini").dataset.stage==="observe"'));await tap('[data-inspect="0"]');check('朽木与爪痕被区分',(await content('.puzzle-note')).includes('没有抓断'))}
-      check('看懂现场后才能双叩',await ev('document.querySelector("#mini").dataset.stage==="reply"')&&!await exists('[data-proof]'))
-      await take('eaves')
-      await tap('[data-knock]')
-      check('只敲一下不能放行',await ev('document.querySelector("#mini").dataset.stage==="reply"&&document.querySelector(".trial-portrait").dataset.knocks==="1"'))
-      await pause(440);await tap('[data-knock]')
-      check('两声后忿主动抬爪',await ev('document.querySelector("#mini").dataset.stage==="open"&&document.querySelector(".trial-portrait").dataset.knocks==="2"&&!document.querySelector(".eaves-release").hidden'))
+      await ev('document.querySelector(".chen-art").decode()')
+      check('嗔只有一幅完整场景',await ev('document.querySelectorAll(".chen-stage").length===1&&!document.querySelector(".world-pair")'))
+      check('嗔原图等比无裁切',await ev('(()=>{const img=document.querySelector(".chen-art"),r=img.getBoundingClientRect();return img.naturalWidth===1536&&img.naturalHeight===864&&Math.abs(r.width/r.height-16/9)<.02&&getComputedStyle(img).objectFit==="contain"&&img.src.endsWith("chen-scene-v1.webp")})()'))
+      check('嗔不再出现里长',!await ev('document.querySelector("#game").textContent.includes("里长")'))
+      for(const id of ['beam','paw','mouse'])await tap('[data-observe="'+id+'"]')
+      check('观察后才出现行动选择',await ev('document.querySelector("#mini").dataset.stage==="plan"&&document.querySelectorAll("[data-action]").length===4'))
+      await take('eaves-observation')
+      if(hard){
+        await tap('[data-action="guide"]')
+        check('难关先引鼠会晃动',await ev('document.querySelector("#mini").dataset.mouseSafe==="false"&&document.querySelector(".puzzle-note").textContent.includes("先稳梁")'))
+        await tap('[data-action="stabilize"]')
+        check('稳梁改变现场',await ev('document.querySelector("#mini").dataset.stable==="true"&&document.querySelector(".chen-stage").dataset.stable==="true"'))
+        await tap('[data-action="guide"]')
+      }else{
+        await tap('[data-action="release"]')
+        check('鼠未脱险不能松爪',await ev('document.querySelector("#mini").dataset.mouseSafe==="false"&&document.querySelector("#game").dataset.phase==="inner"'))
+        await tap('[data-action="guide"]')
+      }
+      await ev('document.querySelector(".chen-art").decode()')
+      check('小鼠实际离开瓦下',await ev('document.querySelector(".chen-art").src.endsWith("chen-mouse-safe-v1.webp")&&document.querySelector("#mini").dataset.mouseSafe==="true"'))
+      if(!hard){
+        await tap('[data-action="release"]')
+        check('梁未稳仍不能松爪',await ev('document.querySelector("#game").dataset.phase==="inner"&&document.querySelector(".puzzle-note").textContent.includes("没有稳住")'))
+        await tap('[data-action="stabilize"]')
+      }
       await take('eaves-release')
-      await tap('.old-report summary')
-      check('报验单只是可选故事',await ev('document.querySelector(".old-report").open&&document.querySelector("#game").dataset.phase==="inner"'))
-      await tap('[data-take]')
+      await tap('[data-action="release"]')
       device.eavesDifficulty=hard
-      check('小鼠先走而非强制取证',await phase()==='clear')
+      check('梁稳鼠安后才放行',await phase()==='clear')
     }else if(await exists('.cooperation-scene')){
       solved.push('慢')
       check('没有独立水位滑块',!await exists('.view-height'))
@@ -353,7 +363,8 @@ async function play(mobile,seed,mode) {
     check('归途能停步',await content('.return-copy h1')===first)
     await go('pause-film')
     const frames=Number((await content('.return-copy small')).split(' / ')[1])
-    for(let i=0;i<frames*20&&await phase()==='replay';i++)await pause(200)
+    for(let i=0;i<frames*25&&await phase()==='replay';i++)await pause(200)
+    device.replayEnd=await ev('({phase:document.querySelector("#game").dataset.phase,step:document.querySelector(".return-copy small")?.textContent,hidden:document.hidden,actions:document.querySelector(".turn-acts")?.textContent})')
     check('自动归途完整进入卷尾',await phase()==='colophon')
   }else if(mode==='late'){await go('skip-replay')}
   else await replay()

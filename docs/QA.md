@@ -1,5 +1,13 @@
 # 验收记录
 
+## 1203 · 嗔单幅美术与因果样关
+
+- 使用两张同构图的生成候选，不用 GPT 的旧玩法贴图。整张 1536×864 图片按 16:9 显示，无双图、无 `cover`／`fill`、无 3:1 裁切，游、忿、小鼠四肢与尾巴完整。生成记录见 `docs/FUSION.md`。
+- `npm run build`、`npm run lint`、`node --check qa/mountain-pass/check.mjs`、`git diff --check` 通过。完整五路线为 wind 234、wick 238、slip 237、borrow 240、late 228，`problems: []`，报告为 `qa/mountain-pass/1203-chen-report.json`。
+- 普通难度验证先引鼠再稳梁；困难难度验证先稳梁才能引鼠。未稳梁或鼠未脱险均不能放行。操作后真实切换为小鼠在右下空地的场景，不以文本代替现场变化。实图为 `1203-chen-observe.jpg`、`1203-chen-safe.jpg`。
+- `art-reboot.html?scene=chen` 已在桌面内置浏览器直接进入新场景并检查实际画面；正式流程不经过此审阅参数。
+- 这是供主创评审美术与因果的 playable，不代表其他四关、地图、卡牌或时间线已按 1203 要求完成。
+
 ## 融合第一轮 · 2026-12-01
 
 源分支 `fusion/mountain-pass`，基线为 ChatGPT `b6920a9` 的交接源码。入口为独立 `art-reboot.html`，不覆盖原展台。

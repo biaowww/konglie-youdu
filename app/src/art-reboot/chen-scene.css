@@ -1,0 +1,19 @@
+.chen-live{grid-template-columns:minmax(0,1.8fr) minmax(280px,.85fr);align-items:center;background:#e9e2ce url('./grain.png')}
+.chen-live .chen-stage{position:relative;min-height:0;height:auto;aspect-ratio:16/9;overflow:hidden;background:#e8e5da}
+.chen-live .chen-stage>.chen-art{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;filter:none}
+.chen-observe{position:absolute;z-index:2;min-width:44px;min-height:44px;padding:6px 9px;border:1px dashed #856f52;background:#eee5cfeb;color:#4b4d3b;font:inherit;font-size:13px;transform:rotate(-2deg);box-shadow:0 1px 0 #6b604326}
+.chen-observe.observed{border-style:solid;background:#e4ddc7e8;color:#815036}
+.chen-observe.observed:after{content:' · 已看';font-size:11px}
+.chen-stage[data-stable="true"]:before{content:'';position:absolute;z-index:1;left:7%;top:27%;width:27%;height:5px;background:#77978a88;transform:rotate(17deg);border-radius:50%;box-shadow:0 0 12px #71917c66;pointer-events:none}
+.chen-stage[data-safe="true"] .chen-art{animation:chen-safe-in .55s ease-out}
+.chen-stage.strain .chen-art{animation:chen-strain .3s ease-out}
+.chen-actions{display:grid;gap:8px;margin:18px 0 12px}
+.chen-actions button{min-height:46px;padding:10px 12px;border:0;border-bottom:1px solid #9e8865;background:#e2d9bd8a;color:#354637;text-align:left;font:inherit}
+.chen-actions button:disabled{opacity:.58}
+.chen-actions .chen-rush{color:#8c5039;border-bottom-style:dotted;background:transparent}
+#mini[data-stage="plan"] .puzzle-note,#mini[data-stage="stable"] .puzzle-note,#mini[data-stage="safe"] .puzzle-note{border-left:2px solid #8d7250;padding-left:10px}
+@keyframes chen-safe-in{from{opacity:.55}to{opacity:1}}
+@keyframes chen-strain{0%,100%{transform:translateX(0)}45%{transform:translateX(2px)}75%{transform:translateX(-2px)}}
+@media(max-width:760px){.chen-live{grid-template-columns:1fr}.chen-live .chen-stage{width:100%;height:auto;min-height:0}.chen-observe{font-size:12px;padding:4px 6px}.chen-observe.observed:after{content:''}.chen-actions{grid-template-columns:1fr 1fr}.chen-actions button{font-size:13px;padding:8px}.chen-actions .chen-rush{grid-column:1/-1}}
+@media(orientation:landscape) and (max-height:540px){.chen-live{grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr)}.chen-live #mini{padding:12px 18px}.chen-live .puzzle-head h2{font-size:24px}.chen-live .puzzle-head p{font-size:13px}.chen-actions{margin:10px 0;gap:5px}.chen-actions button{min-height:39px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.chen-stage[data-safe="true"] .chen-art,.chen-stage.strain .chen-art{animation:none}}

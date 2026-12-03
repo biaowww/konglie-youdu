@@ -1,4 +1,5 @@
 import {film} from './motion'
+import {chenMini} from './chen-scene'
 import {knots} from './fieldbook'
 import { rewardSlip,type Relic } from './reliquary'
 import { sites, pigmentGauge, type Trial, type Mountain } from './trail'
@@ -6,10 +7,10 @@ type Art=(name:string)=>string
 export const go=(text:string,key:string)=>'<button class="primary" data-do="'+key+'">'+text+'<span aria-hidden="true">→</span></button>'
 const scenes={
   chen:{
-    outer:'里长指着忿背上炸起的红毛，叫我在落瓦赔单上按爪。忿把脊背压得更低，瓦底下轻轻吱了一声。',
-    line:'“它们贴了三天的平安告示。我叫了一声，告示上就只剩我的名字。”',
-    inner:'忿压爪挡着出口，瓦下却有细小的回应。先听清它在守什么，再到另一侧轻敲两下。',
-    end:'忿慢慢抬开爪，鼠钻出来了。里长把“凶猫一头”改成“平安一户”。忿还伏在那里，等最后一只鼠过完。',
+    outer:'游要穿过落瓦处。忿把脊背压低，爪撑着斜瓦，瓦下轻轻吱了一声。',
+    line:'它不扑，也不让。原来它怕的是再有一片瓦落下。',
+    inner:'先看清断梁、撑瓦爪和小鼠的位置。梁稳、鼠安全以后，忿才能松爪。',
+    end:'小鼠从右下空隙钻出。忿等它走远了才慢慢松爪。游没有赶它，路却开了。',
     heading:'这声吼有个去处'},
   man:{
     outer:'石碑上刻着过山名次，第一名忿，第二名游。小鼠够不到刻名字的地方。我们按名次走了三遍，都卡在同一道缝里。',
@@ -56,6 +57,7 @@ export function encounter(kind:Trial,inside:boolean,art:Art,first:boolean){
   return '<section class="play-layout encounter"><div class="scene crossing '+(inside?'real-across':'')+'">'+picture+'<div class="scene-label">'+label+'　／　'+site.name+'</div></div><div class="guidance"><div class="speaker person person-'+(inside?3:0)+'">'+(inside?'忿':'游')+'</div><div><h2>'+(inside?scene.line:site.poison+' · '+knots[kind].habit)+'</h2><p>'+(inside?scene.inner:scene.outer)+'</p></div>'+go(inside?site.task:'把半玉贴在猫神像上',inside?'enter':'meet')+'</div></section>'
 }
 export function mini(kind:Trial,art:Art){
+  if(kind==='chen')return chenMini(art)
   const site=sites[kind]
   return '<section class="trial-paper painted-trial"><div class="world-pair"><figure class="place-before"><img src="'+art(site.image)+'" alt="'+site.name+'尚未复色"><figcaption>山中 · '+site.name+'</figcaption></figure><figure class="trial-portrait"><img src="'+art('inside-'+kind)+'" alt="'+clues[kind]+'"><figcaption>线索 · '+site.poison+'</figcaption></figure></div><div id="mini"></div></section>'
 }

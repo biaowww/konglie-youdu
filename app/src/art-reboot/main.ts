@@ -112,7 +112,8 @@ function render() {
     help.className='ask-slip';help.dataset.askSlip=''
     function label(){
       help.disabled=!mountain.loan&&mountain.slips===0
-      help.textContent=(mountain.hard?'险径':'普通关')+'　／　'+(mountain.loan?'请隐指路 · 免费一次':'请隐指路 · 用一支签（余 '+mountain.slips+'）')
+      const guide=mountain.current?.stop==='chen'?'半玉指向观察处':'请隐指路'
+      help.textContent=(mountain.hard?'险径':'普通关')+'　／　'+(mountain.loan?guide+' · 免费一次':guide+' · 用一支签（余 '+mountain.slips+'）')
     }
     label();(host??game.querySelector('.guidance')!).append(help)
     help.onclick=()=>{
@@ -371,4 +372,13 @@ game.addEventListener('keydown', e => {
   e.preventDefault()
   advance(e.key === 'ArrowRight' ? 'next' : 'previous')
 })
+const reviewedTrial=new URLSearchParams(location.search).get('scene')
+if(reviewedTrial==='chen'){
+  const layer=mountain.layers.findIndex(nodes=>nodes.some(node=>node.stop==='chen'))
+  if(layer>=0){
+    for(let i=0;i<layer;i++)mountain.visited.push(mountain.layers[i][0])
+    mountain.current=mountain.layers[layer].find(node=>node.stop==='chen')!
+    active='chen';phase='outer'
+  }
+}
 render()

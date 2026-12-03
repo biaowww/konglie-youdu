@@ -151,6 +151,25 @@ if walk_source.exists():
         'status': 'AI-assisted test animation; background removed; not cleaned production art',
     }
 
+candidate_root = os.environ.get('YOUDU_CHEN_CANDIDATE')
+if candidate_root:
+    target_dir = OUT / 'art-reboot'
+    target_dir.mkdir(parents=True, exist_ok=True)
+    for name, filename in (
+        ('chen-scene-v1', '20261203_test_chen_single_scene_v1.png'),
+        ('chen-mouse-safe-v1', '20261203_test_chen_mouse_safe_v1.png'),
+    ):
+        source = Path(candidate_root) / filename
+        image = ImageOps.exif_transpose(Image.open(source)).convert('RGB')
+        original_size = image.size
+        image.thumbnail((1536, 1536), Image.Resampling.LANCZOS)
+        target = target_dir / f'{name}.webp'
+        image.save(target, 'WEBP', quality=86, method=6)
+        manifest['assets'][name] = {
+            'source': str(source), 'file': f'art-reboot/{target.name}',
+            'originalSize': original_size, 'size': image.size, 'bytes': target.stat().st_size,
+        }
+
 manifest_path = OUT.parent.parent / 'art-manifest.json'
 manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
 print(json.dumps({'exported': len(manifest['assets']), 'missing': manifest['missing'], 'out': str(OUT), 'manifest': str(manifest_path)}, ensure_ascii=False, indent=2))
