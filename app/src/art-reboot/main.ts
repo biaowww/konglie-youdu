@@ -41,7 +41,6 @@ let phase: Phase = 'title'
 let frame = 0
 let furthestFrame = 0
 let hintTimer = 0
-let fenTimer = 0
 const collected = new Set<number>()
 const memories = ['游', '我在', '山上']
 const positions = [
@@ -66,7 +65,7 @@ function titlePage() {
   return '<section class="door-cover"><img src="'+art('door-rhythm')+'" alt="门里，渡的手停在半空；门前，游抬头等他"><div class="cover-copy"><small>'+(guest?'展场访客':'归山序卷')+'</small><h1>空裂：游渡</h1><p>一扇门，隔开了一人一猫。<br>今晚，陪游去找渡。</p>'+action('翻开序章','start')+'<p class="rotate-note">将手机横过来，可以展开整页漫画。</p>'+album()+'</div></section>'
 }
 function inner() {
-  return '<section class="play-layout"><div class="scene inner" id="field" aria-label="探灯字场">' + plate('inside-chi','蓝灯的倒影悬在石阶上，远处只有一盏真灯') + '<div class="oil-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
+  return '<section class="play-layout"><div class="scene inner" id="field" aria-label="探灯字场">' + plate('chi-temple-v1','古寺神龛里的抽象猫神像，神龛前有煤油灯，游在阶下','chi-scene') + '<div class="oil-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
   '<div class="scene-label">山腰古寺　／　提灯寻声</div><div class="progress" aria-label="收回的声音"><span>玉玦</span> <strong id="count">0 / 3</strong></div>' +
   '<div class="glyphs">' + words.map((w,i)=>'<button class="glyph" data-glyph="'+i+'" aria-label="辨认第'+(i+1)+'道灯影" style="left:'+w.x+'%;top:'+w.y+'%">'+w.char+'</button>').join('') +
   '</div><div class="fog"></div><div class="lens"></div><div class="wisp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="echo" aria-live="polite"></div></div>' +
@@ -74,7 +73,7 @@ function inner() {
 }
 function render() {
   window.clearTimeout(replayTimer)
-  window.clearTimeout(hintTimer); window.clearTimeout(fenTimer); pointer = null
+  window.clearTimeout(hintTimer);  pointer = null
   const views:Record<Phase,()=>string>={
     comic:()=>comicSpread(art), title:titlePage, path:()=>originChoices(art), map:()=>mountain.draw(art),
     outer:()=>mountain.current?.stop==='boss'?bossEncounter(art,false):encounter(active,false,art,mountain.knotsCleared===0),guide:()=>mountain.current?.stop==='boss'?bossEncounter(art,true):encounter(active,true,art,mountain.knotsCleared===0),
@@ -109,7 +108,7 @@ function render() {
     }else{
       const puzzles={yi:bridge,tan:market,chen:testimony,man:perspective}
       const approach={flame:mountain.path==='flame'||mountain.keepsakes.has('wick'),bell:mountain.path==='bell'||mountain.keepsakes.has('bell'),cord:mountain.path==='cord',keepsakes:mountain.keepsakes}
-      assist=mountain.current?.stop==='boss'?bossPuzzle(host!,mountain.random,mountain.lantern,()=>advance('finish')):puzzles[active](host!,mountain.random,mountain.hard,()=>advance('finish'),approach)
+      assist=mountain.current?.stop==='boss'?bossPuzzle(host!,mountain.random,()=>advance('finish')):puzzles[active](host!,mountain.random,mountain.hard,()=>advance('finish'),approach)
     }
     const help=document.createElement('button')
     help.className='ask-slip';help.dataset.askSlip=''
@@ -120,7 +119,7 @@ function render() {
       if(marked){marked.focus({preventScroll:true});return}
       if(!assist())help.disabled=true;else playCue('hint')
     }
-    if(!mountain.knotsCleared)teachFirstTrial(game,active)
+    if(!mountain.knotsCleared&&active==='chi')teachFirstTrial(game,active)
   }
 }
 function advance(key: string) {
@@ -249,7 +248,7 @@ function pick(i: number) {
   const echo=s.querySelector<HTMLElement>('#echo')!; echo.textContent='“'+memories.slice(0,n).join('，')+'……”'
   playCue('ink')
   if (n===3) {
-    window.clearTimeout(hintTimer); window.clearTimeout(fenTimer); s.classList.remove('fen')
+    window.clearTimeout(hintTimer);  s.classList.remove('fen')
     echo.textContent='“游，我在山上。”'; s.classList.add('complete')
     setGuide('是渡的声音。','玉玦重新温了起来。带着他的声音，看看山那边。')
     document.querySelector('.hint')!.outerHTML=action('循声望去','finish'); return
@@ -287,7 +286,7 @@ function bindField() {
 function consult(page:'settings'|'guide'|'pause'){
   if(document.querySelector('dialog[open]'))return
   const previous=game.firstElementChild
-  window.clearTimeout(replayTimer);window.clearTimeout(hintTimer);window.clearTimeout(fenTimer)
+  window.clearTimeout(replayTimer);window.clearTimeout(hintTimer);
   const animations=game.getAnimations({subtree:true}).filter(a=>a.playState==='running')
   animations.forEach(a=>a.pause())
   const videos=[...game.querySelectorAll('video')].filter(v=>v.hasAttribute('src')&&!v.ended&&!v.paused)
@@ -301,7 +300,6 @@ function consult(page:'settings'|'guide'|'pause'){
     videos.forEach(v=>{void v.play().catch(()=>{})})
     if(phase==='replay'&&!paused){render();return}
     if(phase==='inner'&&active==='chi'){
-      if(field().classList.contains('fen'))fenTimer=window.setTimeout(()=>field().classList.remove('fen'),4200)
       remind()
     }
   },exitToCover,()=>openCabinet())
@@ -328,10 +326,7 @@ game.addEventListener('click',e=>{
     void m.walkTo(Number(key.slice(6))).then(arrived=>{if(arrived&&phase==='map'&&m===mountain)advance(key)})
     return
   }
-  if(btn.dataset.do==='listen-together'){
-    showHint();btn.dataset.do='hint';btn.textContent='听玉寻字'
-    setGuide('忿悄悄拨亮了另一盏。','“他在叫你的名字。”顺着它爪尖那道光，再认一个字。')
-  }else if(btn.dataset.do==='hint') showHint()
+  if(btn.dataset.do==='hint') showHint()
   else advance(btn.dataset.do!)
 })
 game.addEventListener('click',e=>{

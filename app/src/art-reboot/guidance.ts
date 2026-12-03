@@ -3,7 +3,7 @@ import './guidance.css'
 
 const lessons: Record<Trial, [string,string]> = {
   chi: ['.glyph.lit', '看我把灯推过来。点亮处的“痴”试试；下一处，你可以自己拖灯。'],
-  yi: ['[data-cell="0"]', '我的爪从这一格往旁边划，整排石纹都能动。也可以先点石头，再按箭头。'],
+  yi: ['[data-inspect="sole"]', '先看水痕和鞋印的方向，再看哪块石头能承力。别只看“有脚印”。'],
   tan: ['[data-object]', '先点一件旧物听懂它，再点一次决定带不带。袋口装不下全部，想想你更需要哪种联系。'],
   chen: ['.chen-observe', '先看断梁、撑瓦爪和小鼠的位置。别急着动瓦，看清谁承着力。'],
   man: ['[data-track]', '先点“看……”认清谁够得着，再点对应动作。别按碑上的名次抢。']

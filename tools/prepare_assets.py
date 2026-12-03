@@ -151,6 +151,21 @@ if walk_source.exists():
         'status': 'AI-assisted test animation; background removed; not cleaned production art',
     }
 
+frame_dir = OUT / 'art-reboot'
+frame_dir.mkdir(parents=True, exist_ok=True)
+for index, filename in enumerate(('卡牌框1.jpg', '卡牌框2.jpg'), start=1):
+    source = ART / '卡牌' / filename
+    image = ink_frame(ImageOps.exif_transpose(Image.open(source)))
+    original_size = image.size
+    image.thumbnail((900, 1200), Image.Resampling.LANCZOS)
+    target = frame_dir / f'artist-frame-{index}.webp'
+    image.save(target, 'WEBP', quality=88, method=6)
+    manifest['assets'][f'artist-frame-{index}'] = {
+        'source': str(source), 'file': f'art-reboot/{target.name}',
+        'originalSize': original_size, 'size': image.size, 'bytes': target.stat().st_size,
+        'status': 'Transparent derivative of the original artist ornament; not regenerated',
+    }
+
 candidate_root = os.environ.get('YOUDU_CHEN_CANDIDATE')
 if candidate_root:
     target_dir = OUT / 'art-reboot'
@@ -158,6 +173,21 @@ if candidate_root:
     for name, filename in (
         ('chen-scene-v1', '20261203_test_chen_single_scene_v1.png'),
         ('chen-mouse-safe-v1', '20261203_test_chen_mouse_safe_v1.png'),
+        ('yi-bridge-v1', '20261203_test_yi_bridge_v1.png'),
+        ('after-yi-v1', '20261203_test_after_yi_v1.png'),
+        ('man-cooperation-v1', '20261203_test_man_cooperation_v1.png'),
+        ('tan-market-v1', '20261203_test_tan_market_v1.png'),
+        ('atlas-mountain-v1', '20261203_test_atlas_mountain_v1.png'),
+        ('story-idol-v1', '20261203_test_story_idol_v1.png'),
+        ('story-chi-v1', '20261203_test_story_chi_v1.png'),
+        ('story-tan-v1', '20261203_test_story_tan_v1.png'),
+        ('story-affidavit-v1', '20261203_test_story_affidavit_v1.png'),
+        ('story-yi-v2', '20261203_test_story_yi_v2.png'),
+        ('story-tide-v1', '20261203_test_story_tide_v1.png'),
+        ('story-fen-v1', '20261203_test_story_fen_v1.png'),
+        ('story-sprig-v1', '20261203_test_story_sprig_v1.png'),
+        ('chi-temple-v1', '20261203_test_chi_temple_v1.png'),
+        ('boss-latch-v1', '20261203_test_boss_latch_v1.png'),
     ):
         source = Path(candidate_root) / filename
         image = ImageOps.exif_transpose(Image.open(source)).convert('RGB')
@@ -169,6 +199,16 @@ if candidate_root:
             'source': str(source), 'file': f'art-reboot/{target.name}',
             'originalSize': original_size, 'size': image.size, 'bytes': target.stat().st_size,
         }
+    sprite_source = ART / '角色和关键道具/游/游-形象2（未拟人化）.jpg'
+    sprite = paper_sprite(ImageOps.exif_transpose(Image.open(sprite_source)))
+    sprite_original = sprite.size
+    sprite.thumbnail((420, 600), Image.Resampling.LANCZOS)
+    sprite_target = target_dir / 'you-back.png'
+    sprite.save(sprite_target)
+    manifest['assets']['you-back'] = {
+        'source': str(sprite_source), 'file': 'art-reboot/you-back.png',
+        'originalSize': sprite_original, 'size': sprite.size, 'bytes': sprite_target.stat().st_size,
+    }
 
 manifest_path = OUT.parent.parent / 'art-manifest.json'
 manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')

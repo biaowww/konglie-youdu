@@ -1,7 +1,7 @@
 .atlas,.trial-paper,.story-page{background:#eee7d4 url('./grain.png');color:#2e382c;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);min-height:440px;border:1px solid #a29a7c;box-shadow:0 12px 48px #06110d55}
 .map-paint{position:relative;aspect-ratio:4/3;align-self:center;isolation:isolate;background:#ddd6c3;overflow:hidden}
 .mountains,.map-paint>svg{position:absolute;inset:0;width:100%;height:100%}
-.mountains{filter:grayscale(1) contrast(.88);object-fit:fill}
+.mountains{filter:grayscale(1) contrast(.88);object-fit:contain}
 .map-paint>svg{pointer-events:none}
 .map-paint path{fill:none;stroke-linecap:round}
 .map-paint .wash{stroke:white;stroke-width:13}
@@ -35,7 +35,7 @@
 .encounter .guidance h2{font-size:clamp(19px,1.7vw,28px)}
 .trial-paper,.story-page{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .trial-portrait,.split{position:relative;min-height:440px;overflow:hidden}
-.trial-portrait img,.story-art{display:block;width:100%;height:100%;object-fit:cover}
+.trial-portrait img,.story-art{display:block;width:100%;height:100%;object-fit:contain}
 .trial-portrait img{position:absolute;inset:0}
 .trial-portrait span{position:absolute;bottom:5%;left:7%;background:#efe6cfed;color:#394531;padding:9px 12px}
 #mini{padding:clamp(18px,2.8vw,44px);max-width:640px;width:100%;align-self:center;justify-self:center}
@@ -68,14 +68,14 @@
 @media(max-width:760px){
  .atlas,.story-page,.trial-paper{grid-template-columns:1fr;min-height:0}
  .map-key,.story-copy{padding:15px 19px 19px}.map-key h1,.story-copy h1{font-size:30px}.map-key p,.story-copy p{margin:5px 0 10px}.map-count{margin:.7em 0}
- .map-paint{width:100%;aspect-ratio:1.2}.landmark img{height:40px}.landmark.done img{height:24px}
+ .map-paint{width:100%;aspect-ratio:4/3}.landmark img{height:40px}.landmark.done img{height:24px}
  .map-key nav button{min-height:43px}.map-key nav{gap:3px}
  .trial-portrait{min-height:108px;height:19svh}.trial-portrait img{object-position:center 40%}.trial-portrait span{bottom:8px;left:10px;padding:4px 8px}
  #mini{padding:14px 16px}.puzzle-head h2{font-size:25px}.puzzle-head p{font-size:14px;line-height:1.55}
  .tiles{max-width:310px}.tiles button{aspect-ratio:1.45}.small-actions{justify-content:start}
  .story-art,.split{height:42svh;min-height:0}.story-art{object-position:50% 43%}
  .encounter .guidance h2{font-size:18px}
- .crossing .plate{object-fit:cover}
+ .crossing .plate{object-fit:contain}
 }
 @media(prefers-reduced-motion:reduce){.crossing.across .stain{animation:none}.falling{animation-timing-function:steps(3,end)!important}}
 

@@ -8,7 +8,7 @@ type Art=(name:string)=>string
 type Stop=Mountain['visited'][number]['stop']
 const shots:Record<Stop,[string,string]>={
   chi:['after-chi','青灯照见了原先藏在灰里的石阶。那声“游”，这次只从一盏灯里传出来。'],
-  yi:['fen-bridge','鞋底那道撇开的纹吃进一层靛蓝。忿留爪的地方，石头没有再摇。'],
+  yi:['after-yi-v1','右脚外撇的湿鞋印没有断。游已经沿着渡走过的桥石，继续向上。'],
   tan:['after-tan','旧铃旁的赭红沿绳结洇开。原来信封上那一点颜色，是鱼铃留下的锈。'],
   chen:['after-chen','印泥渗过那张平安告示，纸底露出一行小脚印。后来再有瓦响，街坊先抬头看梁。'],
   man:['after-man','青苔爬过碑上的名次。石缝里的细绳沾上土黄，这回谁都看得见它从哪里来。'],

@@ -4,105 +4,86 @@ import {pigmentGauge} from './trail'
 import './boss.css'
 
 type Art=(name:string)=>string
-type Stage='doors'|'listen'|'release'
+type Stage='listen'|'respond'|'answer'|'release'
 type Aid=()=>boolean
 
 export function bossEncounter(art:Art,inside:boolean){
-  return '<section class="play-layout encounter" data-boss-intro><div class="scene crossing real-across"><div class="cross-leaf"><figure class="clue-cut"><img src="'+art(inside?'fen-latch':'owner-shadow')+'" alt="'+(inside?'忿把爪扣在门闩上':'门里有人反复起身查看门闩')+'"></figure></div></div><div class="guidance"><div class="speaker person person-3">忿</div><div><h2>“闩好了，就不会再走丢了。”</h2><p>忿把主人留在门里，也把下山的路闩上。它不是在等人来打败它。它在等一个不用把谁关住，也能安心的人。</p></div><button class="primary" data-do="'+(inside?'enter':'meet')+'">先听门后的动静<span aria-hidden="true">→</span></button></div></section>'
+  return '<section class="play-layout encounter" data-boss-intro><div class="scene crossing real-across"><div class="cross-leaf"><figure class="clue-cut"><img src="'+art(inside?'boss-latch-v1':'owner-shadow')+'" alt="'+(inside?'忿用爪扣着唯一一扇门的门闩，游在门外等':'门里有人反复起身查看门闩')+'"></figure></div></div><div class="guidance"><div class="speaker person person-3">忿</div><div><h2>“闩好了，就不会再走丢了。”</h2><p>忿把主人留在门里，也把下山的路闩上。它不是在等人来打败它。它在等一个不用把谁关住，也能安心的人。</p></div><button class="primary" data-do="'+(inside?'enter':'meet')+'">先听门后的动静<span aria-hidden="true">→</span></button></div></section>'
 }
 
 export function bossMini(art:Art){
-  return '<section class="trial-paper painted-trial"><div class="world-pair"><figure class="place-before"><img src="'+art('owner-shadow')+'" alt="门里有人反复查看门闩"><figcaption>山中 · 守闩终关</figcaption></figure><figure class="trial-portrait"><img src="'+art('fen-latch')+'" alt="忿把爪扣在门闩上"><figcaption>线索 · 忿</figcaption></figure></div><div id="mini"></div></section>'
+  return '<section class="trial-paper boss-live"><div class="boss-stage trial-portrait"><img class="boss-art" draggable="false" src="'+art('boss-latch-v1')+'" alt="忿用爪扣着唯一一扇门的门闩，游在门外等，门缝里有一只手"></div><div id="mini"></div></section>'
 }
 
 export function bossCleared(art:Art,earned:number,pigment=earned){
   return '<section class="story-page"><div class="after-scene cleared-wash outcome"><img class="story-art" src="'+art('fen-soft')+'" alt="忿收起了扣在门闩上的爪子"></div><div class="story-copy"><small>守闩终关　／　忿亲手抬闩</small><h1>闩开了，路还在。</h1><p>忿没有把主人交给谁。它只是把爪从闩上收回来。门里那位，也终于肯自己推门。</p><p class="knock-reply">我没有再推。门后先响了两下，这一次，是里面的人回答我。</p><p class="route-sign">山色 +'+earned+' 墨。信物改变了上山的方式，最后开门的是忿自己。</p>'+pigmentGauge(pigment,earned)+'<button class="primary" data-do="onward">去山顶，听渡的回答<span aria-hidden="true">→</span></button><button class="quiet" data-do="back">回望来路</button></div></section>'
 }
 
-export function bossPuzzle(host:HTMLElement,random:()=>number,lantern:boolean,win:()=>void):Aid{
-  let stage:Stage='doors',blocked=0,knocks=0,lastKnock=0
-  const correct=Math.floor(random()*3)
-  const doors=Array.from({length:3},(_,i)=>i===correct?{name:'双扣旧痕',detail:'两短，中间留着回答的空隙'}:i===(correct+1)%3?{name:'反复的新抓痕',detail:'抓痕很新，却没有回声'}:{name:'封死的木楔',detail:'闩得很紧，不像暗号'})
+export function bossPuzzle(host:HTMLElement,random:()=>number,win:()=>void):Aid{
+  let stage:Stage='listen',knocks=0,lastKnock=0,answerReady=0
+  const responseDelay=200+Math.floor(random()*150)
   host.innerHTML='<div class="puzzle-head"><small>终关 ／ 忿 · 守闩</small><h2>先别推门。</h2><p class="boss-stage"></p></div><div class="boss-options"></div><p class="puzzle-note" aria-live="polite"></p>'
-  const paper=host.closest('.trial-paper')!
-  const scene=paper.querySelector<HTMLElement>('.trial-portrait')!
-  const before=paper.querySelector<HTMLImageElement>('.place-before img')!
-  const portrait=scene.querySelector<HTMLImageElement>('img')!
-  before.src=import.meta.env.BASE_URL+'assets/art-reboot/owner-shadow.webp'
-  before.alt='门里有人反复查看门闩'
-  portrait.src=import.meta.env.BASE_URL+'assets/art-reboot/fen-latch.webp'
-  portrait.alt='忿把爪扣在门闩上'
+  const scene=host.closest('.boss-live')!.querySelector<HTMLElement>('.boss-stage')!
   const note=host.querySelector<HTMLElement>('.puzzle-note')!
-  function registerBlock(){
-    blocked++;host.dataset.blocked=String(blocked);scene.dataset.blocked=String(blocked)
-    playCue('incorrect')
-  }
+  const echo=document.createElement('div')
+  echo.className='boss-echo'
+  echo.setAttribute('aria-hidden','true')
+  echo.innerHTML='<i></i><i></i>'
+  scene.append(echo)
   function draw(){
     host.dataset.bossStage=stage
     scene.dataset.boss=stage
     scene.dataset.knocks=String(knocks)
-    host.dataset.blocked=String(blocked)
-    clearSign(host)
-    host.querySelector('.boss-stage')!.textContent=stage==='doors'?'一 · 找到真正的双扣，不要只看哪扇门闩得最紧。':stage==='listen'?'二 · 分两次轻叩，再听回答。':'三 · 不替它决定，让忿自己抬闩。'
+    host.querySelector('.boss-stage')!.textContent=stage==='listen'?'一 · 先听门后的双扣。':stage==='respond'?'二 · 用同样的节奏回应。':stage==='answer'?'三 · 听完门内的回答。':'四 · 不替它决定，让忿自己抬闩。'
     const options=host.querySelector('.boss-options')!
-    if(stage==='doors'){
-      options.innerHTML=doors.map((door,i)=>'<button data-door="'+i+'"><strong>'+door.name+'</strong><span>'+door.detail+'</span></button>').join('')
-      if(lantern){signTarget(host,'[data-door="'+correct+'"]');note.textContent='稳焰灯照出了双扣旧痕。其它门只是闩得很紧。'}
-      else note.textContent='先观察门上的旧痕，再点一扇。新抓痕不一定是回应。'
-    }else if(stage==='listen'){
-      options.innerHTML='<button data-knock>轻叩</button><button data-answer>听回答</button><button data-rush>连推三下</button>'
-      if(lantern)note.textContent='灯还亮着。别急，双叩之后要留一点空隙。'
-    }else{
-      options.innerHTML='<button data-release>不推门，请忿自己开</button><button data-rush>再推一下</button>'
-      note.textContent='忿认出了暗号，可它还在等主人先伸手。你可以让它自己决定。'
-    }
+    if(stage==='listen')options.innerHTML='<button data-listen>听门后的双扣</button><button data-rush>推门试试</button>'
+    else if(stage==='respond')options.innerHTML='<button data-knock>轻叩回应 <span data-knock-count>○ ○</span></button><button data-rush>连推三下</button>'
+    else if(stage==='answer')options.innerHTML='<button data-answer>听门内回应</button><button data-rush>再推一下</button>'
+    else options.innerHTML='<button data-release>停手，不替它开门</button>'
   }
   host.onclick=e=>{
     const button=(e.target as Element).closest<HTMLButtonElement>('button');if(!button)return
-    if(button.dataset.door!==undefined){
-      if(stage!=='doors')return
-      const chosen=Number(button.dataset.door)
-      if(chosen!==correct){
-        registerBlock()
-        note.textContent='这扇门后没有回应。忿把爪压得更紧。先听双扣，不要只看新抓痕。'
-        return
-      }
-      stage='listen';note.textContent='门后也响了两下。它还守着门。先别推，轻轻回答它。';draw();return
-    }
-    if(button.hasAttribute('data-rush')){
-      registerBlock()
-      note.textContent='闩又紧了一寸。急躁不能替任何人开门。回到真正的双扣。'
+    if(button.hasAttribute('data-rush')){note.textContent='闩又紧了一寸。急躁不能替任何人开门。先听双扣。';playCue('incorrect');return}
+    if(button.hasAttribute('data-listen')&&stage==='listen'){
+      stage='respond'
+      note.textContent='两短，中间留着回答的空隙。你也用这样的节奏回应它。'
+      playCue('jade')
+      draw()
       return
     }
     if(button.hasAttribute('data-knock')){
-      if(stage!=='listen')return
+      if(stage!=='respond')return
       const now=performance.now()
       if(now-lastKnock<400){note.textContent='别急，给它留一点回答的空隙。';return}
       lastKnock=now;knocks++
       scene.dataset.knocks=String(knocks)
+      host.querySelector('[data-knock-count]')!.textContent=knocks===1?'● ○':'● ●'
       playCue('jade')
-      note.textContent=knocks===1?'一声轻叩。门里的爪子停了一下。再敲一声，然后听。':'两声了。先别推，听听它有没有回答。'
+      if(knocks<2){note.textContent='一声轻叩。门里的爪子停了一下。再敲一声，然后听。';return}
+      answerReady=now+responseDelay
+      stage='answer'
+      note.textContent='门内也回了两声。先别推，听完它。'
+      draw()
       return
     }
     if(button.hasAttribute('data-answer')){
-      if(stage!=='listen')return
-      if(knocks<2){note.textContent='还没听清。不是每扇门都会回应。先轻轻敲够两下。';return}
-      stage='release';draw();return
+      if(stage!=='answer')return
+      if(performance.now()<answerReady){note.textContent='先听完，不要替它回答。';return}
+      stage='release'
+      note.textContent='忿认出了暗号，可它还在等主人先伸手。你可以停手，让它自己决定。'
+      playCue('turn')
+      draw()
+      return
     }
     if(button.hasAttribute('data-release')&&stage==='release'){note.textContent='忿看了一眼门里，终于自己抬起了门闩。';win()}
   }
   draw()
+  note.textContent='先听，不要替门里的人回答。'
   return()=>{
-    if(stage==='doors'){
-      signTarget(host,'[data-door="'+correct+'"]')
-      note.textContent='找“'+doors[correct].name+'”：'+doors[correct].detail+'。点这一扇。'
-      return true
-    }
-    if(stage==='listen'){
-      signTarget(host,knocks<2?'[data-knock]':'[data-answer]')
-      note.textContent=knocks<2?'轻叩，给另一声留出空隙。':'两下够了，点“听回答”。'
-      return true
-    }
-    signTarget(host,'[data-release]');note.textContent='不必再推。点“不推门，请忿自己开”。';return true
+    clearSign(host)
+    if(stage==='listen'){signTarget(host,'[data-listen]');note.textContent='先听门后的两下，不要推门。';return true}
+    if(stage==='respond'){signTarget(host,'[data-knock]');note.textContent='回忆刚才的节奏，回以同样的轻叩。';return true}
+    if(stage==='answer'){signTarget(host,'[data-answer]');note.textContent='门内也有回应。先听完，再决定。';return true}
+    signTarget(host,'[data-release]');note.textContent='它需要的也许不是命令，而是一个可以停手的理由。';return true
   }
 }

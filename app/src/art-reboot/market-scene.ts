@@ -5,6 +5,12 @@ import './market-scene.css'
 
 type Keepsake='letter'|'bell'|'wick'
 type Aid=()=>boolean
+type Art=(name:string)=>string
+
+export function tanMini(art:Art){
+  return '<section class="trial-paper market-live"><div class="market-stage trial-portrait"><img class="market-art" draggable="false" src="'+art('tan-market-v1')+'" alt="游在松下古寺石台前观察家书、旧鱼铃和灯芯"></div><div id="mini"></div></section>'
+}
+
 const items:{id:Keepsake,name:string,use:string,story:string}[]=[
   {id:'letter',name:'渡的家书',use:'疑关能辨认渡右脚外撇的记法。',story:'信末没有“早点回来”，只有一行小字：“门响时，先听清是谁。”'},
   {id:'bell',name:'旧鱼铃',use:'嗔关能把小鼠引向安全空隙。',story:'铃舌补过，只响很轻的一声。渡修它时，游总把耳朵贴在工作台边。'},
@@ -16,6 +22,19 @@ export function market(host:HTMLElement,random:()=>number,hard:boolean,win:()=>v
   const order=items.slice()
   if(random()<.5)order.reverse()
   const inspected=new Set<Keepsake>(),selected=new Set<Keepsake>()
+  const scene=host.closest('.market-live')!.querySelector<HTMLElement>('.market-stage')!
+  const spots:Record<Keepsake,[number,number]>={letter:[40,62],bell:[61,55],wick:[81,62]}
+  for(const item of items){
+    const mark=document.createElement('button')
+    mark.className='market-observe'
+    mark.dataset.observeObject=item.id
+    mark.style.left=spots[item.id][0]+'%'
+    mark.style.top=spots[item.id][1]+'%'
+    mark.textContent=item.name
+    mark.setAttribute('aria-label','查看'+item.name)
+    mark.onclick=()=>inspect(item.id)
+    scene.append(mark)
+  }
   host.innerHTML='<div class="puzzle-head"><small>游 · 松下集</small><h2>只能带 '+limit+' 件。</h2><p>不是抢东西，也不是越贵越好。先点物品听懂它，再点一次决定带不带。</p></div><div class="market-objects">'+order.map(item=>'<button data-object="'+item.id+'" data-inspected="false" data-chosen="false"><strong>'+item.name+'</strong><span>'+item.use+'</span><small>先听懂，再选择</small></button>').join('')+'</div><p class="puzzle-note" aria-live="polite"></p><button class="market-confirm" data-confirm disabled>决定带哪件，再离开</button>'
   const note=host.querySelector<HTMLElement>('.puzzle-note')!
   const confirm=host.querySelector<HTMLButtonElement>('[data-confirm]')!
@@ -25,22 +44,29 @@ export function market(host:HTMLElement,random:()=>number,hard:boolean,win:()=>v
       button.dataset.inspected=String(inspected.has(id))
       button.dataset.chosen=String(selected.has(id))
       button.querySelector('small')!.textContent=selected.has(id)?'带走 · 再点放下':inspected.has(id)?'已听懂 · 再点带走':'先听懂，再选择'
+      const mark=scene.querySelector<HTMLElement>('[data-observe-object="'+id+'"]')!
+      mark.dataset.inspected=String(inspected.has(id))
+      mark.dataset.chosen=String(selected.has(id))
+      mark.setAttribute('aria-pressed',String(selected.has(id)))
     })
     confirm.disabled=selected.size===0
     confirm.textContent=selected.size?'带好 '+selected.size+' 件，离开集市':'决定带哪件，再离开'
   }
+  function inspect(id:Keepsake){
+    clearSign(scene)
+    if(inspected.has(id))return
+    const item=items.find(piece=>piece.id===id)!
+    inspected.add(id)
+    note.textContent=item.story+'　（'+item.use+'）'
+    playCue('turn')
+    draw()
+  }
   host.onclick=e=>{
     const button=(e.target as Element).closest<HTMLButtonElement>('[data-object]')
     if(!button)return
-    const id=button.dataset.object as Keepsake,item=items.find(piece=>piece.id===id)!
-    clearSign(host)
-    if(!inspected.has(id)){
-      inspected.add(id)
-      note.textContent=item.story+'　（'+item.use+'）'
-      playCue('turn')
-      draw()
-      return
-    }
+    const id=button.dataset.object as Keepsake
+    clearSign(scene)
+    if(!inspected.has(id)){inspect(id);return}
     if(selected.has(id))selected.delete(id)
     else{
       if(selected.size>=limit){note.textContent='袋口已满。先点一件已选的物品放下，再重新决定。';playCue('incorrect');return}

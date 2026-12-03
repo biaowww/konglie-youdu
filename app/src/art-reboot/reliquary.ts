@@ -15,14 +15,14 @@ const relics = {
 export type Relic = keyof typeof relics
 const timeline:Relic[]=['idol','chi','tan','affidavit','yi','tide','fen','sprig']
 const stories:Record<Relic,{chapter:string,title:string,image:string,body:string}>={
-  idol:{chapter:'序 · 猫神',title:'一只耳朵听雨',image:'relic-idol-cut.png',body:'空裂后的第一场雨，神像左耳生苔，右耳仍是干灰。隐说它只能听见山中的旧事，<mark>不知道每个人的答案</mark>。它能做的，是把爪尖指向下一盏灯。'},
-  chi:{chapter:'第一幕 · 灯芯',title:'渡没说疼',image:'after-chi.webp',body:'渡剪下焦黑的灯芯，总说<mark>没事</mark>。游听见这两个字就躲到床下，门一响却抢先回答。它以为只要回得够快，家就不会安静。'},
-  tan:{chapter:'第二幕 · 旧铃',title:'也有可以不带的东西',image:'after-tan.webp',body:'搬家时，渡把每件旧物塞进箱子，游也把铃叼进窝。后来他清空一只抽屉，说<mark>想念不必装满</mark>。游把修过的旧铃放进去，只响一声，足够了。'},
-  affidavit:{chapter:'第三幕 · 门闩',title:'忿自己闩上了门',image:'fen-latch.webp',body:'空裂后，主人一遍遍摸门闩。忿想起他曾说“别再走了”，便自己把门扣死。它不是被迫看守，也不是生来凶恶；它只是认定，<mark>闩住就是保护</mark>。'},
-  yi:{chapter:'第四幕 · 鞋纹',title:'先听完，再回答',image:'fen-bridge.webp',body:'游认得渡右脚微微外撇，却还是跟错了几回。它停下来，先听水声、风声和门后的呼吸，再把爪落下。<mark>回应不是抢答</mark>，是知道自己在回应谁。'},
-  tide:{chapter:'第五幕 · 水线',title:'低处也有路',image:'inside-man.webp',body:'碑上的名次从没让小鼠先走。游系绳，忿托石，小鼠衔回绳头。水位线不再是谁压过谁的刻度，而是<mark>彼此叫醒</mark>的旧约定。'},
-  fen:{chapter:'第六幕 · 松爪',title:'没有输家',image:'fen-soft.webp',body:'两下轻叩之后，忿听见小鼠、主人，也听见门外的游。没有人赢过它。它自己选择抬闩，因为<mark>让你离开，不等于不要你回来</mark>。'},
-  sprig:{chapter:'第七幕 · 听雨',title:'答案还在路上',image:'yin-awakes.webp',body:'老树向阳的一面长青叶，背阴的一面总沾雨。隐不替游决定哪边才是归处。它只提醒：<mark>先听清，再选择回应</mark>；路要由游自己走完。'}
+  idol:{chapter:'序 · 猫神',title:'一只耳朵听雨',image:'story-idol-v1.webp',body:'空裂后的第一场雨，神像左耳生苔，右耳仍是干灰。隐说它只能听见山中的旧事，<mark>不知道每个人的答案</mark>。它能做的，是把爪尖指向下一盏灯。'},
+  chi:{chapter:'第一幕 · 灯芯',title:'渡没说疼',image:'story-chi-v1.webp',body:'渡剪下焦黑的灯芯，总说<mark>没事</mark>。游听见这两个字就躲到床下，门一响却抢先回答。它以为只要回得够快，家就不会安静。'},
+  tan:{chapter:'第二幕 · 旧铃',title:'也有可以不带的东西',image:'story-tan-v1.webp',body:'搬家时，渡把每件旧物塞进箱子，游也把铃叼进窝。后来他清空一只抽屉，说<mark>想念不必装满</mark>。游把修过的旧铃放进去，只响一声，足够了。'},
+  affidavit:{chapter:'第三幕 · 门闩',title:'忿自己闩上了门',image:'story-affidavit-v1.webp',body:'空裂后，主人一遍遍摸门闩。忿想起他曾说“别再走了”，便自己把门扣死。它不是被迫看守，也不是生来凶恶；它只是认定，<mark>闩住就是保护</mark>。'},
+  yi:{chapter:'第四幕 · 鞋纹',title:'先听完，再回答',image:'story-yi-v2.webp',body:'游认得渡右脚微微外撇，却还是跟错了几回。它停下来，先听水声、风声和门后的呼吸，再把爪落下。<mark>回应不是抢答</mark>，是知道自己在回应谁。'},
+  tide:{chapter:'第五幕 · 水线',title:'低处也有路',image:'story-tide-v1.webp',body:'碑上的名次从没让小鼠先走。游系绳，忿托石，小鼠衔回绳头。水位线不再是谁压过谁的刻度，而是<mark>彼此叫醒</mark>的旧约定。'},
+  fen:{chapter:'第六幕 · 松爪',title:'没有输家',image:'story-fen-v1.webp',body:'两下轻叩之后，忿听见小鼠、主人，也听见门外的游。没有人赢过它。它自己选择抬闩，因为<mark>让你离开，不等于不要你回来</mark>。'},
+  sprig:{chapter:'第七幕 · 听雨',title:'答案还在路上',image:'story-sprig-v1.webp',body:'老树向阳的一面长青叶，背阴的一面总沾雨。隐不替游决定哪边才是归处。它只提醒：<mark>先听清，再选择回应</mark>；路要由游自己走完。'}
 }
 const isRelic=(v:unknown):v is Relic=>typeof v==='string' && Object.hasOwn(relics,v)
 const storeKey='youdu-dots-cards-v1'
@@ -87,7 +87,7 @@ export function openCabinet(first?:string){
     }).join('')
     const card=selected?relics[selected]:undefined
     dialog.innerHTML=heading+(card&&selected?
-      '<div class="card-view" data-relic-view="'+selected+'" data-mount="'+(selected==='idol'||selected==='affidavit'?'paper':'ink')+'" style="--mount:url('+new URL(import.meta.env.BASE_URL+'assets/art-reboot/artist-rim.webp',document.baseURI).href+')"><button class="folio-card" data-flip aria-label="翻至卡背" aria-pressed="false"><span class="card-face recto"><small>'+card.type+'</small><img src="'+asset(selected)+'" alt="'+card.name+'的手绘图"><b>'+card.name+'</b><em>轻点翻面　↻</em></span><span class="card-face verso" aria-hidden="true"><small>'+card.place+' · 物记</small><b>'+card.name+'</b><i>'+card.inscription+'</i><span>'+card.story+'</span><em>再看正面　↻</em></span></button></div><button class="return-index" data-story="'+selected+'">读这段旧事　→</button><button class="return-index" data-index>←　回到物志目录</button>':
+      '<div class="card-view" data-relic-view="'+selected+'" data-mount="paper" style="--mount:url('+new URL(import.meta.env.BASE_URL+'assets/art-reboot/artist-frame-1.webp',document.baseURI).href+');--mount-back:url('+new URL(import.meta.env.BASE_URL+'assets/art-reboot/artist-frame-2.webp',document.baseURI).href+')"><button class="folio-card" data-flip aria-label="翻至卡背" aria-pressed="false"><span class="card-face recto"><small>'+card.type+'</small><img src="'+asset(selected)+'" alt="'+card.name+'的手绘图"><b>'+card.name+'</b><em>轻点翻面　↻</em></span><span class="card-face verso" aria-hidden="true"><small>'+card.place+' · 物记</small><b>'+card.name+'</b><i>'+card.inscription+'</i><span>'+card.story+'</span><em>再看正面　↻</em></span></button></div><button class="return-index" data-story="'+selected+'">读这段旧事　→</button><button class="return-index" data-index>←　回到物志目录</button>':
       '<div class="album-cover"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/artist-card-cut.png" alt="画师的墨点原作与手绘卡框"><p class="cab-caption">'+(owned.size?'已收 '+owned.size+' 件。点开旧物，翻面读它的来历。':'游的口袋还是空的。路上解开心结，有时会拾到这些旧物。')+'<br>'+(!guest&&inherited.size?'旧版沿用 '+inherited.size+' 件。':'')+(priorHere?'此前已收 '+priorHere+' 件。':'')+'本次拾得 '+fresh.size+' 件。'+(isAlbumComplete()?'八件旧物已集齐，可以逐张翻阅来历。':'每次解结都有机会拾得。走完五结，至少带回一件尚未收藏的旧物。')+'</p></div><div class="specimens">'+gallery+'</div>')
   }
   dialog.addEventListener('close',()=>dialog.remove(),{once:true})

@@ -1,5 +1,8 @@
 import {film} from './motion'
 import {chenMini} from './chen-scene'
+import {yiMini} from './bridge-scene'
+import {manMini} from './man-scene'
+import {tanMini} from './market-scene'
 import {knots} from './fieldbook'
 import { rewardSlip,type Relic } from './reliquary'
 import { sites, pigmentGauge, type Trial, type Mountain } from './trail'
@@ -14,28 +17,28 @@ const scenes={
     heading:'这声吼有个去处'},
   man:{
     outer:'石碑上刻着过山名次，第一名忿，第二名游。小鼠够不到刻名字的地方。我们按名次走了三遍，都卡在同一道缝里。',
-    line:'“我家那位也有这么块碑，叫考评。上回排第一，奖他多看一夜门。”',
-    inner:'把视线放低。看看窄洞、绳结、石板，各要谁先搭一把手。',
+    line:'石碑记得谁高谁低，却不记得谁够得到窄洞。游得自己看清。',
+    inner:'看窄洞、绳结和石板各自能让谁够到。水位会变，谁先行动不能照碑上的名次。',
     end:'鼠从绳上抖掉水珠，钻回了洞。我们三个都过来了。我擦掉石碑上的名次，露出旧日水位线。原来这块碑，是提醒大家涨水时互相叫醒的。',
     heading:'低处也有人认路'},
   chi:{
     outer:'渡越是忍着疼，越爱说“没事”。那些年我听见这两个字就钻到床下。寺里百盏灯一齐说“没事”，哪一声才是他？',
-    line:'“都点着保险。烧掉的灯油，明天再担心。”忿把最后一盏也点上了。',
-    inner:'隐把一盏小灯推来。把灯拖近，看清三个“痴”字，渡散落的三个音节就能回来。',
+    line:'隐是守像的花脸猫。它只教我们怎样把灯移近，不替我们认字。',
+    inner:'隐就在神像旁。把灯拖近，听清三个“痴”字，渡散落的三个音节就能回来。',
     end:'“游，我在山上。”百盏灯静下来，我头一回听清他叫我的名字。',
     heading:'灯影有了来处',card:'一截灯芯',memory:'渡剪灯芯时留一小截，说夜里有人回家，总要认得门。'},
   yi:{
-    outer:'桥石上刻着渡鞋底踩过的纹。每一块都像真的。忿来回试了三遍，一步也没过去。',
-    line:'“此桥查过两回。第二回是谁查的？……我。那更得查。”它把爪垫伸到最松的石头下面。',
-    inner:'让三道相同的纹彼此印证。滑一行或一列，接回足够的桥石，就能看出渡走的是哪条路。',
-    end:'桥面合上，只有一串湿鞋印朝着山顶。忿先让我的爪落稳，才把自己的爪收回来。',
+    outer:'桥石上留着渡的鞋纹。三块都像真的，游不能靠“看着眼熟”选一块。',
+    line:'渡走湿路时，右脚总稍稍往外撇。游认得这道弯，隔着雾也认得。',
+    inner:'先看水痕、鞋印方向和裂隙。几块石头都真实存在，但只有一条能把脚印连起来。',
+    end:'游踏上那块有连续湿痕的桥石。右脚外撇的鞋印没有断，渡走过的路还在前面。',
     heading:'脚印朝山上去',card:'拓下的鞋纹',memory:'渡走湿路时右脚总稍稍往外撇。游认得这道弯，隔着雾也认得。'},
   tan:{
     outer:'集市要收了。渡的家书、旧鱼铃和灯芯都在摊上。游想把它们全带走，却发现一拿满，就听不见半玉的回应。',
     line:'“留一件给别人，也算给自己留条路。”',
     inner:'先点每件旧物听懂它，再点一次决定带不带。带走什么，会改变后面的观察与行动。',
-    end:'信纸上印着一圈鱼铃的锈。渡记得我爱听这声响。我把两件东西贴在一起，铃轻轻响了。',
-    heading:'有两样值得带走',card:'鱼形旧铃',memory:'铃舌掉过一次。渡用烧黑的小铜丝修好，从此它只响很轻的一声。'}
+    end:'我把能带的旧物收进布囊，回头看了一眼留在石台上的那一件。半玉贴着布囊，轻轻应了一声。',
+    heading:'有些联系跟你上山',card:'鱼形旧铃',memory:'铃舌掉过一次。渡用烧黑的小铜丝修好，从此它只响很轻的一声。'}
 }
 function motes(){
   return '<div class="pigment-drift" aria-hidden="true">'+[[17,62],[25,34],[33,68],[50,23],[56,58],[69,41],[82,63]].map(([x,y],i)=>'<i style="left:'+x+'%;top:'+y+'%;--delay:'+i*.19+'s"></i>').join('')+'</div>'
@@ -54,17 +57,18 @@ export function encounter(kind:Trial,inside:boolean,art:Art,first:boolean){
   const picture=inside
     ? '<div class="cross-leaf"><figure class="clue-cut"><img src="'+art('inside-'+kind)+'" alt="'+clues[kind]+'"></figure>'+glimpse+motes()+'</div>'
     : '<img class="plate grey" src="'+art(site.image)+'" alt="'+site.name+'尚未复色的山路">'+(first?'<button class="shrine-insert" data-do="meet"><img src="'+art('shrine-contact')+'" alt="游颈前的半玉触到石猫，石纹透出青色"><b>触猫神像</b></button>':'')
-  return '<section class="play-layout encounter"><div class="scene crossing '+(inside?'real-across':'')+'">'+picture+'<div class="scene-label">'+label+'　／　'+site.name+'</div></div><div class="guidance"><div class="speaker person person-'+(inside?3:0)+'">'+(inside?'忿':'游')+'</div><div><h2>'+(inside?scene.line:site.poison+' · '+knots[kind].habit)+'</h2><p>'+(inside?scene.inner:scene.outer)+'</p></div>'+go(inside?site.task:'把半玉贴在猫神像上',inside?'enter':'meet')+'</div></section>'
+  return '<section class="play-layout encounter"><div class="scene crossing '+(inside?'real-across':'')+'">'+picture+'<div class="scene-label">'+label+'　／　'+site.name+'</div></div><div class="guidance"><div class="speaker person person-0">游</div><div><h2>'+(inside?scene.line:site.poison+' · '+knots[kind].habit)+'</h2><p>'+(inside?scene.inner:scene.outer)+'</p></div>'+go(inside?site.task:'把半玉贴在猫神像上',inside?'enter':'meet')+'</div></section>'
 }
-export function mini(kind:Trial,art:Art){
+export function mini(kind:Exclude<Trial,'chi'>,art:Art){
   if(kind==='chen')return chenMini(art)
-  const site=sites[kind]
-  return '<section class="trial-paper painted-trial"><div class="world-pair"><figure class="place-before"><img src="'+art(site.image)+'" alt="'+site.name+'尚未复色"><figcaption>山中 · '+site.name+'</figcaption></figure><figure class="trial-portrait"><img src="'+art('inside-'+kind)+'" alt="'+clues[kind]+'"><figcaption>线索 · '+site.poison+'</figcaption></figure></div><div id="mini"></div></section>'
+  if(kind==='yi')return yiMini(art)
+  if(kind==='man')return manMini(art)
+  return tanMini(art)
 }
 export function cleared(kind:Trial,art:Art,reward:Relic|undefined,earn:number,index:number,pigment=earn){
   const s=scenes[kind]
-  const result=kind==='yi'?sites.yi.image:'after-'+kind
-  return '<section class="story-page"><div class="after-scene cleared-wash outcome"><img class="story-art" src="'+art(result)+'" alt="'+s.heading+'">'+(kind==='yi'?film('fen-bridge','再看忿松爪'):kind==='chi'?film('chi-step','再看游踏上石阶'):film('after-'+kind,{tan:'再听旧铃',chen:'再看瓦下',man:'再看水落'}[kind]))+'</div><div class="story-copy"><small>卦山行旅　／　解开第'+index+'处心结</small><h1>'+s.heading+'</h1><p>'+s.end+'</p><p class="knock-reply">'+['半玉轻震。山那边，渡第一次听见我走路的声音。','我敲了敲半玉。渡回了两声，这次听得清了。','山顶传来两声轻叩。我抬头，已经看得见渡的手。','我把一路听见的声音收进半玉。门后不再只有“没事”。','守闩的暗号从山下传回来。渡在山那边，等我一起回答。'][index-1]+'</p>'+'<p class="route-sign">山色 +'+earn+' 墨。'+(earn===2?'两墨沿山脊洇开。':'一墨在脚下洇开。')+'</p>'+pigmentGauge(pigment,earn)+(reward?rewardSlip(reward):'')+go('沿复色的路继续','onward')+'<button class="quiet" data-do="back">回望来路</button>'+'</div></section>'
+  const result=kind==='yi'?'after-yi-v1':'after-'+kind
+  return '<section class="story-page"><div class="after-scene cleared-wash outcome"><img class="story-art" src="'+art(result)+'" alt="'+s.heading+'">'+(kind==='yi'?'':kind==='chi'?film('chi-step','再看游踏上石阶'):film('after-'+kind,{tan:'再听旧铃',chen:'再看瓦下',man:'再看水落'}[kind]))+'</div><div class="story-copy"><small>卦山行旅　／　解开第'+index+'处心结</small><h1>'+s.heading+'</h1><p>'+s.end+'</p><p class="knock-reply">'+['半玉轻震。山那边，渡第一次听见我走路的声音。','我敲了敲半玉。渡回了两声，这次听得清了。','山顶传来两声轻叩。我抬头，已经看得见渡的手。','我把一路听见的声音收进半玉。门后不再只有“没事”。','守闩的暗号从山下传回来。渡在山那边，等我一起回答。'][index-1]+'</p>'+'<p class="route-sign">山色 +'+earn+' 墨。'+(earn===2?'两墨沿山脊洇开。':'一墨在脚下洇开。')+'</p>'+pigmentGauge(pigment,earn)+(reward?rewardSlip(reward):'')+go('沿复色的路继续','onward')+'<button class="quiet" data-do="back">回望来路</button>'+'</div></section>'
 }
 export function rest(_tea:boolean,art:Art,m:Mountain){
   return '<section class="story-page"><img class="story-art" src="'+art('owner-shadow')+'" alt="门后有人终于睡着，门外还留着一盏灯"><div class="story-copy"><small>'+m.purse()+(_tea?' · 听雨亭':' · 半山回声')+'</small><h1>半山 · 两盏灯</h1><p>门里的人终于睡下。忿没有再拦路，只把门闩轻轻扶着。游坐下来听了一会儿：有人守夜，不等于要把谁留下。</p><p>这里没有东西要买。带上来的信物，已经够你走完这条路。</p><div class="turn-acts">'+go('记住灯光，继续走','rested')+'</div></div></section>'

@@ -1,9 +1,14 @@
-#mini .boss-options{display:grid;gap:8px;margin:12px 0}
-#mini .boss-options button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:44px;padding:10px 12px;background:#e4dbc4;border:0;border-bottom:1px solid #a79a7b;color:#354637;text-align:left;font:inherit}
-#mini .boss-options button strong{font-weight:500}
-#mini .boss-options button span{font-size:13px;line-height:1.5;color:#71624b}
-#mini .boss-options [data-rush]{color:#87503a;border-bottom-style:dotted}
-.trial-portrait[data-boss="release"]>img{filter:grayscale(.1)}
-.trial-portrait[data-boss="doors"]>img,.trial-portrait[data-boss="listen"]>img{filter:grayscale(.75)}
+.boss-live{grid-template-columns:minmax(0,1.8fr) minmax(280px,.85fr);align-items:center;background:#e9e2ce url('./grain.png')}
+.boss-live .boss-stage{position:relative;min-height:0;height:auto;aspect-ratio:16/9;overflow:hidden;background:#e8e5da}
+.boss-live .boss-stage>.boss-art{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;filter:none}
+.boss-options{display:grid;gap:8px;margin:12px 0}
+.boss-options button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:44px;padding:10px 12px;background:#e4dbc4;border:0;border-bottom:1px solid #a79a7b;color:#354637;text-align:left;font:inherit}
+.boss-options [data-rush]{color:#87503a;border-bottom-style:dotted}
+.boss-echo{position:absolute;left:70%;top:44%;z-index:2;display:flex;gap:16px;pointer-events:none}
+.boss-echo i{display:block;width:16px;height:16px;border:1px solid #927a4e;border-radius:48%;opacity:0;transform:scale(.7)}
+.boss-stage[data-knocks="1"] .boss-echo i:first-child,.boss-stage[data-knocks="2"] .boss-echo i{opacity:.85;transform:scale(1);transition:opacity .3s,transform .3s}
+.boss-stage[data-boss="release"] .boss-echo i{border-color:#738359}
 .boss-stage{line-height:1.65}
-@media(max-width:760px){#mini .boss-options button{padding:8px 10px}}
+@media(max-width:760px){.boss-live{grid-template-columns:1fr}.boss-live .boss-stage{width:100%;height:auto;min-height:0}.boss-options button{padding:8px 10px}.boss-echo{left:68%;top:41%}}
+@media(orientation:landscape) and (max-height:540px){.boss-live{grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr)}.boss-live #mini{padding:12px 18px}.boss-live .puzzle-head h2{font-size:24px}.boss-options{margin:8px 0;gap:5px}.boss-options button{min-height:38px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.boss-echo i{transition:none}}

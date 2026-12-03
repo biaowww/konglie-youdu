@@ -1,0 +1,8 @@
+.man-live{grid-template-columns:minmax(0,1.8fr) minmax(280px,.85fr);align-items:center;background:#e9e2ce url('./grain.png')}
+.man-live .man-stage{position:relative;min-height:0;height:auto;aspect-ratio:16/9;overflow:hidden;background:#e8e5da}
+.man-live .man-stage>.man-art{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;filter:none}
+.man-live .ground-tracks{display:grid;gap:7px;margin:12px 0}
+.man-live .cooperation-step{display:grid;grid-template-columns:minmax(70px,.65fr) minmax(100px,1fr);gap:6px}
+.man-live .cooperation-step button{min-height:43px;padding:8px;border:0;border-bottom:1px solid #a79a7b;background:#e4dbc4a6;font:inherit;color:#354637;text-align:left}
+@media(max-width:760px){.man-live{grid-template-columns:1fr}.man-live .man-stage{width:100%;height:auto;min-height:0}.man-live .ground-tracks{grid-template-columns:1fr 1fr}.man-live .cooperation-step{grid-template-columns:1fr}.man-live .cooperation-step button{font-size:12px;padding:6px}}
+@media(orientation:landscape) and (max-height:540px){.man-live{grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr)}.man-live #mini{padding:12px 18px}.man-live .puzzle-head h2{font-size:24px}.man-live .puzzle-head p{font-size:13px}.man-live .ground-tracks{grid-template-columns:1fr 1fr}.man-live .cooperation-step{grid-template-columns:1fr 1fr}.man-live .cooperation-step button{min-height:38px;padding:5px}}

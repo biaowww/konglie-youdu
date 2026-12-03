@@ -13,7 +13,7 @@ function preference(key:string){
   try{return localStorage.getItem('youdu-audio-'+key)!=='off'}catch{return true}
 }
 let musicEnabled=preference('music'),effectsEnabled=preference('effects')
-let track:Score|undefined
+let track:Score|undefined, pendingTrack:Score|undefined
 let scene:SoundScene='map'
 let fadeFrame=0,duckTimer=0,duckUntil=0,trackTransition=0
 let suspended=false
@@ -33,11 +33,13 @@ function rampVolume(duration=1000,targetOverride?:number){
 export function sceneScore(next:SoundScene){
   scene=next
   const desired:Score=next==='puzzle'?'puzzle':next==='reunion'?'reunion':'climb'
-  if(track&&desired!==track){
+  if(track&&(desired!==track||pendingTrack&&pendingTrack!==desired)){
     const token=++trackTransition
+    pendingTrack=desired
     rampVolume(450,0)
     window.setTimeout(()=>{
       if(token!==trackTransition)return
+      pendingTrack=undefined
       setTrack(desired)
       rampVolume(550)
     },450)
@@ -65,9 +67,9 @@ function setTrack(next:Score){
   music.loop=next!=='reunion'
   playMusic()
 }
-export function startScore(){++trackTransition;suspended=false;scene='map';setTrack('climb')}
-export function reuniteScore(){++trackTransition;suspended=false;scene='reunion';if(track!=='reunion')setTrack('reunion');rampVolume()}
-export function suspendScore(){++trackTransition;suspended=true;cancelAnimationFrame(fadeFrame);clearTimeout(duckTimer);duckUntil=0;music.pause();cuePlayer?.pause()}
+export function startScore(){++trackTransition;pendingTrack=undefined;suspended=false;scene='map';setTrack('climb')}
+export function reuniteScore(){++trackTransition;pendingTrack=undefined;suspended=false;scene='reunion';if(track!=='reunion')setTrack('reunion');rampVolume()}
+export function suspendScore(){++trackTransition;pendingTrack=undefined;suspended=true;cancelAnimationFrame(fadeFrame);clearTimeout(duckTimer);duckUntil=0;music.pause();cuePlayer?.pause()}
 export function resumeScore(){suspended=false;sceneScore(scene);playMusic()}
 export function stopScore(){suspendScore();track=undefined;music.removeAttribute('src');delete music.dataset.score;music.load()}
 export function flipMusic(){
