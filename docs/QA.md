@@ -6,6 +6,7 @@
 - `npm run build`、`npm run lint`、`node --check qa/mountain-pass/check.mjs`、`git diff --check` 通过。完整五路线为 wind 234、wick 238、slip 237、borrow 240、late 228，`problems: []`，报告为 `qa/mountain-pass/1203-chen-report.json`。
 - 普通难度验证先引鼠再稳梁；困难难度验证先稳梁才能引鼠。未稳梁或鼠未脱险均不能放行。操作后真实切换为小鼠在右下空地的场景，不以文本代替现场变化。实图为 `1203-chen-observe.jpg`、`1203-chen-safe.jpg`。
 - `art-reboot.html?scene=chen` 已在桌面内置浏览器直接进入新场景并检查实际画面；正式流程不经过此审阅参数。
+- 公开地址按该提交的脚本再次完成同样五路线，`problems: []`，报告为 `qa/mountain-pass/1203-chen-public-report.json`。审阅入口为 `/fusion/?scene=chen`。
 - 这是供主创评审美术与因果的 playable，不代表其他四关、地图、卡牌或时间线已按 1203 要求完成。
 
 ## 融合第一轮 · 2026-12-01
