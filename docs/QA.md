@@ -8,7 +8,7 @@
 - `npm run build`、`npm run lint`、`node --check qa/mountain-pass/check.mjs`、`git diff --check` 通过。最终本地五路线全部完成五结、终关、山顶、归途和卷尾：wind 255、wick 256、slip 254、borrow 256、late 244 项，`problems: []`。报告为 `qa/mountain-pass/1203-gameplay-report.json`；实图为 `1203-map.jpg`、`1203-card-frame.jpg`、`1203-story-page.jpg` 与 `1203-tan-puzzle.jpg`。
 - 桌面内置浏览器实际走过“封面 → 序章 → 忿让路 → 开局信物 → 新地图 → 疑完整场景”，确认图片比例、画内物件与操作页。贪另有横屏专项完整路线通过及实图。
 - 本地三轨试听页十二项通过，报告为 `1203-listening-report.json`；漫画四窗口二十四格无叠图、比例失配、布局失败或资源错误，报告为 `1203-folio-report.json`。
-- 生成素材来源、候选费用与限制见 `docs/FUSION.md`。发布后的公开复验另记 `PUBLISHING.md`。
+- 生成素材来源、候选费用与限制见 `docs/FUSION.md`。公开地址以同一标准再次完成 wind 255、wick 256、slip 254、borrow 256、late 244 项，`problems: []`，报告为 `1203-public-gameplay-report.json`；公开三轨与漫画报告为 `1203-public-listening-report.json`、`1203-public-folio-report.json`。发布与哈希核对另记 `PUBLISHING.md`。
 - 以上是 playable 与技术验收，不等于主创或原画师已经认可全部生成图，也不等于首次玩家无需引导即可理解全部规则。
 
 ## 1203 · 开局流派与无货币

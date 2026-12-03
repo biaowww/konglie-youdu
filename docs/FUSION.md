@@ -3,7 +3,7 @@
 试玩：https://biaowww.github.io/konglie-youdu-preview/fusion/
 分场景试听：https://biaowww.github.io/konglie-youdu-preview/fusion/listening.html
 
-第二轮游戏源码为 `22e2d4e`，公开静态提交为 `3f49614`；漫画修复源码为 `f16b87a`，Seedance 三轨源码为 `70f4413`。1203 重构工作分支为 `fusion/1203-rebuild`：五关与终关、开局流派、新地图、原画纹饰和独立纪事已接入 playable，并通过最终本地五路线验收。公开发布版本与复验见 `PUBLISHING.md`，逐项技术证据见 `QA.md`。
+第二轮游戏源码为 `22e2d4e`，公开静态提交为 `3f49614`；漫画修复源码为 `f16b87a`，Seedance 三轨源码为 `70f4413`。1203 重构工作分支为 `fusion/1203-rebuild`，源码提交 `d88099c`、公开静态提交 `6098ff3`：五关与终关、开局流派、新地图、原画纹饰和独立纪事已接入 playable，并通过最终本地五路线验收。公开发布版本与复验见 `PUBLISHING.md`，逐项技术证据见 `QA.md`。
 
 ## 下一轮设计评审与漫画修复
 

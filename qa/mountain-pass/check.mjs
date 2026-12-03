@@ -163,6 +163,8 @@ async function play(mobile,seed,mode) {
     check('山色只沿已解谜路线洇开',await ev('document.querySelectorAll(".map-paint mask").length')===solved.length)
     if(!stage){
       check('山图灰阶并能看清游',await ev('getComputedStyle(document.querySelector(".mountains")).filter.includes("grayscale(1)") && document.querySelector(".traveller").getBoundingClientRect().width>=36'))
+      await ev('document.querySelector(".mountains").decode()')
+      device.atlas=await ev('({src:document.querySelector(".mountains").src,width:document.querySelector(".mountains").naturalWidth,height:document.querySelector(".mountains").naturalHeight,fit:getComputedStyle(document.querySelector(".mountains")).objectFit,legends:document.querySelectorAll(".dot-legend svg").length})')
       check('墨点山路与五种图例',await ev('document.querySelector(".mountains").src.endsWith("atlas-mountain-v1.webp") && getComputedStyle(document.querySelector(".mountains")).objectFit==="contain" && document.querySelector(".mountains").naturalWidth===1536 && document.querySelector(".mountains").naturalHeight===1152 && document.querySelectorAll(".dot-legend svg").length===5 && !document.querySelector(".landmark span")'));await take('map');device.layout=await ev('document.querySelector(".future-way").getAttribute("d")')
       for(let i=0;i<35;i++){referenceVolume=await ev('document.querySelector("#climb-theme").volume');if(Math.abs(referenceVolume-.33)<.008)break;await pause(100)}check('地图音乐音量基准',referenceVolume>.3)}
     const restStage=5
@@ -239,6 +241,7 @@ async function play(mobile,seed,mode) {
       check('提示不消耗货币',await ev('!document.querySelector("[data-ask-slip]").disabled'))
     }
     if(await exists('#field')){
+      await ev('document.querySelector(".chi-scene").decode()')
       check('痴有漂浮煤油灯且没有忿插场',await ev('document.querySelectorAll(".oil-lamps i").length===5&&!document.querySelector(".fen-plate")&&document.querySelector(".chi-scene").naturalWidth===1536&&document.querySelector(".chi-scene").naturalHeight===864&&getComputedStyle(document.querySelector(".chi-scene")).objectFit==="contain"'))
       solved.push('痴')
       for(let i=0;i<3;i++){
@@ -249,6 +252,7 @@ async function play(mobile,seed,mode) {
       }
       await go('finish')
     }else if(await exists('[data-boss-stage]')){
+      await ev('document.querySelector(".boss-art").decode()')
       solved.push('忿')
       check('终关只有连续揭示',await ev('document.querySelector("#mini").dataset.bossStage==="listen"&&!document.querySelector("[data-door]")&&document.querySelector(".boss-art").naturalWidth===1536&&document.querySelector(".boss-art").naturalHeight===864&&getComputedStyle(document.querySelector(".boss-art")).objectFit==="contain"'))
       await tap('[data-ask-slip]');check('终关提示只指观察方向',await ev('document.querySelector(".puzzle-note").textContent.includes("先听")&&document.querySelector(".signed-target")'))
@@ -303,6 +307,7 @@ async function play(mobile,seed,mode) {
       device.eavesDifficulty=hard
       check('梁稳鼠安后才放行',await phase()==='clear')
     }else if(await exists('.cooperation-scene')){
+      await ev('document.querySelector(".man-art").decode()')
       solved.push('慢')
       check('没有独立水位滑块',!await exists('.view-height'))
       check('量高坪只有完整场景',await ev('document.querySelectorAll(".man-stage").length===1&&!document.querySelector(".world-pair")&&document.querySelector(".man-art").naturalWidth===1536&&document.querySelector(".man-art").naturalHeight===864&&getComputedStyle(document.querySelector(".man-art")).objectFit==="contain"'))
@@ -335,6 +340,7 @@ async function play(mobile,seed,mode) {
       await tap('[data-stone="'+correct+'"]')
       check('湿痕与鞋印共同决定过桥',await phase()==='clear')
     }else if(await exists('.market-objects')){
+      await ev('document.querySelector(".market-art").decode()')
       solved.push('贪')
       check('贪不再做接物反应测试',!await exists('.falling')&&!await exists('[data-catch]'))
       check('贪只有完整取舍场景',await ev('(()=>{const img=document.querySelector(".market-art");return !!img&&!document.querySelector(".world-pair")&&img.naturalWidth===1536&&img.naturalHeight===864&&getComputedStyle(img).objectFit==="contain"})()'))

@@ -1,5 +1,28 @@
 # 公开发布记录
 
+## 融合版发布约定
+
+Vite 的 `app/index.html` 属于旧 React 测试版；融合版必须以构建后的 `art-reboot.html` 为 `/fusion/` 首页。保留完整 `app/dist`，不要手工挑选素材或改动其他原型目录：
+
+```bash
+rsync -a --delete app/dist/ /tmp/konglie-youdu-preview-fusion/site/fusion/
+cp app/dist/art-reboot.html /tmp/konglie-youdu-preview-fusion/site/fusion/index.html
+cmp app/dist/art-reboot.html /tmp/konglie-youdu-preview-fusion/site/fusion/index.html
+```
+
+发布后在根链接 `/fusion/` 运行完整五路线，不能只用 `/art-reboot.html` 代替首页验收。构建哈希、三轨试听和漫画也需复核。
+
+## 1203 · 五关、地图与纪事重构 playable
+
+**https://biaowww.github.io/konglie-youdu-preview/fusion/**
+
+- 源码提交 `d88099c`（`fusion/1203-rebuild`），静态发布提交 `6098ff3`。内容包含五关与终关的新因果、开局流派、完整山形、画师纹饰和八张独立纪事候选；旧叙事 CG 仅作关卡前后或仪式性展示。
+- 发布工作流 `47120637058`、入口修正工作流 `47121248869` 均成功。首次发布漏掉融合版首页映射，公开首项检查拦截后已修正；`index.html` 现在与构建的 `art-reboot.html` 完全一致，根链接进入融合版，不再进入旧 React 测试版。
+- 线上 `artReboot-C8bupLIB.js` 与本地 SHA-256 均为 `8199d05524588b8ccfa0e714d6ec6dc80d3b7e53c921fd6e24adc65488361da8`；`artReboot-n1BDYKSv.css` 均为 `da836a83d607f5d91dd47591de40f0f34b63e5e9467fba437ee0abf59d51a83f`，试听脚本亦逐字节一致。除 `/fusion/` 外未修改其他原型。
+- 公开五路线全部完成：wind 255、wick 256、slip 254、borrow 256、late 244 项，`problems: []`，报告为 `1203-public-gameplay-report.json`。桌面内置浏览器另实际进入公开嗔关，确认完整单幅场景与画内观察点。
+- 公开三轨试听十二项、漫画四窗口二十四格均通过，`problems: []` 或等价的零错误结果；报告为 `1203-public-listening-report.json`、`1203-public-folio-report.json`。公开地图实际尺寸 1536×1152，五关与终关的图片断言均先等待解码，避免把网络时序误判为素材缺失或比例错误。
+- 本版本仍是 Web playable 候选，不是 Godot 工程或原画师定稿。美术费用与未采用候选见 `FUSION.md`，风格与首次玩家理解成本仍需主创评审。
+
 ## 融合试玩 · 2026-12-01
 
 **https://biaowww.github.io/konglie-youdu-preview/fusion/**
