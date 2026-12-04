@@ -1,5 +1,19 @@
 # 公开发布记录
 
+## 1204 · 单一 SSOT 与观察者叙事
+
+**https://biaowww.github.io/konglie-youdu/fusion/**
+
+- 唯一源码仓为 `biaowww/konglie-youdu`，默认主线 `develop`；本次叙事提交 `5d22bbe`。`preview` 只承载静态产物，本次发布提交 `780163c`。
+- 本地只以 `konglie-youdu/` 为项目根。干净的临时 worktree 已移除；带未提交内容的旧 worktree 与交接草稿完整保存在 `.worktrees/`，未删除历史。
+- `youdu-ink-preview` 的历史已导入 `archive/ink-preview`。旧 `konglie-youdu-preview` 的主入口与 `/fusion/` 已跳转至新地址；两个旧预览仓仅作历史归档，不再开发。
+- Pages 已允许 `preview` 分支，工作流 `47299782352` 已成功。旧 V1 根入口保留，`index-Bu1HPTfZ.js` 线上与保存文件 SHA-256 均为 `dee40e8f15a0477a91a7e76e5acabbd8820942e72cf5b5a93028e03d6501a0bb`。
+- 新 playable 的 `artReboot-aFo9-1z0.js` 线上与本地构建 SHA-256 均为 `aa1840e00339f7f63c195d47549eefafdb1c825fdb59ec0e21b042bb64b9c9f1`。发布目录之外未改动其他原型。
+- 公开五路线全部通过：wind 260、wick 261、slip 259、borrow 261、late 249，`problems: []`，报告为 `1204-public-report.json`。
+- 公开三轨十二项、漫画四窗口二十四格通过，报告为 `1204-public-listening-report.json`、`1204-public-folio-report.json`。公开开场已在桌面内置浏览器确认不提前出现游、渡名字或关系。
+
+以下较早发布记录保留作历史；当前结构以 `PROJECT_SSOT.md` 为准。
+
 ## 融合版发布约定
 
 Vite 的 `app/index.html` 属于旧 React 测试版；融合版必须以构建后的 `art-reboot.html` 为 `/fusion/` 首页。保留完整 `app/dist`，不要手工挑选素材或改动其他原型目录：

@@ -25,7 +25,7 @@
 
 - 正式 playable：`https://biaowww.github.io/konglie-youdu/fusion/`。
 - 旧 V1 的根链接 `https://biaowww.github.io/konglie-youdu/` 保留，并保存它实际使用的历史静态文件。
-- 旧预览仓在新入口验收后只读归档，不删除历史，也不继续承担源码职责。
+- 两个旧预览仓已在新入口五路线验收后只读归档，不删除历史，也不继续承担源码职责。`youdu-ink-preview` 的历史另存于主仓 `archive/ink-preview`；旧 `konglie-youdu-preview/fusion/` 跳转至当前 playable。
 - 本地遗留 worktree 只作为历史或未提交文件的保存位置，统一收进项目根的 `.worktrees/`，不出现在工作区根目录的并列项目中。
 
 ## 当前叙事约定

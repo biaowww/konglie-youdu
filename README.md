@@ -1,60 +1,58 @@
 # 空裂：游渡
 
-《空裂：游渡》完整 Web 可玩测试版。游回到卦山寻找渡，在五毒关卡中通过观察、辨形、消除与取舍，逐渐恢复世界的色彩与联系。
+《空裂：游渡》Web playable。玩家作为观察者，在空裂后的两界与五处心结中，通过痕迹、物件和回应，逐步理解这里发生了什么。游、渡的名字及关系留到最终重逢揭示。
 
-## 已实现
+**[当前 playable](https://biaowww.github.io/konglie-youdu/fusion/)** · [三轨试听](https://biaowww.github.io/konglie-youdu/fusion/listening.html)
 
-- 出城三镜旅行动画（24fps 分层原画＋程序补间测试版）与入山表里过场
-- 可复现种子的五关换序地图，路线始终向上
-- 嗔、痴、慢、疑、贪五个完整可玩关卡
-- 游地图头像、隐对话头像、忿干扰、玉佩反馈
-- 卡牌概率掉落、翻面与卡册
-- 每关复色和路线回放，三次触碰的两界结局
-- 本地进度保存、音量控制、程序音频氛围与音效
-- 鼠标、触屏和基础键盘操作
+## 单一事实来源
 
-## 本地运行
+- 本地项目根：`/Users/wvngbvao483/offcircle_dev/konglie-youdu`。
+- 源码仓：`https://github.com/biaowww/konglie-youdu`，默认分支 `develop`。
+- 新功能从 `develop` 切 `feature/<主题>`，验收后合回，不按 AI 平台或试验建立新仓库。
+- `preview` 仅存放静态发布产物；`main`、`v1-playable` 和其他分支保留历史。
+- 旧 worktree 和未提交草稿保存在本地 `.worktrees/`；旧预览仓只读归档。
+
+详见 `docs/PROJECT_SSOT.md` 与 `docs/PUBLISHING.md`。旧 V1 根链接保留：`https://biaowww.github.io/konglie-youdu/`。
+
+## 本地开发
 
 ```bash
 cd app
 npm install
-npm run dev -- --host localhost --port 7100 --strictPort
+npm run dev -- --host 127.0.0.1 --port 7434 --strictPort
 ```
 
-打开 `http://localhost:7100/`。开发启动脚本同时监听局域网地址，便于同网络设备测试。
+打开 `http://127.0.0.1:7434/art-reboot.html`。正式 playable 的源码入口为 `app/src/art-reboot/main.ts`。
 
-## 构建与检查
+## 构建与验收
 
 ```bash
-cd app
-npm run build
-npm run lint
-npm run preview -- --host 127.0.0.1 --port 7101
+npm --prefix app run build
+npm --prefix app run lint
+npm --prefix app run preview -- --host 127.0.0.1 --port 7434 --strictPort
 ```
 
-完整浏览器验收：
+另开终端，在项目根执行：
 
 ```bash
-GAME_URL="http://127.0.0.1:7101/" node ../tools/qa_game.mjs
-node ../tools/qa_mobile.mjs
+GAME_URL=http://127.0.0.1:7434/art-reboot.html \
+QA_OUTPUT=/tmp/youdu-check \
+node qa/mountain-pass/check.mjs
+```
+
+该脚本覆盖五条路线、桌面与触控、五关、终关、最终揭示、收藏与重开。补充检查：
+
+```bash
+GAME_URL=http://127.0.0.1:7434/listening.html node qa/mountain-pass/listening-check.mjs
+GAME_URL=http://127.0.0.1:7434/art-reboot.html node qa/mountain-pass/folio-check.mjs
+node tools/route-research.mjs
 ```
 
 ## 目录
 
-- `app/`：React + TypeScript + Vite 游戏与 Web 美术副本
-- `tools/prepare_assets.py`：只读原始美术，生成本地 Web 资产和来源清单
-- `tools/qa_game.mjs`：桌面五关、卡牌与结局真实通关验收
-- `tools/qa_mobile.mjs`：375px 移动布局与真实触摸事件验收
-- `docs/HANDOFF.md`：后续开发者交接说明
-- `docs/ASSETS.md`：资产管线与缺口
-- `docs/QA.md`：验收范围与结果
-- `docs/PUBLISHING.md`：公开部署入口与发布记录
-- `qa/`：验收报告与截图（浏览器 profile 不入库）
+- `app/`：Vite + TypeScript 工程与网页派生资产。
+- `docs/`：当前设计、SSOT、验收与发布约定。
+- `qa/`：可复跑的验收脚本、报告与实图，不含浏览器临时档。
+- `tools/`：资产、路网和发布工具。
 
-## 设计边界
-
-嗔、慢的补全机制，贪的具体数值、卡牌掉率和部分台词是待试玩参数，不应视为最终定稿。正式角色动画清稿、录制配乐、配音、最终 CG 与 Godot 迁移仍属后续工作。
-
-GitHub：`https://github.com/biaowww/konglie-youdu`（public）。
-
-V1 试玩：`https://biaowww.github.io/konglie-youdu/`。
+原画与 AI 原始候选沿用 Drive 的分类目录，原画只读；不再为单个模型或一次试验新建项目。新美术等待主创提供 Midjourney 参考，地形需按真实路径重新处理。生成图、程序音频和 Web 原型均不冒充人工定稿或 Godot 工程。

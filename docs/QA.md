@@ -6,6 +6,7 @@
 - 关卡改为现场观察和简短操作说明，保留五关与终关原有机制。黑猫、红猫与守像猫称谓统一。
 - 卡牌改为无框纸本器物页，不再调用 `artist-frame-*.webp`。终关把步骤文字从场景的 16:9 样式中分离，消除截图中的大块空白。所有 `art('…')` 字面引用均有对应文件；本轮五路线无浏览器或资源错误。
 - 本地五路线全部通过：wind 260、wick 261、slip 259、borrow 261、late 249，`problems: []`。报告为 `qa/mountain-pass/1204-observer-report.json`，实图为 `1204-opening.jpg`、`1204-card-unframed.jpg`、`1204-boss-release.jpg`。
+- 统一公开地址 `https://biaowww.github.io/konglie-youdu/fusion/` 以同一标准完成 wind 260、wick 261、slip 259、borrow 261、late 249 项，`problems: []`。公开报告为 `1204-public-report.json`，三轨与漫画报告为 `1204-public-listening-report.json`、`1204-public-folio-report.json`。
 - 这组检查只证明当前叙事、布局与素材引用正确，不代表偏具象的关卡美术、跨图角色一致性或地形合理性已经通过主创审核。
 
 ## 1203 · 五关、地图、纹饰与独立纪事
