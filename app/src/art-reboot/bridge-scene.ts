@@ -8,7 +8,7 @@ type Observation='water'|'sole'|'wear'
 type Aid=()=>boolean
 
 export function yiMini(art:Art){
-  return '<section class="trial-paper bridge-live"><div class="bridge-stage trial-portrait"><img class="bridge-art" draggable="false" src="'+art('yi-bridge-v1')+'" alt="游在左侧，三块旧桥石在浅水中延伸，石面完整可见"></div><div id="mini"></div></section>'
+  return '<section class="trial-paper bridge-live"><div class="bridge-stage trial-portrait"><img class="bridge-art" draggable="false" src="'+art('yi-bridge-v1')+'" alt="黑猫在左侧，三块旧桥石在浅水中延伸，石面完整可见"></div><div id="mini"></div></section>'
 }
 
 export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void,approach?:Approach):Aid{
@@ -21,7 +21,7 @@ export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>v
   const stoneLayer=document.createElement('div')
   stoneLayer.className='bridge-stones'
   scene.append(stoneLayer)
-  host.innerHTML='<div class="puzzle-head"><small>游 · 回身桥</small><h2>哪一块能走？</h2><p>跟着渡的脚印，不跟着最显眼的那块。先看水面、鞋纹和裂隙，再踏上桥石。</p></div><div class="bridge-observations"></div><div class="bridge-stones"></div><p class="puzzle-note" aria-live="polite"></p>'
+  host.innerHTML='<div class="puzzle-head"><small>观察 · 回身桥</small><h2>哪一块能走？</h2><p>跟着那个人的脚印，不跟着最显眼的那块。先看水面、鞋纹和裂隙，再踏上桥石。</p></div><div class="bridge-observations"></div><div class="bridge-stones"></div><p class="puzzle-note" aria-live="polite"></p>'
   const note=host.querySelector<HTMLElement>('.puzzle-note')!
   function draw(){
     host.dataset.stage=required.every(item=>seen.has(item))?'choose':'observe'
@@ -57,7 +57,7 @@ export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>v
   function observe(id:Observation){
     clearSign(host)
     seen.add(id)
-    note.textContent=id==='water'?'湿痕没有平均落在三块石头上。哪一条能从岸边一直连到上方？':id==='sole'?'三块石面都有鞋印，方向却不同。渡的右脚总是稍微向外，不要只看“有脚印”。':'裂隙和鞋纹不是一回事。看似完整的石面，也可能吃不住爪。'
+    note.textContent=id==='water'?'湿痕没有平均落在三块石头上。哪一条能从岸边一直连到上方？':id==='sole'?'三块石面都有鞋印，方向却不同。那个人的右脚总是稍微向外，不要只看“有脚印”。':'裂隙和鞋纹不是一回事。看似完整的石面，也可能吃不住爪。'
     if(id==='sole'&&approach?.keepsakes.has('letter'))note.textContent+=' 家书最后一行，正是这个记法。'
     playCue('turn')
     draw()
@@ -80,7 +80,7 @@ export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>v
       return
     }
     scene.dataset.crossed='true'
-    note.textContent='湿痕在脚下接上了。游没有回头，沿着渡走过的地方继续向上。'
+    note.textContent='湿痕在脚下接上了。黑猫没有回头，沿着那个人走过的地方继续向上。'
     playCue('jade')
     win()
   }

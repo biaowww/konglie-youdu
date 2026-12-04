@@ -42,7 +42,7 @@ let frame = 0
 let furthestFrame = 0
 let hintTimer = 0
 const collected = new Set<number>()
-const memories = ['游', '我在', '山上']
+const memories = ['回来', '我在', '山上']
 const positions = [
   { x: 22, y: 44, char: '痴', id: 0 }, { x: 67, y: 27, char: '痴', id: 1 }, { x: 74, y: 72, char: '痴', id: 2 },
   { x: 38, y: 23, char: '知' }, { x: 48, y: 58, char: '迟' }, { x: 26, y: 78, char: '池' },
@@ -62,14 +62,14 @@ function plate(name: string, alt: string, cls = '') {
   return '<img draggable="false" class="plate ' + cls + '" src="' + art(name) + '" alt="' + alt + '">'
 }
 function titlePage() {
-  return '<section class="door-cover"><img src="'+art('door-rhythm')+'" alt="门里，渡的手停在半空；门前，游抬头等他"><div class="cover-copy"><small>'+(guest?'展场访客':'归山序卷')+'</small><h1>空裂：游渡</h1><p>一扇门，隔开了一人一猫。<br>今晚，陪游去找渡。</p>'+action('翻开序章','start')+'<p class="rotate-note">将手机横过来，可以展开整页漫画。</p>'+album()+'</div></section>'
+  return '<section class="door-cover"><img src="'+art('door-rhythm')+'" alt="门里，一只手停在半空；门前，黑猫抬头等候"><div class="cover-copy"><small>'+(guest?'展场访客':'归山序卷')+'</small><h1>空裂：游渡</h1><p>一扇门，隔开了一人一猫。<br>今晚，去听听门那边的回声。</p>'+action('翻开序章','start')+'<p class="rotate-note">将手机横过来，可以展开整页漫画。</p>'+album()+'</div></section>'
 }
 function inner() {
-  return '<section class="play-layout"><div class="scene inner" id="field" aria-label="探灯字场">' + plate('chi-temple-v1','古寺神龛里的抽象猫神像，神龛前有煤油灯，游在阶下','chi-scene') + '<div class="oil-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
+  return '<section class="play-layout"><div class="scene inner" id="field" aria-label="探灯字场">' + plate('chi-temple-v1','古寺神龛里的抽象猫神像，神龛前有煤油灯，黑猫在阶下','chi-scene') + '<div class="oil-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
   '<div class="scene-label">山腰古寺　／　提灯寻声</div><div class="progress" aria-label="收回的声音"><span>玉玦</span> <strong id="count">0 / 3</strong></div>' +
   '<div class="glyphs">' + words.map((w,i)=>'<button class="glyph" data-glyph="'+i+'" aria-label="辨认第'+(i+1)+'道灯影" style="left:'+w.x+'%;top:'+w.y+'%">'+w.char+'</button>').join('') +
   '</div><div class="fog"></div><div class="lens"></div><div class="wisp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="echo" aria-live="polite"></div></div>' +
-  '<div class="guidance"><div class="idol-speaker"><div class="idol-print" style="background-image:url(' + import.meta.env.BASE_URL + 'assets/art-reboot/yin-cut.png)"></div><div class="speaker">隐</div></div><div class="guide-text"><h2 id="guide-title">把灯拖近，找出三个“痴”。</h2><p id="guide" aria-live="polite">第一处已经照亮。先轻点亮处的“痴”，听玉里传回什么。</p></div><button class="hint" data-do="hint">听玉寻字</button></div></section>'
+  '<div class="guidance"><div class="idol-speaker"><div class="idol-print" style="background-image:url(' + import.meta.env.BASE_URL + 'assets/art-reboot/yin-cut.png)"></div><div class="speaker">守像猫</div></div><div class="guide-text"><h2 id="guide-title">把灯拖近，找出三个“痴”。</h2><p id="guide" aria-live="polite">第一处已经照亮。先轻点亮处的“痴”，听玉里传回什么。</p></div><button class="hint" data-do="hint">听玉寻字</button></div></section>'
 }
 function render() {
   window.clearTimeout(replayTimer)
@@ -85,7 +85,7 @@ function render() {
     colophon:()=>colophon(mountain,art,shared,found)
   }
   const place=phase==='clear'?mountain.visited.at(-1)?.stop:mountain.current?.stop
-  game.innerHTML = '<div class="shell">'+header()+views[phase]()+'<footer><span>空裂：游渡</span><span>'+(({comic:'归山序卷',title:'卦山来信',path:'山脚信物',map:'卦山行旅',rest:'山中歇脚',summit:'山顶交界',fen:'山中有忿',replay:'回望卦山',colophon:'卷终'} as Record<string,string>)[phase]??(place?sites[place].name:sites[active].name))+'</span></footer></div>'
+  game.innerHTML = '<div class="shell">'+header()+views[phase]()+'<footer><span>空裂：游渡</span><span>'+(({comic:'归山序卷',title:'卦山来信',path:'山脚信物',map:'卦山行旅',rest:'山中歇脚',summit:'山顶交界',fen:'红猫的门',replay:'回望卦山',colophon:'卷终'} as Record<string,string>)[phase]??(place?sites[place].name:sites[active].name))+'</span></footer></div>'
   game.dataset.phase = phase
   game.dataset.place = place?sites[place].name:sites[active].name
   game.dataset.path = mountain.path??''
@@ -208,7 +208,7 @@ function showHint(sound=true) {
   if (i < 0) return
   const w = words[i]; hintActive = true
   focusAt(Math.min(92,w.x+7),Math.max(8,w.y-5))
-  setGuide('这一带的回声似曾相识。','别只追最亮的灯。把光在附近慢慢移动，听清哪一声像渡，再决定点不点。')
+  setGuide('这一带的回声似曾相识。','别只追最亮的灯。把光在附近慢慢移动，听清哪一声像门那边，再决定点不点。')
   if(sound)playCue('hint')
 }
 function remind() {
@@ -249,11 +249,11 @@ function pick(i: number) {
   playCue('ink')
   if (n===3) {
     window.clearTimeout(hintTimer);  s.classList.remove('fen')
-    echo.textContent='“游，我在山上。”'; s.classList.add('complete')
-    setGuide('是渡的声音。','玉玦重新温了起来。带着他的声音，看看山那边。')
+    echo.textContent='“回来，我在山上。”'; s.classList.add('complete')
+    setGuide('是门那边的声音。','玉玦重新温了起来。带着这个声音，看看山那边。')
     document.querySelector('.hint')!.outerHTML=action('循声望去','finish'); return
   }
-  setGuide('渡的声音接上了。','“游，我在……”他在哪里？还有最后一个字，拖灯去照照别处。')
+  setGuide('这个声音接上了。','“回来，我在……”声音从哪里来？还有最后一个字，拖灯去照照别处。')
   remind()
 }
 function bindField() {

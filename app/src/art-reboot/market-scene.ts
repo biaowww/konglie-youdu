@@ -8,13 +8,13 @@ type Aid=()=>boolean
 type Art=(name:string)=>string
 
 export function tanMini(art:Art){
-  return '<section class="trial-paper market-live"><div class="market-stage trial-portrait"><img class="market-art" draggable="false" src="'+art('tan-market-v1')+'" alt="游在松下古寺石台前观察家书、旧鱼铃和灯芯"></div><div id="mini"></div></section>'
+  return '<section class="trial-paper market-live"><div class="market-stage trial-portrait"><img class="market-art" draggable="false" src="'+art('tan-market-v1')+'" alt="黑猫在松下古寺石台前观察家书、旧鱼铃和灯芯"></div><div id="mini"></div></section>'
 }
 
 const items:{id:Keepsake,name:string,use:string,story:string}[]=[
-  {id:'letter',name:'渡的家书',use:'疑关能辨认渡右脚外撇的记法。',story:'信末没有“早点回来”，只有一行小字：“门响时，先听清是谁。”'},
-  {id:'bell',name:'旧鱼铃',use:'嗔关能把小鼠引向安全空隙。',story:'铃舌补过，只响很轻的一声。渡修它时，游总把耳朵贴在工作台边。'},
-  {id:'wick',name:'一截灯芯',use:'痴关少两盏假灯。',story:'渡剪灯芯总留一小截，说火要慢慢续，不必一次烧得通明。'}
+  {id:'letter',name:'折起的家书',use:'疑关能辨认那个人右脚外撇的记法。',story:'信末没有“早点回来”，只有一行小字：“门响时，先听清是谁。”'},
+  {id:'bell',name:'旧鱼铃',use:'嗔关能把小鼠引向安全空隙。',story:'铃舌补过，只响很轻的一声。那个人修它时，黑猫总把耳朵贴在工作台边。'},
+  {id:'wick',name:'一截灯芯',use:'痴关少两盏假灯。',story:'那个人剪灯芯总留一小截，说火要慢慢续，不必一次烧得通明。'}
 ]
 
 export function market(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void,approach?:Approach):Aid{
@@ -35,7 +35,7 @@ export function market(host:HTMLElement,random:()=>number,hard:boolean,win:()=>v
     mark.onclick=()=>inspect(item.id)
     scene.append(mark)
   }
-  host.innerHTML='<div class="puzzle-head"><small>游 · 松下集</small><h2>只能带 '+limit+' 件。</h2><p>不是抢东西，也不是越贵越好。先点物品听懂它，再点一次决定带不带。</p></div><div class="market-objects">'+order.map(item=>'<button data-object="'+item.id+'" data-inspected="false" data-chosen="false"><strong>'+item.name+'</strong><span>'+item.use+'</span><small>先听懂，再选择</small></button>').join('')+'</div><p class="puzzle-note" aria-live="polite"></p><button class="market-confirm" data-confirm disabled>决定带哪件，再离开</button>'
+  host.innerHTML='<div class="puzzle-head"><small>观察 · 松下集</small><h2>只能带 '+limit+' 件。</h2><p>不是抢东西，也不是越贵越好。先点物品听懂它，再点一次决定带不带。</p></div><div class="market-objects">'+order.map(item=>'<button data-object="'+item.id+'" data-inspected="false" data-chosen="false"><strong>'+item.name+'</strong><span>'+item.use+'</span><small>先听懂，再选择</small></button>').join('')+'</div><p class="puzzle-note" aria-live="polite"></p><button class="market-confirm" data-confirm disabled>决定带哪件，再离开</button>'
   const note=host.querySelector<HTMLElement>('.puzzle-note')!
   const confirm=host.querySelector<HTMLButtonElement>('[data-confirm]')!
   function draw(){

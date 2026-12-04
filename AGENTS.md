@@ -13,6 +13,10 @@
 - GitHub：`https://github.com/biaowww/konglie-youdu`
 - 公开试玩：见 `docs/PUBLISHING.md`
 
+## 当前项目结构
+
+唯一 SSOT 见 `docs/PROJECT_SSOT.md`。本地只以 `konglie-youdu/` 为项目根；GitHub 只以 `biaowww/konglie-youdu` 为源码仓。`develop` 为集成主线，`preview` 为静态发布产物分支，旧目录与旧仓只保留历史，不再各自开发。
+
 ## 必须遵守
 
 1. 修改设计前先读最新主 GDD 与关卡流程；不要用旧《心音渡》文档覆盖新名称与新流程。

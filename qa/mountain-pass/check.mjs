@@ -114,6 +114,7 @@ async function play(mobile,seed,mode) {
   await ev('Promise.all(Array.from(document.querySelectorAll(".specimens img"),el=>el.decode()))')
   check('两件旧物有独立器物正面',await ev('["relic-affidavit-cut.png","relic-tide.webp"].every(n=>Array.from(document.querySelectorAll(".specimens img"),e=>e.src).some(url=>url.endsWith(n)))'))
   await tap('[data-leave]')
+  let openingStory=''
   await go('start')
   for(let i=0;i<80&&!await ev('document.querySelector("#climb-theme").currentTime>.05');i++)await pause(80)
   check('开玩后四十八秒 Seedance 主题循环',await ev('document.querySelector("#climb-theme").currentSrc.endsWith("/climb-theme-seedance.flac")&&document.querySelector("#climb-theme").loop && Math.abs(document.querySelector("#climb-theme").duration-48)<.05 && !document.querySelector("#climb-theme").paused'))
@@ -131,12 +132,14 @@ async function play(mobile,seed,mode) {
   await tap('.reading .replay-wind')
   for(let i=0;i<6;i++){
     if(i)await go('next')
+    openingStory+=await content('.reading')
     for(let t=0;t<60&&!await ev('document.querySelector("#folio-foley").currentTime>.03');t++)await pause(70)
     check('本格拟音已解码 '+i,await ev('document.querySelector("#folio-foley").currentSrc.endsWith("folio-'+i+'.flac") && document.querySelector("#folio-foley").currentTime>.03'))
     check('两段原文在当前画格',await ev('document.querySelectorAll(".reading .folio-balloon").length===2 && (()=>{const a=document.querySelector(".reading .folio-lettering").getBoundingClientRect(),b=document.querySelector(".reading .panel-window").getBoundingClientRect();return a.top>=b.bottom-1 || a.left>=b.right-1})()'))
     if(i===5)check('序章预告五处心结',(await content('.reading')).includes('五处心结'))
     if(i===0||i===2||i===4)await take('bubble-'+i)
   }
+  check('开场不提前揭示角色名与关系',!/[游渡忿隐]/.test(openingStory))
   await go('next')
   check('守门小片已接',await ev('document.querySelector(".watch-response video").dataset.file.endsWith("fen-guard.mp4")'))
   await filmPlayed('.watch-response');await take('gate')
@@ -144,6 +147,7 @@ async function play(mobile,seed,mode) {
   const pathKind=mode==='slip'||mode==='late'?'bell':mode==='borrow'?'cord':'flame'
   check('开局三选一且有得有失',await ev('document.querySelectorAll(".origin-choice").length===3&&Array.from(document.querySelectorAll(".origin-choice em")).every(el=>el.textContent.length>5)'))
   check('开局没有货币或商店',!await ev('document.querySelector("#game").textContent.includes("墨钱")&&!document.querySelector("#game").textContent.includes("问路签")'))
+  check('开局以观察者而非黑猫本人行动',await ev('!document.querySelector(".origin-intro").textContent.includes("你是")&&!document.querySelector(".origin-intro").textContent.includes("找渡")'))
   await take('origin');await go('path-'+pathKind)
   check('信物决定本程打法',await ev('document.querySelector("#game").dataset.path==="'+pathKind+'"'))
   const actual=[]
@@ -369,7 +373,8 @@ async function play(mobile,seed,mode) {
     check('本关新增墨量与累计山色',await ev('Number(document.querySelector("[data-pigment]").dataset.pigment)')===pigment&&await ev('document.querySelectorAll(".new-ink").length')===(hard?2:1))
     if(await exists('[data-relic]')){
       obtained++;await tap('[data-relic]');await take('card-front')
-      check('卡面只用画师纹饰不套第二重框',await ev('getComputedStyle(document.querySelector(".recto"),"::before").backgroundImage.includes("artist-frame-1.webp")&&getComputedStyle(document.querySelector(".verso"),"::before").backgroundImage.includes("artist-frame-2.webp")&&getComputedStyle(document.querySelector(".recto")).boxShadow==="none"'))
+      check('卡面使用无框器物页不套纹饰',await ev('getComputedStyle(document.querySelector(".recto"),"::before").content==="none"&&getComputedStyle(document.querySelector(".recto")).boxShadow==="none"&&getComputedStyle(document.querySelector(".folio-card")).boxShadow==="none"'))
+      check('终关步骤不套用场景比例',await ev('!document.querySelector(".boss-instruction")||getComputedStyle(document.querySelector(".boss-instruction")).aspectRatio==="auto"'))
       await tap('[data-flip]');check('收藏翻面',await exists('.folio-card.turned'))
       await tap('[data-story]');await ev('document.querySelector(".story-spread img").decode()')
       check('原画纪事不套第二层卡框',await ev('document.querySelectorAll(".story-spread mark").length>=1&&document.querySelectorAll(".story-spread mark").length<=2&&document.querySelector(".story-spread img").naturalWidth>0&&!document.querySelector(".story-spread .folio-card")'))
@@ -383,6 +388,7 @@ async function play(mobile,seed,mode) {
     if(solved.length===2){check('忿主人的夜班',await phase()==='fen');await filmPlayed('.watch-response');await go('walk')}
   }
   await go(mode==='wick'?'sit':'lend');await go('cross')
+  check('山顶前仍不点名',await ev('!document.querySelector(".story-copy").textContent.includes("渡")&&!document.querySelector(".story-copy").textContent.includes("游")'))
   for(let n=0;n<3;n++){
     if(n===2){
       check('合玉前出现断口近景',await ev('document.querySelector(".summit-pair i").style.backgroundImage.includes("jade-align.webp")'))
@@ -390,6 +396,7 @@ async function play(mobile,seed,mode) {
     }
     await tap('.touch-paper')
   }
+  check('最终重逢才揭示游渡关系',await ev('document.querySelector(".story-copy").textContent.includes("门后的人叫渡")&&document.querySelector(".story-copy").textContent.includes("黑猫叫游")&&document.querySelector(".story-copy").textContent.includes("养它的人")'))
   check('合玉切换独立终曲',await ev('document.querySelector("#climb-theme").currentSrc.endsWith("/reunion-coda-seedance.flac")&&!document.querySelector("#climb-theme").loop'))
   for(let i=0;i<25&&!await ev('document.querySelector("#climb-theme").volume>.3');i++)await pause(100)
   check('合玉音量展开',await ev('document.querySelector("#climb-theme").volume>.3'))

@@ -8,7 +8,7 @@
 .boss-echo i{display:block;width:16px;height:16px;border:1px solid #927a4e;border-radius:48%;opacity:0;transform:scale(.7)}
 .boss-stage[data-knocks="1"] .boss-echo i:first-child,.boss-stage[data-knocks="2"] .boss-echo i{opacity:.85;transform:scale(1);transition:opacity .3s,transform .3s}
 .boss-stage[data-boss="release"] .boss-echo i{border-color:#738359}
-.boss-stage{line-height:1.65}
+.boss-instruction{line-height:1.65}
 @media(max-width:760px){.boss-live{grid-template-columns:1fr}.boss-live .boss-stage{width:100%;height:auto;min-height:0}.boss-options button{padding:8px 10px}.boss-echo{left:68%;top:41%}}
 @media(orientation:landscape) and (max-height:540px){.boss-live{grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr)}.boss-live #mini{padding:12px 18px}.boss-live .puzzle-head h2{font-size:24px}.boss-options{margin:8px 0;gap:5px}.boss-options button{min-height:38px;padding:6px 9px}}
 @media(prefers-reduced-motion:reduce){.boss-echo i{transition:none}}

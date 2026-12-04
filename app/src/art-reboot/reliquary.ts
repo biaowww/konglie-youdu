@@ -4,25 +4,25 @@ import {playCue} from './soundscape'
 import {guest} from './desk'
 const relics = {
   affidavit:{name:'平安底联',type:'街坊留档',place:'落瓦巷',hint:'验清落瓦的前因',inscription:'查无啮痕，仍有余温。',story:'底联比正本少一行。油灯一照，压痕里还有四个小字：“承蒙它挡。”第二天巷里的瓦匠牵来一架梯子。'},
-  tide:{name:'无名水尺',type:'山坪石拓',place:'量高坪',hint:'在低处找到过路次序',inscription:'水来时，大家一样高。',story:'第一道刻痕齐过忿的肩，最底下的一道只及鼠耳。报水的人忘了署名。这许多年，最早知道水涨的，还是洞里的小住户。'},
-  idol: {name:'守隙猫像', type:'山祠旧物', place:'卦山山脚', hint:'解开古寺心结后偶得', inscription:'石上双耳，一听此山，一听彼山。', story:'空裂过后的头一场雨，神像左耳生了苔，右耳还落着干灰。山民这才知道，雨只下在山的一面。'},
-  chi: {name:'一截灯芯', type:'灯下拾遗', place:'山腰古寺', hint:'在古寺辨清灯影', inscription:'灯尽可续，莫剪到根。', story:'渡修灯有个习惯，剪下焦黑的一截，再把新芯挑高。空裂那夜，游隔着冷灶闻见了这股油味。'},
-  yi: {name:'拓下的鞋纹', type:'桥边拓片', place:'回身桥', hint:'在残桥接回石纹', inscription:'过桥的人去了，桥还认得脚。', story:'两张桥拓叠在灯下，水渍恰好合拢。只有最右边那道鞋纹偏出去一点。渡走湿石，总这样撇脚。'},
-  tan: {name:'鱼形旧铃', type:'补过的铜器', place:'松下集', hint:'在集市取舍行囊', inscription:'响一声，也够认人。', story:'鱼腹里缠着一圈黑铜丝。渡修过它，铃声便低了半分。集上同样的铃有百十只，游从未认错这只。'},
-  sprig: {name:'听雨枝', type:'两界草木', place:'听雨亭', hint:'听雨后再解一结', inscription:'一枝分两岸，各听各的雨。', story:'老树向阳的一侧长青叶，背阴的一侧总沾着雨。有人在亭下叫名字时，两面的叶子会一齐翻过来。'},
-  fen: {name:'忿 · 守闩相', type:'山中异相', place:'避风檐', hint:'接桥或避风后解结', inscription:'再摸一遍，就回去睡。', story:'门早闩好了。那人起来第三回，摸到的却是一只温热的爪子。第二天，忿身上多了一笔蓝痕。'}
+  tide:{name:'无名水尺',type:'山坪石拓',place:'量高坪',hint:'在低处找到过路次序',inscription:'水来时，大家一样高。',story:'第一道刻痕齐过红猫的肩，最底下的一道只及鼠耳。最早知道水涨的，总是洞里的小住户。'},
+  idol: {name:'守隙猫像', type:'山祠旧物', place:'卦山山脚', hint:'解开古寺心结后偶得', inscription:'石上双耳，一听此山，一听彼山。', story:'空裂过后的头一场雨，神像左耳生了苔，右耳还落着干灰。雨只下在山的一面。'},
+  chi: {name:'一截灯芯', type:'灯下拾遗', place:'山腰古寺', hint:'在古寺辨清灯影', inscription:'灯尽可续，莫剪到根。', story:'那个人修灯时，总剪下焦黑的一截，再把新芯挑高。黑猫隔着冷灶，也认得这股油味。'},
+  yi: {name:'拓下的鞋纹', type:'桥边拓片', place:'回身桥', hint:'在残桥接回石纹', inscription:'过桥的人去了，桥还认得脚。', story:'两张桥拓叠在灯下，水渍恰好合拢。最右边那道鞋纹偏出去一点，是那个人的记法。'},
+  tan: {name:'鱼形旧铃', type:'补过的铜器', place:'松下集', hint:'在集市取舍行囊', inscription:'响一声，也够认人。', story:'鱼腹里缠着一圈黑铜丝。那个人修过它，铃声便低了半分。黑猫从未认错这只。'},
+  sprig: {name:'听雨枝', type:'两界草木', place:'听雨亭', hint:'听雨后再解一结', inscription:'一枝分两岸，各听各的雨。', story:'老树向阳的一侧长青叶，背阴的一侧总沾着雨。两面叶子会在同一声呼唤里翻过来。'},
+  fen: {name:'红猫 · 守闩相', type:'山中异相', place:'避风檐', hint:'接桥或避风后解结', inscription:'再摸一遍，就回去睡。', story:'门早闩好了。那人起来第三回，摸到的是一只温热的爪子。第二天，红猫身上多了一笔蓝痕。'}
 } as const
 export type Relic = keyof typeof relics
 const timeline:Relic[]=['idol','chi','tan','affidavit','yi','tide','fen','sprig']
 const stories:Record<Relic,{chapter:string,title:string,image:string,body:string}>={
-  idol:{chapter:'序 · 猫神',title:'一只耳朵听雨',image:'story-idol-v1.webp',body:'空裂后的第一场雨，神像左耳生苔，右耳仍是干灰。隐说它只能听见山中的旧事，<mark>不知道每个人的答案</mark>。它能做的，是把爪尖指向下一盏灯。'},
-  chi:{chapter:'第一幕 · 灯芯',title:'渡没说疼',image:'story-chi-v1.webp',body:'渡剪下焦黑的灯芯，总说<mark>没事</mark>。游听见这两个字就躲到床下，门一响却抢先回答。它以为只要回得够快，家就不会安静。'},
-  tan:{chapter:'第二幕 · 旧铃',title:'也有可以不带的东西',image:'story-tan-v1.webp',body:'搬家时，渡把每件旧物塞进箱子，游也把铃叼进窝。后来他清空一只抽屉，说<mark>想念不必装满</mark>。游把修过的旧铃放进去，只响一声，足够了。'},
-  affidavit:{chapter:'第三幕 · 门闩',title:'忿自己闩上了门',image:'story-affidavit-v1.webp',body:'空裂后，主人一遍遍摸门闩。忿想起他曾说“别再走了”，便自己把门扣死。它不是被迫看守，也不是生来凶恶；它只是认定，<mark>闩住就是保护</mark>。'},
-  yi:{chapter:'第四幕 · 鞋纹',title:'先听完，再回答',image:'story-yi-v2.webp',body:'游认得渡右脚微微外撇，却还是跟错了几回。它停下来，先听水声、风声和门后的呼吸，再把爪落下。<mark>回应不是抢答</mark>，是知道自己在回应谁。'},
-  tide:{chapter:'第五幕 · 水线',title:'低处也有路',image:'story-tide-v1.webp',body:'碑上的名次从没让小鼠先走。游系绳，忿托石，小鼠衔回绳头。水位线不再是谁压过谁的刻度，而是<mark>彼此叫醒</mark>的旧约定。'},
-  fen:{chapter:'第六幕 · 松爪',title:'没有输家',image:'story-fen-v1.webp',body:'两下轻叩之后，忿听见小鼠、主人，也听见门外的游。没有人赢过它。它自己选择抬闩，因为<mark>让你离开，不等于不要你回来</mark>。'},
-  sprig:{chapter:'第七幕 · 听雨',title:'答案还在路上',image:'story-sprig-v1.webp',body:'老树向阳的一面长青叶，背阴的一面总沾雨。隐不替游决定哪边才是归处。它只提醒：<mark>先听清，再选择回应</mark>；路要由游自己走完。'}
+  idol:{chapter:'序 · 猫神',title:'一只耳朵听雨',image:'story-idol-v1.webp',body:'空裂后的第一场雨，神像左耳生苔，右耳仍是干灰。守像猫只能听见山中的旧事，<mark>不知道每个人的答案</mark>。它能做的，是把爪尖指向下一盏灯。'},
+  chi:{chapter:'第一幕 · 灯芯',title:'他总说没事',image:'story-chi-v1.webp',body:'那个人剪下焦黑的灯芯，总说<mark>没事</mark>。黑猫听见这两个字就躲到床下，门一响却抢先回答。它以为回得够快，家就不会安静。'},
+  tan:{chapter:'第二幕 · 旧铃',title:'也有可以不带的东西',image:'story-tan-v1.webp',body:'搬家时，那个人把旧物塞进箱子，黑猫也把铃叼进窝。后来他清空一只抽屉，说<mark>想念不必装满</mark>。黑猫把旧铃放进去，只响一声，足够了。'},
+  affidavit:{chapter:'第三幕 · 门闩',title:'红猫自己闩上了门',image:'story-affidavit-v1.webp',body:'空裂后，主人一遍遍摸门闩。红猫想起他曾说“别再走了”，便自己把门扣死。它不是被迫看守，只是认定，<mark>闩住就是保护</mark>。'},
+  yi:{chapter:'第四幕 · 鞋纹',title:'先听完，再回答',image:'story-yi-v2.webp',body:'黑猫认得那个人右脚微微外撇，却还是跟错了几回。它停下来，先听水声、风声和门后的呼吸，再把爪落下。<mark>回应不是抢答</mark>，是知道自己在回应谁。'},
+  tide:{chapter:'第五幕 · 水线',title:'低处也有路',image:'story-tide-v1.webp',body:'碑上的名次从没让小鼠先走。黑猫系绳，红猫托石，小鼠衔回绳头。水位线不再是谁压过谁的刻度，而是<mark>彼此叫醒</mark>的旧约定。'},
+  fen:{chapter:'第六幕 · 松爪',title:'没有输家',image:'story-fen-v1.webp',body:'两下轻叩之后，红猫听见小鼠、主人，也听见门外的黑猫。没有人赢过它。它自己选择抬闩，因为<mark>让你离开，不等于不要你回来</mark>。'},
+  sprig:{chapter:'第七幕 · 听雨',title:'答案还在路上',image:'story-sprig-v1.webp',body:'老树向阳的一面长青叶，背阴的一面总沾雨。守像猫不替黑猫决定归处。它只提醒：<mark>先听清，再选择回应</mark>；路要自己走完。'}
 }
 const isRelic=(v:unknown):v is Relic=>typeof v==='string' && Object.hasOwn(relics,v)
 const storeKey='youdu-dots-cards-v1'
@@ -87,8 +87,8 @@ export function openCabinet(first?:string){
     }).join('')
     const card=selected?relics[selected]:undefined
     dialog.innerHTML=heading+(card&&selected?
-      '<div class="card-view" data-relic-view="'+selected+'" data-mount="paper" style="--mount:url('+new URL(import.meta.env.BASE_URL+'assets/art-reboot/artist-frame-1.webp',document.baseURI).href+');--mount-back:url('+new URL(import.meta.env.BASE_URL+'assets/art-reboot/artist-frame-2.webp',document.baseURI).href+')"><button class="folio-card" data-flip aria-label="翻至卡背" aria-pressed="false"><span class="card-face recto"><small>'+card.type+'</small><img src="'+asset(selected)+'" alt="'+card.name+'的手绘图"><b>'+card.name+'</b><em>轻点翻面　↻</em></span><span class="card-face verso" aria-hidden="true"><small>'+card.place+' · 物记</small><b>'+card.name+'</b><i>'+card.inscription+'</i><span>'+card.story+'</span><em>再看正面　↻</em></span></button></div><button class="return-index" data-story="'+selected+'">读这段旧事　→</button><button class="return-index" data-index>←　回到物志目录</button>':
-      '<div class="album-cover"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/artist-card-cut.png" alt="画师的墨点原作与手绘卡框"><p class="cab-caption">'+(owned.size?'已收 '+owned.size+' 件。点开旧物，翻面读它的来历。':'游的口袋还是空的。路上解开心结，有时会拾到这些旧物。')+'<br>'+(!guest&&inherited.size?'旧版沿用 '+inherited.size+' 件。':'')+(priorHere?'此前已收 '+priorHere+' 件。':'')+'本次拾得 '+fresh.size+' 件。'+(isAlbumComplete()?'八件旧物已集齐，可以逐张翻阅来历。':'每次解结都有机会拾得。走完五结，至少带回一件尚未收藏的旧物。')+'</p></div><div class="specimens">'+gallery+'</div>')
+      '<div class="card-view" data-relic-view="'+selected+'"><button class="folio-card" data-flip aria-label="翻至卡背" aria-pressed="false"><span class="card-face recto"><small>'+card.type+'</small><img src="'+asset(selected)+'" alt="'+card.name+'的手绘图"><b>'+card.name+'</b><em>轻点翻面　↻</em></span><span class="card-face verso" aria-hidden="true"><small>'+card.place+' · 物记</small><b>'+card.name+'</b><i>'+card.inscription+'</i><span>'+card.story+'</span><em>再看正面　↻</em></span></button></div><button class="return-index" data-story="'+selected+'">读这段旧事　→</button><button class="return-index" data-index>←　回到物志目录</button>':
+      '<div class="album-cover"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/artist-card-cut.png" alt="画师的墨点原作与手绘卡框"><p class="cab-caption">'+(owned.size?'已收 '+owned.size+' 件。点开旧物，翻面读它的来历。':'行囊还是空的。路上解开心结，有时会拾到这些旧物。')+'<br>'+(!guest&&inherited.size?'旧版沿用 '+inherited.size+' 件。':'')+(priorHere?'此前已收 '+priorHere+' 件。':'')+'本次拾得 '+fresh.size+' 件。'+(isAlbumComplete()?'八件旧物已集齐，可以逐张翻阅来历。':'每次解结都有机会拾得。走完五结，至少带回一件尚未收藏的旧物。')+'</p></div><div class="specimens">'+gallery+'</div>')
   }
   dialog.addEventListener('close',()=>dialog.remove(),{once:true})
   dialog.onclick=e=>{

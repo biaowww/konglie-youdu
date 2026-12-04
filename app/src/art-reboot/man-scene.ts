@@ -8,21 +8,21 @@ type Art=(name:string)=>string
 type Aid=()=>boolean
 
 export function manMini(art:Art){
-  return '<section class="trial-paper man-live"><div class="man-stage trial-portrait"><img class="man-art" draggable="false" src="'+art('man-cooperation-v1')+'" alt="柳枝与绳结在左，小鼠在窄洞，游在水边，忿在右侧托石"></div><div id="mini"></div></section>'
+  return '<section class="trial-paper man-live"><div class="man-stage trial-portrait"><img class="man-art" draggable="false" src="'+art('man-cooperation-v1')+'" alt="柳枝与绳结在左，小鼠在窄洞，黑猫在水边，红猫在右侧托石"></div><div id="mini"></div></section>'
 }
 
 export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void,approach?:Approach):Aid{
   const flood=random()<.5
   const tracks=[
     {actor:'小鼠',object:flood?'水洞':'窄洞',action:'衔绳',why:flood?'洞里有水。先把绳圈放进水里，小鼠才能衔住带过去。':'只有小鼠能穿过窄洞，把露在外面的绳头衔回来。',path:'M454 225 Q385 218 315 200'},
-    {actor:'游',object:flood?'柳梢':'绳结',action:flood?'放绳':'系绳',why:flood?'绳圈还挂在柳梢。游先把它拨进水里，小鼠才有绳可衔。':'绳头已经到游爪边。游把它系到柳枝上，忿才能借绳托石。',path:'M176 146 Q250 183 315 200'},
-    {actor:'忿',object:'石板',action:'托石',why:'石板很重。先让绳固定，忿再用肩托住，大家才能从低处通过。',path:'M454 225 Q555 250 646 208'}
+    {actor:'黑猫',object:flood?'柳梢':'绳结',action:flood?'放绳':'系绳',why:flood?'绳圈还挂在柳梢。黑猫先把它拨进水里，小鼠才有绳可衔。':'绳头已经到黑猫爪边。黑猫把它系到柳枝上，红猫才能借绳托石。',path:'M176 146 Q250 183 315 200'},
+    {actor:'红猫',object:'石板',action:'托石',why:'石板很重。先让绳固定，红猫再用肩托住，大家才能从低处通过。',path:'M454 225 Q555 250 646 208'}
   ]
   const steps=flood?[1,0,2]:[0,1,2]
   const order=random()<.5?[2,0,1]:[1,2,0]
   const seen=new Set<number>()
   let placed=approach?.cord?1:0
-  host.innerHTML='<div class="puzzle-head"><small>游 · 量高坪</small><h2>谁够得着，谁先来。</h2><p>水在变。先看清每件物品，再决定谁来。这里没有名次。</p></div><div class="ground-tracks">'+order.map(i=>'<div class="cooperation-step"><button data-track="'+i+'">看'+tracks[i].object+'</button><button data-lead="'+i+'">'+tracks[i].actor+tracks[i].action+'</button></div>').join('')+'</div><p class="puzzle-note" aria-live="polite"></p>'
+  host.innerHTML='<div class="puzzle-head"><small>观察 · 量高坪</small><h2>谁够得着，谁先来。</h2><p>水在变。先看清每件物品，再决定谁来。这里没有名次。</p></div><div class="ground-tracks">'+order.map(i=>'<div class="cooperation-step"><button data-track="'+i+'">看'+tracks[i].object+'</button><button data-lead="'+i+'">'+tracks[i].actor+tracks[i].action+'</button></div>').join('')+'</div><p class="puzzle-note" aria-live="polite"></p>'
   const note=host.querySelector<HTMLElement>('.puzzle-note')!
   const scene=host.closest('.man-live')!.querySelector<HTMLElement>('.man-stage')!
   scene.classList.add('cooperation-scene')
@@ -63,12 +63,12 @@ export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:
     const i=Number(b.dataset.lead)
     if(hard&&!seen.has(i)){note.textContent='先点“看'+tracks[i].object+'”，确认'+tracks[i].actor+'够得着什么，再行动。';signTarget(host,'[data-track="'+i+'"]');return}
     if(i!==steps[placed]){
-      note.textContent=i===2?'石板只托起一寸又落下了。先把绳固定，忿才腾得出肩。':i===0?'小鼠还没有绳可衔。先看看绳圈或绳头要怎样到它身边。':'绳头还没到游爪边。先让小鼠把它带回来。'
+      note.textContent=i===2?'石板只托起一寸又落下了。先把绳固定，红猫才腾得出肩。':i===0?'小鼠还没有绳可衔。先看看绳圈或绳头要怎样到它身边。':'绳头还没到黑猫爪边。先让小鼠把它带回来。'
       playCue('incorrect')
       return
     }
     placed++
-    note.textContent=placed===1?(flood?'游把绳圈放进水里。小鼠现在能衔住它了。':'小鼠把绳头衔到游爪边。现在可以系绳了。'):placed===2?(flood?'小鼠把绳头带到石边。忿可以借绳托石了。':'绳已经系牢。忿可以借绳稳住石板了。'):'绳稳住了石板。三个身影没有谁争先，路却开了。'
+    note.textContent=placed===1?(flood?'黑猫把绳圈放进水里。小鼠现在能衔住它了。':'小鼠把绳头衔到黑猫爪边。现在可以系绳了。'):placed===2?(flood?'小鼠把绳头带到石边。红猫可以借绳托石了。':'绳已经系牢。红猫可以借绳稳住石板了。'):'绳稳住了石板。三个身影没有谁争先，路却开了。'
     draw()
     if(placed===3)win()
   }

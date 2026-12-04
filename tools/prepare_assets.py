@@ -151,21 +151,6 @@ if walk_source.exists():
         'status': 'AI-assisted test animation; background removed; not cleaned production art',
     }
 
-frame_dir = OUT / 'art-reboot'
-frame_dir.mkdir(parents=True, exist_ok=True)
-for index, filename in enumerate(('卡牌框1.jpg', '卡牌框2.jpg'), start=1):
-    source = ART / '卡牌' / filename
-    image = ink_frame(ImageOps.exif_transpose(Image.open(source)))
-    original_size = image.size
-    image.thumbnail((900, 1200), Image.Resampling.LANCZOS)
-    target = frame_dir / f'artist-frame-{index}.webp'
-    image.save(target, 'WEBP', quality=88, method=6)
-    manifest['assets'][f'artist-frame-{index}'] = {
-        'source': str(source), 'file': f'art-reboot/{target.name}',
-        'originalSize': original_size, 'size': image.size, 'bytes': target.stat().st_size,
-        'status': 'Transparent derivative of the original artist ornament; not regenerated',
-    }
-
 candidate_root = os.environ.get('YOUDU_CHEN_CANDIDATE')
 if candidate_root:
     target_dir = OUT / 'art-reboot'

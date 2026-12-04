@@ -4,12 +4,12 @@ import './folio-layout.css'
 import {effectsOn} from './soundscape'
 
 const shots = [
-  { image: 'door-rhythm', title: '掌心', text: '我叫游，是渡养的猫。出门前他敲两下门，我用爪回一下。后来他总赶时间。我一听见他穿鞋，耳朵就往后贴。', sound: '笃、笃。', next: '听玉响', alt: '渡的手停在门边，游颈上系着完整圆玉。' },
-  { image: 'jade-break', title: '裂响', text: '那夜一道白缝穿过门槛。渡来抱我，手从我身上穿了过去。我的圆玉裂成两半，他手里留了一半。', sound: '', next: '睁开眼', alt: '同一枚玉沿断口分作两半。' },
-  { image: 'silent-city', title: '流浪', text: '城里人叫它“空裂”。我这一边的街全灰了。隔着同一扇门，我看得见渡的灯，渡听不见我挠门。', sound: '', next: '走到城外', alt: '游独自望向失了颜色的远山。' },
-  { image: 'wandering', title: '认路', text: '我在城里找了很久。直到山风吹来，胸前的半玉响了两下。是渡敲门的暗号，从卦山顶传来的。', sound: '“……游。”', next: '抬头看山', alt: '从背后看，游迎着风雨穿过城门。' },
-  { image: 'yin-awakes', title: '守山', text: '“我叫隐，守这座猫神像。”花脸猫碰了碰我的耳朵。“渡都不在，你听见关门还会缩。空裂把人留给猫的心事，也留在了这座山上。”', sound: '', next: '摸摸半玉', alt: '花脸的隐从山脚的石像旁抬头。' },
-  { image: 'half-on-steps', title: '归山', text: '隐把我的半玉按在神像上。灰石露出一点青。“这样能看见山的另一面。沿路解开五处心结，声音就能传过去。到山顶，你再敲给渡听。”', sound: '', next: '走到山门', alt: '游停在石阶上，胸前只垂着一半玉。' },
+  { image: 'door-rhythm', title: '门响', text: '门响过两次，屋里便安静了。我停下来，听门另一边还有没有回应。', sound: '笃、笃。', next: '听玉响', alt: '一只手停在门边，黑猫颈上系着完整圆玉。' },
+  { image: 'jade-break', title: '裂响', text: '一道白缝穿过门槛，把同一处地方分成两边。看得见，却碰不到。', sound: '', next: '睁开眼', alt: '同一枚玉沿断口分作两半。' },
+  { image: 'silent-city', title: '空裂', text: '城里人叫它“空裂”。这一边的街失了颜色，另一边还有灯亮着。', sound: '', next: '走到城外', alt: '黑猫独自望向失了颜色的远山。' },
+  { image: 'wandering', title: '回声', text: '山风吹来，胸前的半玉响了两下。像某种暗号，从卦山顶传来。', sound: '“……回来。”', next: '抬头看山', alt: '黑猫迎着风雨穿过城门。' },
+  { image: 'yin-awakes', title: '守山', text: '花脸猫守着山脚的猫神像。“空裂把没说出口的心事，留在了这座山上。”', sound: '', next: '摸摸半玉', alt: '守像的花脸猫从山脚的石像旁抬头。' },
+  { image: 'half-on-steps', title: '五结', text: '“沿路有五处心结：贪、嗔、痴、慢、疑。先看清它们，再决定怎样回应。”灰石露出一点青。', sound: '', next: '走到山门', alt: '黑猫停在石阶上，胸前只垂着一半玉。' },
 ]
 
 export const panelCount = shots.length
@@ -29,7 +29,7 @@ export function playFolioSound(index:number){
   void foley.play().catch(()=>{})
 }
 // Cut the original lines at a sentence boundary. The reader sees the same words in order.
-const breaks=['后来','我的圆玉','隔着','是渡','“渡都不在','沿路']
+const breaks=['我停','看得见','另一边','像某种','“空裂','灰石']
 function bubbles(index:number,text:string){
   const split=text.indexOf(breaks[index])
   return [text.slice(0,split),text.slice(split)].map(line=>'<span class="folio-balloon">'+line+'</span>').join('')
@@ -40,14 +40,14 @@ function panel(index: number, asset: (name: string) => string) {
   return `<figure class="ink-panel cut-${index}" data-panel="${index}" data-ratio="${index===2?1:2}" data-shape="${index===2?'square':'wide'}" ${index===0?'data-action="petting"':''} aria-hidden="true">
     <div class="panel-window"><img src="${asset(shot.image)}" alt="${shot.alt}" draggable="false">
       ${index===0?film('door-rhythm','重听门响'):index===2?film('silent-city','再看空裂'):index===3?film('gate-wind','再听山风'):''}
-      ${index===0?'<img class="petting-cut" src="'+asset('jade-whole')+'" alt="渡出门前抚过游的背，猫颈下仍是一整块刻有枝纹的圆玉">':''}
+      ${index===0?'<img class="petting-cut" src="'+asset('jade-whole')+'" alt="一只手抚过黑猫的背，猫颈下仍是一整块刻有枝纹的圆玉">':''}
       ${index===1||index===5?'<b class="sound-ink" aria-hidden="true">'+(index===1?'喀':'叩')+'</b>':''}
       <span class="ink-fx" aria-hidden="true"></span>
       ${shot.sound ? `<span class="voice-slip">${shot.sound}</span>` : ''}
 
       <span class="folio-index" aria-hidden="true">${numerals[index]}</span>
     </div>
-      <div class="folio-lettering"><span class="folio-speaker">${index===0?'游 · 渡的猫':index===4?'隐 · 守山的猫':''}</span>${bubbles(index,shot.text)}</div>
+      <div class="folio-lettering"><span class="folio-speaker">${index===0?'门边 · 观察者':index===4?'守像猫 · 山脚':''}</span>${bubbles(index,shot.text)}</div>
   </figure>`
 }
 
