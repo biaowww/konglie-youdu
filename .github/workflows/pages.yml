@@ -2,7 +2,7 @@ name: Deploy playable preview
 
 on:
   push:
-    branches: [main]
+    branches: [preview]
   workflow_dispatch:
 
 permissions:
