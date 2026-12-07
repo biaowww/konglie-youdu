@@ -8,6 +8,7 @@
 - 探灯只作通用观察辅助；旧鱼铃仅为随身收藏；短笺提供路线信息。收藏关只选一件纪念物，可以改选，不影响后续关卡；不再要求先理解五毒专用 buff。
 - 时间线按“空裂之后、回避、守门、回应、放手”组织，标明角色，每阶段可有多个事件，含独立“群猫议事”插图。
 - `npm run build`、`npm run lint`、`node --check qa/mountain-pass/check.mjs`、`git diff --check` 通过。完整五路线为 wind 257、wick 259、slip 254、borrow 256、late 248，`problems: []`，报告为 `1208-art-direction-report.json`。实图为 `1208-map.jpg`、`1208-chen.jpg`、`1208-chi.jpg`、`1208-timeline.jpg`。
+- 公开地址 `https://biaowww.github.io/konglie-youdu/fusion/` 同样完成 wind 257、wick 259、slip 254、borrow 256、late 248 项，`problems: []`。公开报告为 `1208-public-report.json`，三轨与漫画报告为 `1208-public-listening-report.json`、`1208-public-folio-report.json`。
 - 生成候选与费用见 `FUSION.md`。四张旧卡牌源 PNG 不在原路径，运行所需既有派生图仍在；不宣称源素材完整。生成图仍需主创进行风格审核。
 
 ## 1204 · 观察者叙事、无框器物页与终关空白

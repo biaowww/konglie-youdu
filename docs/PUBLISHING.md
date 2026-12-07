@@ -1,5 +1,16 @@
 # 公开发布记录
 
+## 1208 · 墨点界面与真实路径 playable
+
+**https://biaowww.github.io/konglie-youdu/fusion/**
+
+- 源码主线 `develop` 已合入墨点界面、真实路径、通用道具和阶段化时间线；合并提交 `9f44df4`，派生资产补充提交 `05781fd`。发布分支 `preview` 提交 `fb04165`。
+- 发布工作流 `47876211112` 成功。首页只保留标题、一个短句和开始按钮；收藏、Wiki、设置进入菜单，菜单嵌套弹窗已修复。
+- 新 playable 的 `artReboot-BxvIfC3A.js` 线上与本地 SHA-256 均为 `f4b319ce61352544498febc2b5c15061828958c24c40d184acc9182ac1ac6982`，CSS 均为 `19b78533b9fc27404104a3b54fa1dc4a7330565cef4eacc7e3b685a5afb9866b`。
+- 旧 V1 根入口未覆盖，`index-Bu1HPTfZ.js` 线上与保存文件 SHA-256 均为 `dee40e8f15a0477a91a7e76e5acabbd8820942e72cf5b5a93028e03d6501a0bb`。
+- 公开五路线全部通过：wind 257、wick 259、slip 254、borrow 256、late 248，`problems: []`，报告为 `1208-public-report.json`。公开三轨十二项与漫画四窗口二十四格也通过，报告为 `1208-public-listening-report.json`、`1208-public-folio-report.json`。
+- 完整历史再次备份至 `.worktrees/backups/konglie-youdu-all-refs.bundle`。旧仓删除仍需 `delete_repo` 权限，当前凭据只有 `repo`、`workflow` 等 scope，未绕过。
+
 ## 1204 · 单一 SSOT 与观察者叙事
 
 **https://biaowww.github.io/konglie-youdu/fusion/**
