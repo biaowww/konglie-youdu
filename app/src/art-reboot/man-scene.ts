@@ -1,6 +1,5 @@
 import {clearSign,signTarget} from './guidance'
 import {playCue} from './soundscape'
-import type {Approach} from './trail'
 import './cooperation.css'
 import './man-scene.css'
 
@@ -11,7 +10,7 @@ export function manMini(art:Art){
   return '<section class="trial-paper man-live"><div class="man-stage trial-portrait"><img class="man-art" draggable="false" src="'+art('man-cooperation-v1')+'" alt="柳枝与绳结在左，小鼠在窄洞，黑猫在水边，红猫在右侧托石"></div><div id="mini"></div></section>'
 }
 
-export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void,approach?:Approach):Aid{
+export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void):Aid{
   const flood=random()<.5
   const tracks=[
     {actor:'小鼠',object:flood?'水洞':'窄洞',action:'衔绳',why:flood?'洞里有水。先把绳圈放进水里，小鼠才能衔住带过去。':'只有小鼠能穿过窄洞，把露在外面的绳头衔回来。',path:'M454 225 Q385 218 315 200'},
@@ -21,7 +20,7 @@ export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:
   const steps=flood?[1,0,2]:[0,1,2]
   const order=random()<.5?[2,0,1]:[1,2,0]
   const seen=new Set<number>()
-  let placed=approach?.cord?1:0
+  let placed=0
   host.innerHTML='<div class="puzzle-head"><small>观察 · 量高坪</small><h2>谁够得着，谁先来。</h2><p>水在变。先看清每件物品，再决定谁来。这里没有名次。</p></div><div class="ground-tracks">'+order.map(i=>'<div class="cooperation-step"><button data-track="'+i+'">看'+tracks[i].object+'</button><button data-lead="'+i+'">'+tracks[i].actor+tracks[i].action+'</button></div>').join('')+'</div><p class="puzzle-note" aria-live="polite"></p>'
   const note=host.querySelector<HTMLElement>('.puzzle-note')!
   const scene=host.closest('.man-live')!.querySelector<HTMLElement>('.man-stage')!
@@ -42,9 +41,9 @@ export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:
     order.forEach(i=>{
       const button=host.querySelector<HTMLButtonElement>('[data-lead="'+i+'"]')!
       const done=steps.slice(0,placed).includes(i)
-      button.disabled=done
+      button.disabled=done||!seen.has(i)
       button.dataset.complete=String(done)
-      button.textContent=done?tracks[i].actor+'已'+tracks[i].action:tracks[i].actor+tracks[i].action
+      button.textContent=done?tracks[i].actor+'已'+tracks[i].action:seen.has(i)?tracks[i].actor+tracks[i].action:'先看'+tracks[i].object
     })
   }
   host.onclick=e=>{
@@ -73,7 +72,7 @@ export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:
     if(placed===3)win()
   }
   draw()
-  note.textContent=approach?.cord?'短笺已经把一段绳结亮出来。接着看现场，谁来做下一件？':'点物件看清谁够得着，再点动作。顺序错了不会扣掉进度。'
+  note.textContent='点物件看清谁够得着，再点动作。顺序错了不会扣掉进度。'
   return()=>{
     const next=steps[placed]
     if(hard&&!seen.has(next)){signTarget(host,'[data-track="'+next+'"]');note.textContent='先查看'+tracks[next].object+'。'+tracks[next].why;return true}

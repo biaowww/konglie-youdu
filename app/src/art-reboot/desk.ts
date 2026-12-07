@@ -41,7 +41,7 @@ export function openDesk(first:'settings'|'guide'|'pause',resume:()=>void,exit:(
     if(b.id==='music'){flipMusic();return}
     if(b.id==='effects'){flipEffects();return}
     const key=b.dataset.desk
-    if(key==='album'){library();return}
+    if(key==='album'){dialog.close();library();return}
     if(key==='close'){dialog.close();return}
     if(key==='yes'){dialog.close();if(pending==='exit')exit();else changeSeat(pending==='guest');return}
     if(key==='guest'||key==='owner'||key==='exit'){pending=key;page='confirm'}

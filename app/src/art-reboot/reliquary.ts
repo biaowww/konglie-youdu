@@ -10,19 +10,22 @@ const relics = {
   yi: {name:'拓下的鞋纹', type:'桥边拓片', place:'回身桥', hint:'在残桥接回石纹', inscription:'过桥的人去了，桥还认得脚。', story:'两张桥拓叠在灯下，水渍恰好合拢。最右边那道鞋纹偏出去一点，是那个人的记法。'},
   tan: {name:'鱼形旧铃', type:'补过的铜器', place:'松下集', hint:'在集市取舍行囊', inscription:'响一声，也够认人。', story:'鱼腹里缠着一圈黑铜丝。那个人修过它，铃声便低了半分。黑猫从未认错这只。'},
   sprig: {name:'听雨枝', type:'两界草木', place:'听雨亭', hint:'听雨后再解一结', inscription:'一枝分两岸，各听各的雨。', story:'老树向阳的一侧长青叶，背阴的一侧总沾着雨。两面叶子会在同一声呼唤里翻过来。'},
-  fen: {name:'红猫 · 守闩相', type:'山中异相', place:'避风檐', hint:'接桥或避风后解结', inscription:'再摸一遍，就回去睡。', story:'门早闩好了。那人起来第三回，摸到的是一只温热的爪子。第二天，红猫身上多了一笔蓝痕。'}
+  fen: {name:'红猫 · 守闩相', type:'山中异相', place:'避风檐', hint:'接桥或避风后解结', inscription:'再摸一遍，就回去睡。', story:'门早闩好了。那人起来第三回，摸到的是一只温热的爪子。第二天，红猫身上多了一笔蓝痕。'},
+  council: {name:'群猫议事帖', type:'废殿记事', place:'山间废殿', hint:'在古寺或旧铃旁拾得', inscription:'每只猫，都听见一点。', story:'黑猫想去找声音，红猫坚持闩门，守像猫负责记录。它们都在替主人担心，只是办法不同。'}
 } as const
 export type Relic = keyof typeof relics
-const timeline:Relic[]=['idol','chi','tan','affidavit','yi','tide','fen','sprig']
-const stories:Record<Relic,{chapter:string,title:string,image:string,body:string}>={
-  idol:{chapter:'序 · 猫神',title:'一只耳朵听雨',image:'story-idol-v1.webp',body:'空裂后的第一场雨，神像左耳生苔，右耳仍是干灰。守像猫只能听见山中的旧事，<mark>不知道每个人的答案</mark>。它能做的，是把爪尖指向下一盏灯。'},
-  chi:{chapter:'第一幕 · 灯芯',title:'他总说没事',image:'story-chi-v1.webp',body:'那个人剪下焦黑的灯芯，总说<mark>没事</mark>。黑猫听见这两个字就躲到床下，门一响却抢先回答。它以为回得够快，家就不会安静。'},
-  tan:{chapter:'第二幕 · 旧铃',title:'也有可以不带的东西',image:'story-tan-v1.webp',body:'搬家时，那个人把旧物塞进箱子，黑猫也把铃叼进窝。后来他清空一只抽屉，说<mark>想念不必装满</mark>。黑猫把旧铃放进去，只响一声，足够了。'},
-  affidavit:{chapter:'第三幕 · 门闩',title:'红猫自己闩上了门',image:'story-affidavit-v1.webp',body:'空裂后，主人一遍遍摸门闩。红猫想起他曾说“别再走了”，便自己把门扣死。它不是被迫看守，只是认定，<mark>闩住就是保护</mark>。'},
-  yi:{chapter:'第四幕 · 鞋纹',title:'先听完，再回答',image:'story-yi-v2.webp',body:'黑猫认得那个人右脚微微外撇，却还是跟错了几回。它停下来，先听水声、风声和门后的呼吸，再把爪落下。<mark>回应不是抢答</mark>，是知道自己在回应谁。'},
-  tide:{chapter:'第五幕 · 水线',title:'低处也有路',image:'story-tide-v1.webp',body:'碑上的名次从没让小鼠先走。黑猫系绳，红猫托石，小鼠衔回绳头。水位线不再是谁压过谁的刻度，而是<mark>彼此叫醒</mark>的旧约定。'},
-  fen:{chapter:'第六幕 · 松爪',title:'没有输家',image:'story-fen-v1.webp',body:'两下轻叩之后，红猫听见小鼠、主人，也听见门外的黑猫。没有人赢过它。它自己选择抬闩，因为<mark>让你离开，不等于不要你回来</mark>。'},
-  sprig:{chapter:'第七幕 · 听雨',title:'答案还在路上',image:'story-sprig-v1.webp',body:'老树向阳的一面长青叶，背阴的一面总沾雨。守像猫不替黑猫决定归处。它只提醒：<mark>先听清，再选择回应</mark>；路要自己走完。'}
+const timeline:Relic[]=['idol','council','chi','tan','affidavit','fen','yi','tide','sprig']
+type Story={phase:string,actor:string,chapter:string,title:string,image:string,body:string}
+const stories:Record<Relic,Story>={
+  idol:{phase:'01 · 空裂之后',actor:'守像猫',chapter:'事件一',title:'一只耳朵听雨',image:'story-idol-v1.webp',body:'空裂那天，雨只落在猫神像的一边。守像猫这才知道，山被分成了两边。'},
+  council:{phase:'01 · 空裂之后',actor:'群猫',chapter:'事件二',title:'那次群猫开会',image:'story-council-v1.webp',body:'第二天，山里的猫聚到废殿。黑猫想找回门后的声音，红猫坚持先把门闩好，守像猫负责记录。<mark>它们都在替主人担心，只是办法不同</mark>。'},
+  chi:{phase:'02 · 回避',actor:'黑猫',chapter:'事件一',title:'他总说没事',image:'story-chi-v1.webp',body:'那个人修灯时烫到了手，仍说<mark>没事</mark>。黑猫记住了这句没有说出口的疼。'},
+  tan:{phase:'02 · 回避',actor:'黑猫',chapter:'事件二',title:'只带一只铃',image:'story-tan-v1.webp',body:'搬家时，那个人把旧物塞进箱子，黑猫也把铃叼进窝。后来他清空一只抽屉，说<mark>想念不必装满</mark>。黑猫把修过的旧铃放进去，只响一声。'},
+  affidavit:{phase:'03 · 守门',actor:'红猫',chapter:'事件一',title:'红猫自己闩上了门',image:'story-affidavit-v1.webp',body:'主人一遍遍摸门闩。红猫想起他曾说“别再走了”，便自己把门扣死。它以为，<mark>闩住就是保护</mark>。'},
+  fen:{phase:'03 · 守门',actor:'红猫',chapter:'事件二',title:'红猫自己松了爪',image:'story-fen-v1.webp',body:'两下轻叩之后，红猫听见主人，也听见门外的黑猫。它主动抬起门闩，让主人自己决定什么时候出门。'},
+  yi:{phase:'04 · 回应',actor:'同行者',chapter:'事件一',title:'先听完，再回答',image:'story-yi-v2.webp',body:'黑猫听见脚步声总想先抬爪。这一次，它先听水声和门后的呼吸，才认出那个人右脚微撇的鞋印。<mark>回应不是抢答</mark>。'},
+  tide:{phase:'04 · 回应',actor:'同行者',chapter:'事件二',title:'低处也有路',image:'story-tide-v1.webp',body:'水涨时，洞里的小鼠最先报信。黑猫系绳，红猫托石。没有谁名次更高，只有<mark>彼此叫醒</mark>。'},
+  sprig:{phase:'05 · 放手',actor:'守像猫',chapter:'尾声',title:'答案还在路上',image:'story-sprig-v1.webp',body:'守像猫不告诉黑猫该往哪里走。它只提醒：<mark>先听清，再选择回应</mark>。剩下的路，要自己走完。'}
 }
 const isRelic=(v:unknown):v is Relic=>typeof v==='string' && Object.hasOwn(relics,v)
 const storeKey='youdu-dots-cards-v1'
@@ -38,13 +41,14 @@ function keepCard(id:Relic){
   if(guest)return
   try{for(const k of read(storeKey))owned.add(k);localStorage.setItem(storeKey,JSON.stringify([...owned]))}catch{/* Still kept in this session. */}
 }
+export function registerKeepsake(id:Relic){keepCard(id)}
 const dropChance=.34
 const allRelics=Object.keys(relics) as Relic[]
 export const isAlbumComplete=()=>owned.size===allRelics.length
 export function rollRelic(kind:import('./trail').Trial,rest:string|undefined,random:()=>number,lastTrial=false):Relic|undefined{
   if(!guest)for(const id of read(storeKey))owned.add(id)
   if(isAlbumComplete()||(!lastTrial&&random()>=dropChance))return
-  const pool:Relic[]=kind==='chi'?['chi','idol']:kind==='yi'?['yi','fen']:kind==='chen'?['affidavit','fen']:kind==='man'?['tide','idol']:['tan']
+  const pool:Relic[]=kind==='chi'?['chi','idol','council']:kind==='yi'?['yi','fen']:kind==='chen'?['affidavit','fen','council']:kind==='man'?['tide','idol']:['tan']
   if(rest==='tea')pool.push('sprig')
   if(rest==='eaves'&&!pool.includes('fen'))pool.push('fen')
   let missing=pool.filter(id=>!owned.has(id))
@@ -54,7 +58,7 @@ export function rollRelic(kind:import('./trail').Trial,rest:string|undefined,ran
   keepCard(found);return found
 }
 export function album(){return '<button class="album-tab" data-cabinet>收藏图册　'+owned.size+' / '+allRelics.length+(isAlbumComplete()?' · 已集齐':'')+'</button>'}
-const asset=(id:Relic)=>import.meta.env.BASE_URL+'assets/art-reboot/'+('relic-'+id)+(id==='affidavit'||id==='idol'?'-cut.png':'.webp')
+const asset=(id:Relic)=>id==='council'?import.meta.env.BASE_URL+'assets/art-reboot/story-council-v1.webp':import.meta.env.BASE_URL+'assets/art-reboot/'+('relic-'+id)+(id==='affidavit'||id==='idol'?'-cut.png':'.webp')
 export const relicName=(id:Relic)=>relics[id].name
 export function rewardSlip(id:Relic){
   return '<button class="reward-slip" data-relic="'+id+'"><img src="'+asset(id)+'" alt=""><span><small>本程拾得 · 已收入收藏</small><b>'+relics[id].name+'</b></span><em>翻看 ↗</em></button>'
@@ -74,10 +78,10 @@ export function openCabinet(first?:string){
     if(mode==='stories'){
       const story=storyId?stories[storyId]:undefined
       dialog.innerHTML=heading+(story&&storyId?
-        '<article class="story-spread" data-story="'+storyId+'" data-order="'+timeline.indexOf(storyId)+'"><small>'+story.chapter+'</small><h3>'+story.title+'</h3><img src="'+storyArt(storyId)+'" alt="'+story.title+'"><p>'+story.body+'</p><button class="return-index" data-story-index>←　回到纪事时间线</button></article>':
-        '<div class="timeline-shell"><p>解结时拾得的旧物，会解锁对应章节。每章按固定顺序阅读；再攀会遇到别的片段。</p><div class="story-track">'+timeline.map((id,i)=>{
+        '<article class="story-spread" data-story="'+storyId+'" data-order="'+timeline.indexOf(storyId)+'"><small>'+story.phase+' · '+story.actor+' · '+story.chapter+'</small><h3>'+story.title+'</h3><img src="'+storyArt(storyId)+'" alt="'+story.title+'"><p>'+story.body+'</p><button class="return-index" data-story-index>←　回到纪事时间线</button></article>':
+        '<div class="timeline-shell"><p>空裂之后 → 回避 → 守门 → 回应 → 放手。每个阶段可能有多件小事，按阶段与角色补齐。</p><div class="story-track">'+timeline.map((id,i)=>{
           const unlocked=owned.has(id),story=stories[id]
-          return '<button class="story-node '+(unlocked?'unlocked':'locked')+'" data-story="'+id+'" data-order="'+i+'" '+(unlocked?'':'disabled')+'><img src="'+storyArt(id)+'" alt=""><span>'+String(i+1).padStart(2,'0')+' · '+story.chapter+'</span><b>'+(unlocked?story.title:'尚未听见')+'</b></button>'
+          return '<button class="story-node '+(unlocked?'unlocked':'locked')+'" data-story="'+id+'" data-order="'+i+'" data-phase="'+story.phase+'" '+(unlocked?'':'disabled')+'><small class="story-phase">'+story.phase+' · '+story.actor+'</small><img src="'+storyArt(id)+'" alt=""><span>'+story.chapter+'</span><b>'+(unlocked?story.title:'尚未听见')+'</b></button>'
         }).join('')+'</div></div>')
       return
     }
