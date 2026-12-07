@@ -3,7 +3,6 @@ import {knots} from './fieldbook'
 import {generateRoute,routeCurve,seeded,start,type RouteNode,type RouteEdge} from './route-model'
 export type Trial = 'chi' | 'yi' | 'tan' | 'chen' | 'man'
 export type PathKind = 'flame' | 'bell' | 'cord'
-export type Approach = {flame:boolean,bell:boolean,cord:boolean,keepsakes:Set<'letter'|'bell'|'wick'>}
 type Node=RouteNode
 export const sites:Record<string,{name:string,task:string,image:string,marker:string,poison?:string}>={
   chi: {name:'山腰古寺', task:'提灯辨影', image:'lanterns', marker:'site-chi', poison:'痴'},
@@ -31,14 +30,14 @@ export function pigmentGauge(total:number,added=0){
   const marks=Array.from({length:Math.max(8,total)},(_,i)=>'<i class="'+(i<total?'filled ':'')+(i>=total-added&&i<total?'new-ink':'')+'"></i>').join('')
   return '<div class="pigment-gauge" data-pigment="'+total+'" aria-label="本程已为山染上'+total+'墨"><span>山色 · '+total+' 墨</span><div class="pigment-marks" aria-hidden="true">'+marks+'</div></div>'
 }
-function paintedGround(stops:Node[],asset:(k:string)=>string){
+function paintedGround(stops:Node[]){
   return stops.map((n,i)=>{
     if(!n.earned)return ''
-    const [x,y]=n.pos, radius=n.earned===2?21:13
+    const [x,y]=n.pos, radius=n.earned===2?8:5
     const band=routeCurve(i?stops[i-1].pos:start,n.pos)
     if(!band)return ''
     const key='paint-'+i, tone=knots[n.stop as Trial]?.tint??'#7c6845'
-    return '<defs><mask id="'+key+'" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><g filter="url(#soft-ink)"><path d="'+band+'" style="stroke:white;stroke-width:'+radius*.78+'"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+radius+'" ry="'+radius*.8+'" fill="white"/></g></mask></defs><g mask="url(#'+key+')"><image href="'+asset('atlas-mountain-v1')+'" width="100" height="75" preserveAspectRatio="xMidYMid meet"/><rect width="100" height="100" fill="'+tone+'" opacity=".44" style="mix-blend-mode:multiply"/></g>'
+    return '<defs><mask id="'+key+'" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><g filter="url(#soft-ink)"><path d="'+band+'" style="stroke:white;stroke-width:'+radius*.8+'"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+radius+'" ry="'+radius*.65+'" fill="white"/></g></mask></defs><g mask="url(#'+key+')"><rect width="100" height="100" fill="'+tone+'" opacity=".38" style="mix-blend-mode:multiply"/></g>'
   }).join('')
 }
 export class Mountain{
@@ -47,7 +46,6 @@ export class Mountain{
   readonly layers:Node[][]
   readonly edges:RouteEdge[]
   readonly visited:Node[]=[]
-  readonly keepsakes=new Set<'letter'|'bell'|'wick'>()
   current:Node|null=null
   path?:PathKind
   constructor(seed:number){
@@ -99,7 +97,7 @@ export class Mountain{
     if(n.stop==='boss')return '最终揭示'
     return (this.difficulty(n)?'险关':'普通关')+'·'+sites[n.stop].poison
   }
-  purse(){return this.path?({flame:'稳焰灯',bell:'旧鱼铃',cord:'麻绳短笺'} as const)[this.path]:'未选信物'}
+  purse(){return this.path?({flame:'探灯',bell:'旧鱼铃 · 收藏',cord:'行前短笺'} as const)[this.path]:'未选信物'}
   draw(asset:(k:string)=>string){
     const choices=this.choices,stage=this.visited.length
     const current=this.visited.at(-1)?.pos??start
@@ -127,6 +125,7 @@ export class Mountain{
       return effect+next
     }
     const selectedPaths=choices.map((n,i)=>{const road=routeCurve(current,n.pos);return road?'<path class="open-way" data-walk-to="'+i+'" d="'+road+'"/>':''}).join('')
-    return '<section class="atlas five-map"><div class="map-paint"><img class="mountains" src="'+asset('atlas-mountain-v1')+'" alt="卦山五结及完整岔路"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="soft-ink" filterUnits="userSpaceOnUse" x="-25" y="-25" width="150" height="150"><feGaussianBlur stdDeviation="2.2"/></filter></defs>'+paintedGround(this.visited,asset)+'<path class="future-way" d="'+roads.join(' ')+'"/>'+selectedPaths+'<path class="walked" d="'+route+'"/></svg>'+signs+'<span class="traveller '+(stage?'at-stop':'')+'" style="left:'+current[0]+'%;top:'+current[1]+'%" role="img" aria-label="黑猫在'+(this.visited.length?sites[this.visited.at(-1)!.stop].name:'山脚')+'"><svg viewBox="78 110 166 158" aria-hidden="true"><image href="'+asset('you-icon')+'" width="366" height="512"/></svg></span><span class="map-start">山脚</span>'+pigmentGauge(this.pigment)+'<div class="map-legend"><div class="dot-legend">'+(['trial','hard','tea','boss','top'] as const).map((k,i)=>'<span><svg viewBox="0 0 36 36" aria-hidden="true">'+markPaths[k]+'</svg>'+['解结','险关','回声','终关','山顶'][i]+'</span>').join('')+'</div></div></div><aside class="map-key"><small>五结山图　／　'+this.purse()+'</small><h1>往山那边去</h1><p>五类心结换序。信物改变观察与行动，不替你作答。</p><div class="map-count">已解 '+this.knotsCleared+' / 5</div><nav>'+choices.map((n,i)=>'<button data-do="route-'+i+'"><strong>'+('poison' in sites[n.stop]?knots[n.stop as Trial].action:sites[n.stop].task)+'</strong><span>'+sites[n.stop].name+' · '+this.kind(n)+'　'+routeNote(n)+'</span></button>').join('')+'</nav></aside></section>'
+    const terraces=this.layers.flat().map(n=>'<ellipse class="path-terrace" cx="'+n.pos[0]+'" cy="'+n.pos[1]+'" rx="8" ry="2.8"/>').join('')
+    return '<section class="atlas five-map"><div class="map-paint"><svg class="mountains route-landscape" data-terrain="walkable-paths" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="墨线和落墨平台构成的真实可行山路"><defs><filter id="soft-ink" filterUnits="userSpaceOnUse" x="-25" y="-25" width="150" height="150"><feGaussianBlur stdDeviation="2.2"/></filter></defs>'+paintedGround(this.visited)+'<path class="trail-bed" d="'+roads.join(' ')+'"/>'+terraces+'<path class="future-way" d="'+roads.join(' ')+'"/>'+selectedPaths+'<path class="walked" d="'+route+'"/></svg>'+signs+'<span class="traveller '+(stage?'at-stop':'')+'" style="left:'+current[0]+'%;top:'+current[1]+'%" role="img" aria-label="黑猫在'+(this.visited.length?sites[this.visited.at(-1)!.stop].name:'山脚')+'"><svg viewBox="78 110 166 158" aria-hidden="true"><image href="'+asset('you-icon')+'" width="366" height="512"/></svg></span><span class="map-start">山脚</span>'+pigmentGauge(this.pigment)+'<div class="map-legend"><div class="dot-legend">'+(['trial','hard','tea','boss','top'] as const).map((k,i)=>'<span><svg viewBox="0 0 36 36" aria-hidden="true">'+markPaths[k]+'</svg>'+['解结','险关','回声','终关','山顶'][i]+'</span>').join('')+'</div></div></div><aside class="map-key"><small>行路册　／　'+this.purse()+'</small><h1>往山那边去</h1><p>墨线所到，才是山路。普通一墨，险径二墨。</p><div class="map-count">已解 '+this.knotsCleared+' / 5</div><nav>'+choices.map((n,i)=>'<button data-do="route-'+i+'"><strong>'+('poison' in sites[n.stop]?knots[n.stop as Trial].action:sites[n.stop].task)+'</strong><span>'+sites[n.stop].name+' · '+this.kind(n)+'　'+routeNote(n)+'</span></button>').join('')+'</nav></aside></section>'
   }
 }

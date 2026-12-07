@@ -156,13 +156,14 @@ if candidate_root:
     target_dir = OUT / 'art-reboot'
     target_dir.mkdir(parents=True, exist_ok=True)
     for name, filename in (
-        ('chen-scene-v1', '20261203_test_chen_single_scene_v1.png'),
-        ('chen-mouse-safe-v1', '20261203_test_chen_mouse_safe_v1.png'),
-        ('yi-bridge-v1', '20261203_test_yi_bridge_v1.png'),
+        ('home-ink-v1', '20261208_test_home_ink_v1.png'),
+        ('chen-scene-v1', '20261208_test_chen_ink_v1.png'),
+        ('chen-mouse-safe-v1', '20261208_test_chen_ink_safe_v1.png'),
+        ('yi-bridge-v1', '20261208_test_yi_ink_v1.png'),
+        ('man-cooperation-v1', '20261208_test_man_ink_v2.png'),
+        ('tan-market-v1', '20261208_test_tan_ink_v1.png'),
+        ('story-council-v1', '20261208_test_story_council_v1.png'),
         ('after-yi-v1', '20261203_test_after_yi_v1.png'),
-        ('man-cooperation-v1', '20261203_test_man_cooperation_v1.png'),
-        ('tan-market-v1', '20261203_test_tan_market_v1.png'),
-        ('atlas-mountain-v1', '20261203_test_atlas_mountain_v1.png'),
         ('story-idol-v1', '20261203_test_story_idol_v1.png'),
         ('story-chi-v1', '20261203_test_story_chi_v1.png'),
         ('story-tan-v1', '20261203_test_story_tan_v1.png'),
@@ -171,8 +172,8 @@ if candidate_root:
         ('story-tide-v1', '20261203_test_story_tide_v1.png'),
         ('story-fen-v1', '20261203_test_story_fen_v1.png'),
         ('story-sprig-v1', '20261203_test_story_sprig_v1.png'),
-        ('chi-temple-v1', '20261203_test_chi_temple_v1.png'),
-        ('boss-latch-v1', '20261203_test_boss_latch_v1.png'),
+        ('chi-temple-v1', '20261208_test_chi_ink_v1.png'),
+        ('boss-latch-v1', '20261208_test_boss_ink_v1.png'),
     ):
         source = Path(candidate_root) / filename
         image = ImageOps.exif_transpose(Image.open(source)).convert('RGB')

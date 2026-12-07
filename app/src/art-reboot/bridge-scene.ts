@@ -1,6 +1,5 @@
 import {clearSign,signTarget} from './guidance'
 import {playCue} from './soundscape'
-import type {Approach} from './trail'
 import './bridge-scene.css'
 
 type Art=(name:string)=>string
@@ -11,7 +10,7 @@ export function yiMini(art:Art){
   return '<section class="trial-paper bridge-live"><div class="bridge-stage trial-portrait"><img class="bridge-art" draggable="false" src="'+art('yi-bridge-v1')+'" alt="黑猫在左侧，三块旧桥石在浅水中延伸，石面完整可见"></div><div id="mini"></div></section>'
 }
 
-export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void,approach?:Approach):Aid{
+export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void):Aid{
   const correct=Math.floor(random()*3)
   const required:Observation[]=hard?['water','sole','wear']:['water','sole']
   const positions=[26,52,77]
@@ -58,7 +57,6 @@ export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>v
     clearSign(host)
     seen.add(id)
     note.textContent=id==='water'?'湿痕没有平均落在三块石头上。哪一条能从岸边一直连到上方？':id==='sole'?'三块石面都有鞋印，方向却不同。那个人的右脚总是稍微向外，不要只看“有脚印”。':'裂隙和鞋纹不是一回事。看似完整的石面，也可能吃不住爪。'
-    if(id==='sole'&&approach?.keepsakes.has('letter'))note.textContent+=' 家书最后一行，正是这个记法。'
     playCue('turn')
     draw()
     if(host.dataset.stage==='choose')note.textContent+=' 现在可以把几条证据拼起来了。'

@@ -14,8 +14,8 @@ export function generateRoute(seed:number){
   const themes:Trial[]=['chi','chen','man','yi','tan']
   for(let i=themes.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[themes[i],themes[j]]=[themes[j],themes[i]]}
   const specs=[
-    {id:'foothill',xs:[30,70],y:83},
-    {id:'switchback',xs:random()>.3?[24,50,76]:[29,71],y:71},
+    {id:'foothill',xs:[28,50,72],y:83},
+    {id:'switchback',xs:[22,42,58,78],y:71},
     {id:'hollow',xs:[30,70],y:59},
     {id:'saddle',xs:[30,70],y:47},
     {id:'ridge',xs:[30,70],y:35},
@@ -45,17 +45,15 @@ export function generateRoute(seed:number){
       if(parents.length===1){for(const child of children)join(parent,child);continue}
       if(children.length===1){join(parent,children[0]);continue}
       const index=parents.indexOf(parent)
+      if(children.length===4){join(parent,children[index]);join(parent,children[index+1]);continue}
+      if(children.length===2&&parents.length===4){join(parent,children[index<2?0:1]);continue}
       if(children.length===3){
-        join(parent,children[parents.length===2&&index===1?2:Math.min(index,1)])
-        if(parents.length===2)join(parent,children[1])
+        join(parent,children[index])
+        if(index===1)join(parent,children[random()>.5?0:2])
       }else if(parents.length===3){
         join(parent,children[Math.min(index,1)])
         if(index===1){join(parent,children[0]);join(parent,children[1])}
-      }else if(parents.length===2)join(parent,children[index])
-    }
-    if(parents.length===2&&children.length===2){
-      const mergeLeft=random()>.5
-      join(mergeLeft?parents[1]:parents[0],mergeLeft?children[0]:children[1])
+      }else join(parent,children[index])
     }
   }
   for(const node of layers.flat()){

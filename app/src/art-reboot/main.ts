@@ -13,10 +13,10 @@ import './journey.css'
 import './chi-lamps.css'
 import {teachFirstTrial} from './guidance'
 import {startScore,reuniteScore,suspendScore,resumeScore,stopScore,playCue,sceneScore} from './soundscape'
-import {openDesk,guest} from './desk'
+import {openDesk} from './desk'
 import {testimony,perspective} from './testimony'
 import {replay,restore,fenScene,colophon} from './homeward'
-import {rollRelic, type Relic, album, openCabinet} from './reliquary'
+import {rollRelic, registerKeepsake, type Relic, openCabinet} from './reliquary'
 import { Mountain, sites, type Trial, type PathKind } from './trail'
 import { encounter, mini, cleared, rest, summit } from './chapters'
 import { bridge, market } from './puzzles'
@@ -62,7 +62,7 @@ function plate(name: string, alt: string, cls = '') {
   return '<img draggable="false" class="plate ' + cls + '" src="' + art(name) + '" alt="' + alt + '">'
 }
 function titlePage() {
-  return '<section class="door-cover"><img src="'+art('door-rhythm')+'" alt="门里，一只手停在半空；门前，黑猫抬头等候"><div class="cover-copy"><small>'+(guest?'展场访客':'归山序卷')+'</small><h1>空裂：游渡</h1><p>一扇门，隔开了一人一猫。<br>今晚，去听听门那边的回声。</p>'+action('翻开序章','start')+'<p class="rotate-note">将手机横过来，可以展开整页漫画。</p>'+album()+'</div></section>'
+  return '<section class="door-cover title-cover"><img src="'+art('home-ink-v1')+'" alt="墨点聚成的黑猫坐在门缝旁"><div class="cover-copy"><h1>空裂：游渡</h1><p>门那边，还有回应。</p>'+action('开始','start')+'</div></section>'
 }
 function inner() {
   return '<section class="play-layout"><div class="scene inner" id="field" aria-label="探灯字场">' + plate('chi-temple-v1','古寺神龛里的抽象猫神像，神龛前有煤油灯，黑猫在阶下','chi-scene') + '<div class="oil-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
@@ -107,17 +107,19 @@ function render() {
       assist=()=>{const i=words.findIndex(w=>w.id!==undefined&&!collected.has(w.id));if(i<0)return false;showHint(false);return true}
     }else{
       const puzzles={yi:bridge,tan:market,chen:testimony,man:perspective}
-      const approach={flame:mountain.path==='flame'||mountain.keepsakes.has('wick'),bell:mountain.path==='bell'||mountain.keepsakes.has('bell'),cord:mountain.path==='cord',keepsakes:mountain.keepsakes}
-      assist=mountain.current?.stop==='boss'?bossPuzzle(host!,mountain.random,()=>advance('finish')):puzzles[active](host!,mountain.random,mountain.hard,()=>advance('finish'),approach)
+      assist=mountain.current?.stop==='boss'?bossPuzzle(host!,mountain.random,()=>advance('finish')):puzzles[active](host!,mountain.random,mountain.hard,()=>advance('finish'))
     }
-    const help=document.createElement('button')
-    help.className='ask-slip';help.dataset.askSlip=''
-    help.textContent=(mountain.hard?'险径':'普通关')+' · 半玉指向一个观察处'
-    help.disabled=false;(host??game.querySelector('.guidance')!).append(help)
-    help.onclick=()=>{
-      const marked=game.querySelector<HTMLElement>('.signed-target')
-      if(marked){marked.focus({preventScroll:true});return}
-      if(!assist())help.disabled=true;else playCue('hint')
+    game.dataset.difficulty=mountain.hard?'hard':'normal'
+    if(mountain.path==='flame'){
+      const help=document.createElement('button')
+      help.className='ask-slip';help.dataset.askSlip=''
+      help.textContent='探灯 · 指向一个观察处'
+      help.onclick=()=>{
+        const marked=game.querySelector<HTMLElement>('.signed-target')
+        if(marked){marked.focus({preventScroll:true});return}
+        if(!assist())help.disabled=true;else playCue('hint')
+      }
+      ;(host??game.querySelector('.guidance')!).append(help)
     }
     if(!mountain.knotsCleared&&active==='chi')teachFirstTrial(game,active)
   }
@@ -136,7 +138,7 @@ function advance(key: string) {
     }
   }
   if (key === 'start' && phase==='title'){phase='comic';startScore();playFolioSound(0)}
-  if(phase==='path'&&key.startsWith('path-')){mountain.path=key.slice(5) as PathKind;phase='map'}
+  if(phase==='path'&&key.startsWith('path-')){mountain.path=key.slice(5) as PathKind;if(mountain.path==='bell')registerKeepsake('tan');phase='map'}
   if (phase==='map' && key.startsWith('route-')) {
     const node=mountain.choose(Number(key.slice(6)));if(!node)return
     if(node.stop==='top'){reunion=0;meetFen('peak')}
@@ -175,8 +177,7 @@ function advance(key: string) {
   }
   if (key === 'meet') phase = 'guide'
   if (key === 'enter') { phase = 'inner'; collected.clear(); hintActive = false; const mirror=mountain.random()<.5
-    words=positions.filter(w=>mountain.path!=='flame'&&!mountain.keepsakes.has('wick')||w.id!==undefined).map(w=>({...w,x:mirror?100-w.x:w.x,y:w.y+Math.round(mountain.random()*6)-3}))
-    if(mountain.path==='bell'||mountain.keepsakes.has('bell'))words.push({x:58,y:34,char:'吟'},{x:31,y:65,char:'回'})
+    words=positions.map(w=>({...w,x:mirror?100-w.x:w.x,y:w.y+Math.round(mountain.random()*6)-3}))
     focus={x:words[0].x,y:words[0].y} }
   if(key==='finish'&&phase==='inner'&&mountain.current){
     const resting=mountain.visited.find(n=>n.stop==='tea'||n.stop==='eaves')

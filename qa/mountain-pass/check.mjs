@@ -95,10 +95,11 @@ async function play(mobile,seed,mode) {
   const beforeOwner=await ownerStore()
   check('顶栏只有两个图标按钮',await ev('document.querySelectorAll(".tools button").length===2 && document.querySelectorAll(".tools img").length===2'))
   await tap('[data-settings]');await tap('[data-desk=album]');check('设置打开透明扉页',await ev('document.querySelector(".album-cover img").src.endsWith("artist-card-cut.png")'))
-  await tap('[data-timeline]');check('纪事按章节排列',await ev('document.querySelectorAll(".story-node").length===8&&Array.from(document.querySelectorAll(".story-node")).every((el,i)=>Number(el.dataset.order)===i)'))
-  check('纪事八幅都是独立叙事画',await ev('(()=>{const images=Array.from(document.querySelectorAll(".story-node img"));return images.length===8&&new Set(images.map(img=>img.src)).size===8&&images.every(img=>/story-(idol|chi|tan|affidavit|yi|tide|fen|sprig)-v[12]\\.webp$/.test(img.src)&&getComputedStyle(img).objectFit==="contain")})()'))
-  await take('timeline-locked');await tap('[data-objects]');await tap('[data-leave]');await tap('[data-desk=close]')
-  const collectionFull=(await content('[data-cabinet]')).includes('8 / 8')
+  await tap('[data-timeline]');check('纪事按章节排列',await ev('document.querySelectorAll(".story-node").length===9&&Array.from(document.querySelectorAll(".story-node")).every((el,i)=>Number(el.dataset.order)===i)'))
+  check('纪事九幅都是独立叙事画',await ev('(()=>{const images=Array.from(document.querySelectorAll(".story-node img"));return images.length===9&&new Set(images.map(img=>img.src)).size===9&&images.every(img=>/story-(idol|council|chi|tan|affidavit|yi|tide|fen|sprig)-v[12]\\.webp$/.test(img.src)&&getComputedStyle(img).objectFit==="contain")})()'))
+  check('同一阶段有多个独立事件',await ev('new Set(Array.from(document.querySelectorAll(".story-node"),el=>el.dataset.phase)).size<document.querySelectorAll(".story-node").length && document.querySelector(".story-node[data-story=council]")!==null'))
+  const collectionFull=(await content('[data-timeline]')).includes('9 / 9')
+  await take('timeline-locked');await tap('[data-objects]');await tap('[data-leave]');if(await exists('[data-desk=close]'))await tap('[data-desk=close]')
   check('可停留的中文封面',await phase()==='title')
   await ev('document.fonts.ready')
   check('手写字体实际载入',await ev('document.fonts.check("40px 归山题字","空裂游渡") && getComputedStyle(document.querySelector("h1")).fontFamily.includes("归山题字")'))
@@ -108,13 +109,18 @@ async function play(mobile,seed,mode) {
     await tap('[data-topic="'+id+'"]');check('手记可查 '+id,(await content('.ink-entries')).length>40)
   }
   await tap('[data-desk=close]')
-  if(mode==='borrow'){check('观众拥有空白物志',(await content('[data-cabinet]')).includes('0 / 8'))}
-  await tap('[data-cabinet]')
+  if(mode==='borrow'){
+    await tap('[data-settings]');await tap('[data-desk=album]')
+    check('观众拥有空白物志',(await content('.cab-caption')).includes('行囊还是空的'))
+    await tap('[data-leave]')
+  }
+  await tap('[data-settings]');await tap('[data-desk=album]')
   await ev('document.querySelector(".album-cover img").decode()');await take('album')
   await ev('Promise.all(Array.from(document.querySelectorAll(".specimens img"),el=>el.decode()))')
   check('两件旧物有独立器物正面',await ev('["relic-affidavit-cut.png","relic-tide.webp"].every(n=>Array.from(document.querySelectorAll(".specimens img"),e=>e.src).some(url=>url.endsWith(n)))'))
   await tap('[data-leave]')
   let openingStory=''
+  check('开玩前弹窗已关闭',!await exists('dialog[open]'))
   await go('start')
   for(let i=0;i<80&&!await ev('document.querySelector("#climb-theme").currentTime>.05');i++)await pause(80)
   check('开玩后四十八秒 Seedance 主题循环',await ev('document.querySelector("#climb-theme").currentSrc.endsWith("/climb-theme-seedance.flac")&&document.querySelector("#climb-theme").loop && Math.abs(document.querySelector("#climb-theme").duration-48)<.05 && !document.querySelector("#climb-theme").paused'))
@@ -145,10 +151,15 @@ async function play(mobile,seed,mode) {
   await filmPlayed('.watch-response');await take('gate')
   await go('push');await go('listen');await go('walk')
   const pathKind=mode==='slip'||mode==='late'?'bell':mode==='borrow'?'cord':'flame'
-  check('开局三选一且有得有失',await ev('document.querySelectorAll(".origin-choice").length===3&&Array.from(document.querySelectorAll(".origin-choice em")).every(el=>el.textContent.length>5)'))
+  check('开局三选一且有得有失',await ev('document.querySelectorAll(".origin-choice").length===3&&Array.from(document.querySelectorAll(".origin-choice span")).every(el=>el.textContent.length>5)'))
   check('开局没有货币或商店',!await ev('document.querySelector("#game").textContent.includes("墨钱")&&!document.querySelector("#game").textContent.includes("问路签")'))
   check('开局以观察者而非黑猫本人行动',await ev('!document.querySelector(".origin-intro").textContent.includes("你是")&&!document.querySelector(".origin-intro").textContent.includes("找渡")'))
   await take('origin');await go('path-'+pathKind)
+  if(pathKind==='bell'){
+    await tap('[data-settings]');await tap('[data-desk=album]')
+    check('旧鱼铃只是开局收藏',await ev('document.querySelector(".cabinet").textContent.includes("鱼形旧铃")'))
+    await tap('[data-leave]')
+  }
   check('信物决定本程打法',await ev('document.querySelector("#game").dataset.path==="'+pathKind+'"'))
   const actual=[]
   const solved=[]
@@ -167,9 +178,11 @@ async function play(mobile,seed,mode) {
     check('山色只沿已解谜路线洇开',await ev('document.querySelectorAll(".map-paint mask").length')===solved.length)
     if(!stage){
       check('山图灰阶并能看清游',await ev('getComputedStyle(document.querySelector(".mountains")).filter.includes("grayscale(1)") && document.querySelector(".traveller").getBoundingClientRect().width>=36'))
-      await ev('document.querySelector(".mountains").decode()')
-      device.atlas=await ev('({src:document.querySelector(".mountains").src,width:document.querySelector(".mountains").naturalWidth,height:document.querySelector(".mountains").naturalHeight,fit:getComputedStyle(document.querySelector(".mountains")).objectFit,legends:document.querySelectorAll(".dot-legend svg").length})')
-      check('墨点山路与五种图例',await ev('document.querySelector(".mountains").src.endsWith("atlas-mountain-v1.webp") && getComputedStyle(document.querySelector(".mountains")).objectFit==="contain" && document.querySelector(".mountains").naturalWidth===1536 && document.querySelector(".mountains").naturalHeight===1152 && document.querySelectorAll(".dot-legend svg").length===5 && !document.querySelector(".landmark span")'));await take('map');device.layout=await ev('document.querySelector(".future-way").getAttribute("d")')
+      await ev('document.querySelector(".route-landscape").getBoundingClientRect().width>0')
+      device.atlas=await ev('({terrain:document.querySelector(".route-landscape").dataset.terrain,paths:document.querySelector(".trail-bed").getAttribute("d").length,platforms:document.querySelectorAll(".path-terrace").length,legends:document.querySelectorAll(".dot-legend svg").length})')
+      check('路径本身就是地形',await ev('document.querySelector(".route-landscape").dataset.terrain==="walkable-paths" && !document.querySelector(".map-paint>img.mountains") && document.querySelector(".trail-bed").getAttribute("d").length>0 && document.querySelectorAll(".path-terrace").length>=13 && document.querySelectorAll(".dot-legend svg").length===5'))
+      check('中央入口可直接到达',await ev('Array.from(document.querySelectorAll(".landmark.ready")).some(el=>Math.abs(parseFloat(el.style.left)-50)<2)'))
+      await take('map');device.layout=await ev('document.querySelector(".future-way").getAttribute("d")')
       for(let i=0;i<35;i++){referenceVolume=await ev('document.querySelector("#climb-theme").volume');if(Math.abs(referenceVolume-.33)<.008)break;await pause(100)}check('地图音乐音量基准',referenceVolume>.3)}
     const restStage=5
     const preferred=(stage===0?Number(mode==='wick'):stage===restStage?Number(mode==='slip'||mode==='late'):mode==='wind'||stage===3&&mode==='wick'?1:0)
@@ -228,17 +241,17 @@ async function play(mobile,seed,mode) {
       check('终关只有一扇门且不再套用落瓦巷',await ev('document.querySelector("#game").dataset.place==="守闩终关"&&!document.querySelector(".world-pair")&&document.querySelector(".boss-art").src.endsWith("boss-latch-v1.webp")'))
     }
     check('进入对应关卡绘景',await ev('Array.from(document.querySelectorAll("#field img,.trial-portrait img"),x=>x.src)').then(list=>kind==='boss'?list.some(src=>src.endsWith("/boss-latch-v1.webp")):kind==='chen'?list.some(src=>src.endsWith("/chen-scene-v1.webp")):kind==='yi'?list.some(src=>src.endsWith("/yi-bridge-v1.webp")):kind==='man'?list.some(src=>src.endsWith("/man-cooperation-v1.webp")):kind==='tan'?list.some(src=>src.endsWith("/tan-market-v1.webp")):kind==='chi'?list.some(src=>src.endsWith("/chi-temple-v1.webp")):list.includes(inside)))
-    check('提示只在谜题中出现',await exists('[data-ask-slip]')&&!await exists('[data-relic]'))
+    check('探灯只作为通用观察辅助',pathKind==='flame'?await exists('[data-ask-slip]')&&!await exists('[data-relic]'):!await exists('[data-ask-slip]'))
     if(stage===0){
       const field=await content('#mini').catch(()=>content('#count'))
       await tap('[data-break]');await tap('[data-desk=shelf]');await tap('[data-desk=close]')
       check('暂退可接回同题',await phase()==='inner'&&(await content('#mini').catch(()=>content('#count')))===field)
       await tap('[data-settings]');await tap('[data-desk=guide]');await tap('[data-topic=people]');await tap('[data-desk=close]')
     }
-    const hard=/险[关径]/.test(await content('[data-ask-slip]'))
+    const hard=(await ev('document.querySelector("#game").dataset.difficulty'))==='hard'
     check('难度与选路预告一致',hard===forecast)
     if(mode==='wind'&&stage===6)check('终关不靠付费降低难度',hard)
-    if(stage===0||((mode==='wind'||mode==='slip'||mode==='borrow')&&stage===2)){
+    if((stage===0||((mode==='wind'||mode==='slip'||mode==='borrow')&&stage===2))&&pathKind==='flame'){
       await tap('[data-ask-slip]')
       if(kind==='chi')check('痴提示只指区域不报字',await ev('document.querySelector("#guide-title").textContent.includes("这一带")&&!document.querySelector("[data-glyph].signed-target")'))
       else check('提示指向观察处',await exists('.signed-target'))
@@ -259,7 +272,9 @@ async function play(mobile,seed,mode) {
       await ev('document.querySelector(".boss-art").decode()')
       solved.push('忿')
       check('终关只有连续揭示',await ev('document.querySelector("#mini").dataset.bossStage==="listen"&&!document.querySelector("[data-door]")&&document.querySelector(".boss-art").naturalWidth===1536&&document.querySelector(".boss-art").naturalHeight===864&&getComputedStyle(document.querySelector(".boss-art")).objectFit==="contain"'))
-      await tap('[data-ask-slip]');check('终关提示只指观察方向',await ev('document.querySelector(".puzzle-note").textContent.includes("先听")&&document.querySelector(".signed-target")'))
+      if(pathKind==='flame'){
+        await tap('[data-ask-slip]');check('终关提示只指观察方向',await ev('document.querySelector(".puzzle-note").textContent.includes("先听")&&document.querySelector(".signed-target")'))
+      }else check('无探灯也能自行观察',!await exists('[data-ask-slip]'))
       await tap('[data-listen]')
       check('双扣后由玩家回应',await ev('document.querySelector("#mini").dataset.bossStage==="respond"'))
       await tap('[data-knock]')
@@ -279,16 +294,9 @@ async function play(mobile,seed,mode) {
       check('嗔原图等比无裁切',await ev('(()=>{const img=document.querySelector(".chen-art"),r=img.getBoundingClientRect();return img.naturalWidth===1536&&img.naturalHeight===864&&Math.abs(r.width/r.height-16/9)<.02&&getComputedStyle(img).objectFit==="contain"&&img.src.endsWith("chen-scene-v1.webp")})()'))
       check('嗔不再出现里长',!await ev('document.querySelector("#game").textContent.includes("里长")'))
       for(const id of ['beam','paw','mouse'])await tap('[data-observe="'+id+'"]')
-      const flame=pathKind==='flame'||await ev('document.querySelector("[data-action=cover]")!==null')
-      check('观察后才出现行动选择',await ev('document.querySelector("#mini").dataset.stage==="plan"&&document.querySelectorAll("[data-action]").length==='+(flame?5:4)))
-      if(flame){
-        await tap('[data-action="guide"]')
-        check('稳焰灯需要先罩灯',await ev('document.querySelector("#mini").dataset.mouseSafe==="false"&&document.querySelector(".puzzle-note").textContent.includes("罩住灯")'))
-        await tap('[data-action="cover"]')
-        check('罩灯后才能听鼠',await ev('document.querySelector("[data-action=cover]").disabled'))
-      }
+      check('观察后才出现行动选择',await ev('document.querySelector("#mini").dataset.stage==="plan"&&document.querySelectorAll("[data-action]").length===4'))
       await take('eaves-observation')
-      if(hard&&pathKind!=='bell'){
+      if(hard){
         await tap('[data-action="guide"]')
         check('难关先引鼠会晃动',await ev('document.querySelector("#mini").dataset.mouseSafe==="false"&&document.querySelector(".puzzle-note").textContent.includes("先稳梁")'))
         await tap('[data-action="stabilize"]')
@@ -316,12 +324,12 @@ async function play(mobile,seed,mode) {
       check('没有独立水位滑块',!await exists('.view-height'))
       check('量高坪只有完整场景',await ev('document.querySelectorAll(".man-stage").length===1&&!document.querySelector(".world-pair")&&document.querySelector(".man-art").naturalWidth===1536&&document.querySelector(".man-art").naturalHeight===864&&getComputedStyle(document.querySelector(".man-art")).objectFit==="contain"'))
       check('不预先公布完整顺序',!await ev('document.querySelector(".puzzle-head p").textContent.includes("小鼠衔绳，游来系牢")'))
+      check('先观察才显示动作',await ev(`document.querySelector('[data-lead="0"]').disabled`))
       await tap('[data-track="2"]');await tap('[data-lead="2"]');check('顺序矛盾获反馈',(await content('.puzzle-note')).includes('绳'))
       const steps=await ev('document.querySelector(".man-stage").dataset.weather')==='flood'?[1,0,2]:[0,1,2]
       device.manWeather=await ev('document.querySelector(".man-stage").dataset.weather')
-      if(pathKind==='cord')check('麻绳短笺先亮一段绳结',await ev('document.querySelector(".cooperation-scene").dataset.cooperation==="1"&&document.querySelectorAll(".rope-layer .rope-done").length===1'))
-      for(let n=pathKind==='cord'?1:0;n<3;n++){
-        if(hard)await tap('[data-track="'+steps[n]+'"]')
+      for(let n=0;n<3;n++){
+        await tap('[data-track="'+steps[n]+'"]')
         await tap('[data-lead="'+steps[n]+'"]')
         if(n<2)check('协作第 '+(n+1)+' 步改变绳结',await ev('document.querySelector(".cooperation-scene").dataset.cooperation==="'+(n+1)+'"&&document.querySelectorAll(".rope-layer .rope-done").length==='+(n+1)))
         if(n===1)await take('cooperation')
@@ -348,14 +356,17 @@ async function play(mobile,seed,mode) {
       solved.push('贪')
       check('贪不再做接物反应测试',!await exists('.falling')&&!await exists('[data-catch]'))
       check('贪只有完整取舍场景',await ev('(()=>{const img=document.querySelector(".market-art");return !!img&&!document.querySelector(".world-pair")&&img.naturalWidth===1536&&img.naturalHeight===864&&getComputedStyle(img).objectFit==="contain"})()'))
-      const limit=pathKind==='cord'||hard?1:2
       const objects=await ev('Array.from(document.querySelectorAll("[data-object]"),el=>el.dataset.object)')
       for(const id of objects)await tap('[data-object="'+id+'"]')
       check('先听懂每件旧物',await ev('Array.from(document.querySelectorAll("[data-object]")).every(el=>el.dataset.inspected==="true")'))
       await take('tan-puzzle')
-      for(let i=0;i<limit;i++)await tap('[data-object="'+objects[i]+'"]')
-      if(limit===1){await tap('[data-object="'+objects[1]+'"]');check('麻绳短笺限制只带一件',await ev('document.querySelector("[data-object='+objects[1]+']").dataset.chosen==="false"'))}
-      device.bag=limit+' 件 / '+objects.slice(0,limit).join('、')
+      const first=mode==='wind'?objects[0]:objects[1],second=mode==='wind'?objects[1]:objects[0]
+      await tap('[data-object="'+first+'"]')
+      check('只选一件纪念品',await ev('document.querySelectorAll("[data-object][data-chosen=true]").length===1'))
+      await tap('[data-object="'+second+'"]')
+      const selection=await ev('Array.from(document.querySelectorAll("[data-object]"),el=>({id:el.dataset.object,chosen:el.dataset.chosen}))')
+      check('可以改选而不是凑关卡 buff',selection.find(item=>item.id===first)?.chosen==='false'&&selection.find(item=>item.id===second)?.chosen==='true')
+      device.bag='1 件 / '+second
       await tap('[data-confirm]')
     }
     check('顺利解结 '+solved.at(-1),await phase()==='clear')
@@ -367,8 +378,7 @@ async function play(mobile,seed,mode) {
     if(kind==='boss'||kind==='yi')check('终关与疑不强制播放视频',await ev('!document.querySelector(".outcome video")'))
     else await filmPlayed('.outcome')
     await take('outcome-'+kind)
-    check('每结都有完整过场回声',kind==='boss'||await ev('document.querySelector(".knock-reply").textContent.length>10&&!document.querySelector(".knock-reply").textContent.includes("undefined")'))
-    check('山色按实际难度增加而非货币',(await content('.route-sign')).includes(hard?'山色 +2 墨':'山色 +1 墨'))
+    check('每结都有完整过场回声',kind==='boss'||await ev('document.querySelector(".story-copy>p").textContent.length>10&&!document.querySelector(".story-copy>p").textContent.includes("undefined")'))
     pigment+=hard?2:1
     check('本关新增墨量与累计山色',await ev('Number(document.querySelector("[data-pigment]").dataset.pigment)')===pigment&&await ev('document.querySelectorAll(".new-ink").length')===(hard?2:1))
     if(await exists('[data-relic]')){
@@ -377,7 +387,7 @@ async function play(mobile,seed,mode) {
       check('终关步骤不套用场景比例',await ev('!document.querySelector(".boss-instruction")||getComputedStyle(document.querySelector(".boss-instruction")).aspectRatio==="auto"'))
       await tap('[data-flip]');check('收藏翻面',await exists('.folio-card.turned'))
       await tap('[data-story]');await ev('document.querySelector(".story-spread img").decode()')
-      check('原画纪事不套第二层卡框',await ev('document.querySelectorAll(".story-spread mark").length>=1&&document.querySelectorAll(".story-spread mark").length<=2&&document.querySelector(".story-spread img").naturalWidth>0&&!document.querySelector(".story-spread .folio-card")'))
+      check('原画纪事不套第二层卡框',await ev('document.querySelectorAll(".story-spread mark").length<=2&&document.querySelector(".story-spread img").naturalWidth>0&&!document.querySelector(".story-spread .folio-card")'))
       check('纪事页面无横向溢出',await ev('document.querySelector(".cabinet").scrollWidth<=document.querySelector(".cabinet").clientWidth+1'));await take('story-page')
       await tap('[data-story-index]');check('拾得旧物解锁对应纪事',await ev('document.querySelectorAll(".story-node:not(:disabled)").length>=1'));await tap('[data-objects]');await tap('[data-leave]')
     }
@@ -427,7 +437,9 @@ async function play(mobile,seed,mode) {
     check('访客不写本机玩家档',beforeOwner===await ownerStore())
     await tap('[data-break]');await tap('[data-desk=guest]');await tap('[data-desk=yes]')
     for(let i=0;i<100&&!await exists('[data-do=start]');i++)await pause(100)
-    check('交棒从新封面与空册开始',await phase()==='title'&&(await content('[data-cabinet]')).includes('0 / 8'))
+    await tap('[data-settings]');await tap('[data-desk=album]')
+    check('交棒从新封面与空册开始',await phase()==='title'&&(await content('.cab-caption')).includes('行囊还是空的'))
+    await tap('[data-leave]')
   }
   else{
     await tap('[data-break]');await tap('[data-desk=exit]');await tap('[data-desk=yes]')
