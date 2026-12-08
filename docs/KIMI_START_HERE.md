@@ -1,5 +1,7 @@
 # 给 Kimi Code 的接手提示词
 
+**当前入口（2026-12-08）**　以 `docs/PROJECT_SSOT.md` 和 `docs/FUSION.md` 最新一节为准。源码主线为 `develop`；玩家版是 https://biaowww.github.io/konglie-youdu/fusion/ ，同源码测试版为 `?lab=1`。五关、终关和纪事当前统一使用 `app/src/art-reboot/ink-art.ts` 的程序墨笔符号草图；中段旧 CG 已撤下，开场定格漫画与最终重逢演出保留。下方 11 月内容只作历史交接，不再描述当前玩法或资产状态。
+
 **11 月 29 日接手入口**　请取 feature/mountain-pass，先阅读 docs/MOUNTAIN_PASS.md，再读下方 11 月 28 日以前的开发要求和资产路径。新试玩 https://biaowww.github.io/youdu-ink-preview/mountain-pass/?v=60507bc 。源码包《空裂游渡-横屏山径-源码与验收.zip》。请优先评审忿阻路的实际后果，用落瓦巷试跑「引子 → 选择 → 解谜 → 结果」。这两项目前是融合规划。
 
 请接手《空裂：游渡》的融合评审。先从陌生玩家视角完整玩两条路，再选能用的模块在 Kimi 自己的融合分支落地。每轮保留一个独立 playable 和回退入口。

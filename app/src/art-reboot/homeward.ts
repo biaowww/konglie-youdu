@@ -1,6 +1,6 @@
 import {go} from './chapters'
-import {film} from './motion'
 import {sites,type Mountain} from './trail'
+import {inkScene} from './ink-art'
 import {guest} from './desk'
 import {album,relicName,type Relic} from './reliquary'
 
@@ -14,6 +14,7 @@ const shots:Record<Stop,[string,string]>={
   man:['after-man','青苔爬过碑上的名次。石缝里的细绳沾上土黄，这回谁都看得见它从哪里来。'],
   tea:['yin-awakes','亭边又见一片青叶。雨过了，叶尖还替另一边的山挂着一滴水。'],
   eaves:['owner-shadow','门闩上有一圈淡黄的灯光。门里的人终于睡着，爪印还在门外。'],
+  memory:['story-council-v1','几枚墨点围成半圈。每只猫都留下一点自己知道的事。'],
   top:['peak-together','山这边的呼吸和山那边的掌心，终于落在同一张纸上。'],
   boss:['fen-soft','红猫把爪从闩上收回来。门里那位，终于肯自己推门。'],
   start:['door-rhythm','山脚的第一声敲门，还是习惯先替别人回答。']
@@ -31,7 +32,7 @@ export function restore(stops:Mountain['visited'],bonus:number){
   for(const {stop} of stops)colour[stop]=Math.min(5,Math.max(knots,(colour[stop]??0)+1+bonus))
   try{if(!guest)localStorage.setItem(pigmentKey,JSON.stringify(colour))}catch{/* Keep the current journey. */}
 }
-export function fenScene(which:'gate'|'hearth'|'peak',step:number,art:Art){
+export function fenScene(which:'gate'|'hearth'|'peak',step:number){
   const faces={
     gate:[
       ['fen-guard','不许开。','守门的红猫爪下压着一张纸：“我家那个人一听见关门就醒。上山可以，先签个‘一定回来’。”纸上全是它自己的爪印。'],
@@ -46,18 +47,16 @@ export function fenScene(which:'gate'|'hearth'|'peak',step:number,art:Art){
     ]
   }
   const [image,title,text]=faces[which][step]
-  const watch=which==='hearth'?'<div class="watch-response">'+film('fen-watch','再看守闩')+'</div>':
-    which==='gate'&&step===0?'<div class="watch-response">'+film('fen-guard','再看拦门')+'</div>':''
   let acts=go('听红猫说完','listen')
   if(which==='gate')acts=step===2?go('从它让出的路进山','walk'): (step===0?go('试着推开山门','push'):'')+go('收回爪，听一听','listen')
   else if(which==='hearth')acts=go('把它的这句话记住','walk')
   else acts=step===0?go('让它听半玉里的声音','lend')+go('陪它在门边坐一会儿','sit'):go('和它一起推开雾','cross')
-  return '<section class="story-page fen-turn"><div class="fen-frame"><img src="'+art(image)+'" alt="红猫在'+(image==='fen-latch'?'门后守夜':(image==='fen-rage'||image==='fen-guard')?'风口拦路':'风中松开了爪')+'">'+watch+'<b aria-hidden="true">'+((image==='fen-rage'||image==='fen-guard')?'止':image==='fen-soft'?'息':'')+'</b></div><div class="story-copy"><small>红猫　／　'+({gate:'山门',hearth:'门内',peak:'山脊'}[which])+'</small><h1>'+title+'</h1><p>'+text+'</p><div class="turn-acts">'+acts+'</div></div></section>'
+  return '<section class="story-page fen-turn"><div class="fen-frame">'+inkScene('gate',step>0)+'<b aria-hidden="true">'+((image==='fen-rage'||image==='fen-guard')?'止':image==='fen-soft'?'息':'')+'</b></div><div class="story-copy"><small>红猫　／　'+({gate:'山门',hearth:'门内',peak:'山脊'}[which])+'</small><h1>'+title+'</h1><p>'+text+'</p><div class="turn-acts">'+acts+'</div></div></section>'
 }
-export function replay(stops:Mountain['visited'],i:number,final:boolean,art:Art){
+export function replay(stops:Mountain['visited'],i:number,final:boolean){
   const n=stops[i],s=shots[n.stop],layers=n.stop==='top'?5:colour[n.stop]??1
   const next=i+1<stops.length?'<button class="quiet" data-do="forward">下一幕</button>':go(final?'收卷':'回山图','leave-replay')
-  return '<section class="homeward return-film" data-stop="'+n.stop+'" data-repeat="'+i+'"><div class="return-view" style="--colour:'+Math.min(1,.38+layers*.155)+'"><img class="return-grey" src="'+art(s[0])+'" alt=""><img class="return-colour" src="'+art(s[0])+'" alt="'+s[1]+'"></div><div class="return-copy"><h1>'+sites[n.stop].name+'</h1><small>'+ (i+1)+' / '+stops.length+'</small></div><div class="turn-acts"><button class="quiet" data-break>暂停与退出</button>'+next+(final&&i+1<stops.length?'<button class="quiet" data-do="skip-replay">跳至卷尾</button>':'')+'</div></section>'
+  return '<section class="homeward return-film" data-stop="'+n.stop+'" data-repeat="'+i+'"><div class="return-view" style="--colour:'+Math.min(1,.38+layers*.155)+'"><div class="return-symbol" role="img" aria-label="'+s[1]+'">'+inkScene(n.stop,n.stop==='top')+'</div></div><div class="return-copy"><h1>'+sites[n.stop].name+'</h1><small>'+ (i+1)+' / '+stops.length+'</small></div><div class="turn-acts"><button class="quiet" data-break>暂停与退出</button>'+next+(final&&i+1<stops.length?'<button class="quiet" data-do="skip-replay">跳至卷尾</button>':'')+'</div></section>'
 }
 export function colophon(m:Mountain,art:Art,shared:boolean,found:Relic|undefined){
   const echoes:Partial<Record<Stop,string>>={

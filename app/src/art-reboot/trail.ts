@@ -12,6 +12,7 @@ export const sites:Record<string,{name:string,task:string,image:string,marker:st
   man:{name:'量高坪',task:'俯身认路',image:'rank-stones',marker:'site-yi',poison:'慢'},
   tea: {name:'听雨亭',task:'听雨歇脚',image:'site-rest',marker:'site-rest'},
   eaves: {name:'半山回声',task:'听一段旧事',image:'owner-shadow',marker:'site-rest'},
+  memory: {name:'山中异响',task:'看一眼发生了什么',image:'story-council-v1',marker:'site-rest'},
   boss: {name:'守闩终关',task:'听懂红猫的阻拦',image:'fen-latch',marker:'site-chi'},
   top: {name:'山顶交界',task:'回应门后的暗号',image:'peak-apart',marker:'site-chi'},
 }
@@ -19,11 +20,12 @@ const markPaths = {
   trial:'<path d="M8 24c-4-7 2-16 8-14 6 3 4 14-2 16-4 1-5-4-2-8s10-9 13-5c4 5-4 13-7 17"/>',
   hard:'<path d="M5 25 14 9l5 12 5-9 6 14M10 25l4-6"/>',
   tea:'<path d="M5 15q10-4 14-10 3 7 12 10M8 17l19-1M10 17l-1 10m15-10 1 10M6 28l23-1"/>',
+  memory:'<path d="M13 10q4-7 11-3t3 9q-1 4-6 5l-1 5M17 30h4"/>',
   boss:'<path d="M8 12h20v17H8zM12 12V8a4 4 0 0 1 8 0v4M16 17v6"/>',
   top:'<path d="M16 6a11 11 0 1 0 0 22l-3-7 4-5-3-5zm5 1 3 7-4 5 3 6q14-9-2-18Z"/>'
 }
 function mark(n:Node,hard:boolean){
-  const key=n.stop==='eaves'?'tea':n.stop==='top'||n.stop==='tea'||n.stop==='boss'?n.stop:hard?'hard':'trial'
+  const key=n.stop==='eaves'?'tea':n.stop==='top'||n.stop==='tea'||n.stop==='boss'||n.stop==='memory'?n.stop:hard?'hard':'trial'
   return '<svg class="trail-mark" viewBox="0 0 36 36" aria-hidden="true">'+markPaths[key]+'</svg>'
 }
 export function pigmentGauge(total:number,added=0){
@@ -93,6 +95,7 @@ export class Mountain{
   get hard(){return this.current?this.difficulty(this.current):false}
   kind(n:Node){
     if(n.stop==='top')return '交界'
+    if(n.stop==='memory')return '未知'
     if(n.stop==='eaves')return '回声'
     if(n.stop==='boss')return '最终揭示'
     return (this.difficulty(n)?'险关':'普通关')+'·'+sites[n.stop].poison
@@ -113,9 +116,10 @@ export class Mountain{
       const idx=choices.indexOf(n),done=this.visited.includes(n)
       const inside=mark(n,this.difficulty(n))
       const attr='style="--tint:'+('poison' in sites[n.stop]?knots[n.stop as Trial].tint:'#61533c')+';left:'+n.pos[0]+'%;top:'+n.pos[1]+'%"'
-      return idx>=0?'<button '+attr+' class="landmark ready" data-do="route-'+idx+'" aria-label="前往'+sites[n.stop].name+'">'+inside+'</button>':'<div '+attr+' class="landmark '+(done?'done':'distant')+'">'+inside+'</div>'
+      return idx>=0?'<button '+attr+' class="landmark ready stop-'+n.stop+'" data-do="route-'+idx+'" aria-label="前往'+sites[n.stop].name+'">'+inside+'</button>':'<div '+attr+' class="landmark stop-'+n.stop+' '+(done?'done':'distant')+'">'+inside+'</div>'
     }).join('')
     const routeNote=(n:Node)=>{
+      if(n.stop==='memory')return '一件小事 · 不消耗墨色'
       if(n.stop==='eaves')return '听半山旧事'
       if(n.stop==='boss')return '最终揭示 · 山色二墨'
       if(n.stop==='top')return '回应那个人的暗号'
@@ -125,7 +129,6 @@ export class Mountain{
       return effect+next
     }
     const selectedPaths=choices.map((n,i)=>{const road=routeCurve(current,n.pos);return road?'<path class="open-way" data-walk-to="'+i+'" d="'+road+'"/>':''}).join('')
-    const terraces=this.layers.flat().map(n=>'<ellipse class="path-terrace" cx="'+n.pos[0]+'" cy="'+n.pos[1]+'" rx="8" ry="2.8"/>').join('')
-    return '<section class="atlas five-map"><div class="map-paint"><svg class="mountains route-landscape" data-terrain="walkable-paths" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="墨线和落墨平台构成的真实可行山路"><defs><filter id="soft-ink" filterUnits="userSpaceOnUse" x="-25" y="-25" width="150" height="150"><feGaussianBlur stdDeviation="2.2"/></filter></defs>'+paintedGround(this.visited)+'<path class="trail-bed" d="'+roads.join(' ')+'"/>'+terraces+'<path class="future-way" d="'+roads.join(' ')+'"/>'+selectedPaths+'<path class="walked" d="'+route+'"/></svg>'+signs+'<span class="traveller '+(stage?'at-stop':'')+'" style="left:'+current[0]+'%;top:'+current[1]+'%" role="img" aria-label="黑猫在'+(this.visited.length?sites[this.visited.at(-1)!.stop].name:'山脚')+'"><svg viewBox="78 110 166 158" aria-hidden="true"><image href="'+asset('you-icon')+'" width="366" height="512"/></svg></span><span class="map-start">山脚</span>'+pigmentGauge(this.pigment)+'<div class="map-legend"><div class="dot-legend">'+(['trial','hard','tea','boss','top'] as const).map((k,i)=>'<span><svg viewBox="0 0 36 36" aria-hidden="true">'+markPaths[k]+'</svg>'+['解结','险关','回声','终关','山顶'][i]+'</span>').join('')+'</div></div></div><aside class="map-key"><small>行路册　／　'+this.purse()+'</small><h1>往山那边去</h1><p>墨线所到，才是山路。普通一墨，险径二墨。</p><div class="map-count">已解 '+this.knotsCleared+' / 5</div><nav>'+choices.map((n,i)=>'<button data-do="route-'+i+'"><strong>'+('poison' in sites[n.stop]?knots[n.stop as Trial].action:sites[n.stop].task)+'</strong><span>'+sites[n.stop].name+' · '+this.kind(n)+'　'+routeNote(n)+'</span></button>').join('')+'</nav></aside></section>'
+    return '<section class="atlas five-map"><div class="map-paint"><svg class="mountains route-landscape" data-terrain="walkable-paths" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="墨线和落墨平台构成的真实可行山路"><defs><filter id="soft-ink" filterUnits="userSpaceOnUse" x="-25" y="-25" width="150" height="150"><feGaussianBlur stdDeviation="2.2"/></filter></defs>'+paintedGround(this.visited)+'<path class="trail-bed" d="'+roads.join(' ')+'"/><path class="future-way" d="'+roads.join(' ')+'"/>'+selectedPaths+'<path class="walked" d="'+route+'"/></svg>'+signs+'<span class="traveller '+(stage?'at-stop':'')+'" style="left:'+current[0]+'%;top:'+current[1]+'%" role="img" aria-label="黑猫在'+(this.visited.length?sites[this.visited.at(-1)!.stop].name:'山脚')+'"><svg viewBox="78 110 166 158" aria-hidden="true"><image href="'+asset('you-icon')+'" width="366" height="512"/></svg></span><span class="map-start"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 28V13Q18 2 30 13v15M10 28V16Q18 8 26 16v12M4 29h28"/></svg><em>山脚</em></span>'+pigmentGauge(this.pigment)+'<div class="map-legend"><div class="dot-legend">'+(['trial','hard','memory','tea','boss','top'] as const).map((k,i)=>'<span><svg viewBox="0 0 36 36" aria-hidden="true">'+markPaths[k]+'</svg>'+['解结','险关','未知','回声','终关','山顶'][i]+'</span>').join('')+'</div></div></div><aside class="map-key"><small>行路册　／　'+this.purse()+'</small><h1>往山那边去</h1><p>墨线所到，才是山路。普通一墨，险径二墨。</p><div class="map-count">已解 '+this.knotsCleared+' / 5</div><nav>'+choices.map((n,i)=>'<button data-do="route-'+i+'"><strong>'+sites[n.stop].name+'</strong><span>'+this.kind(n)+'　'+routeNote(n)+'</span></button>').join('')+'</nav></aside></section>'
   }
 }

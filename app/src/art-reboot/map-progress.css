@@ -33,17 +33,6 @@
 .cross-leaf .pigment-drift {display:none}
 .outcome .story-art,.outcome video {animation:chapter-wash 1.7s ease-out both}
 @keyframes chapter-wash {from{filter:grayscale(1)}to{filter:grayscale(0)}}
-.shrine-response {
-  position:absolute;right:3%;bottom:4%;width:clamp(115px,28%,250px);
-  aspect-ratio:1.67;background:#c8c1ad;isolation:isolate;z-index:2;
-  border:3px solid #e8e0c9;box-shadow:0 1px 4px #2225;transform:rotate(-2deg);
-}
-.shrine-response .gate-film,.watch-response .gate-film {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.shrine-response .gate-film {filter:grayscale(.85)}
-.watch-response {position:absolute;inset:0}
-.watch-response .gate-film {opacity:0}
-.watch-response .gate-film.playing {opacity:1}
-.shrine-response .replay-wind {right:1px;top:auto;bottom:1px;font-size:12px}
 .homeward.return-film {
   display:block;position:relative;overflow:hidden;isolation:isolate;
   min-height:0;background:#262c28;
@@ -68,4 +57,24 @@
 @media(prefers-reduced-motion:reduce){
   .map-paint[data-walking] .traveller svg,.pigment-marks i.new-ink,.outcome .story-art,.outcome video {animation:none}
 }
-.shrine-response .shrine-still{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(.85)}
+
+.five-map .map-paint{margin:10px 7px;border-inline:1px solid #a89b7c;box-shadow:0 3px 9px #594d3224;background:#ece5d3 url('./grain.png')}
+.five-map .map-paint:before,.five-map .map-paint:after{content:'';position:absolute;z-index:5;left:-5px;right:-5px;height:10px;border:1px solid #9a8d70;border-radius:50%;background:linear-gradient(#d5cbb5,#f1ead8 45%,#c4b79d);box-shadow:0 2px 4px #594d3226;pointer-events:none}
+.five-map .map-paint:before{top:0}.five-map .map-paint:after{bottom:0;transform:rotate(180deg)}
+.five-map .map-paint .trail-bed{stroke-width:2;opacity:.08}
+.five-map .trail-mark{background:none;filter:none}
+.five-map .landmark.ready .trail-mark{animation:node-breathe 1.9s ease-in-out infinite}
+.five-map .landmark.stop-top .trail-mark,.five-map .landmark.stop-boss .trail-mark{width:47px;height:47px}
+.five-map .landmark.stop-memory{color:#6d6045}.five-map .landmark.stop-memory .trail-mark{stroke-width:2}
+.map-start{top:94%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;z-index:3;pointer-events:none}
+.map-start svg{width:46px;height:46px;fill:none;stroke:#374a3d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.map-start em{font-size:11px;font-style:normal;letter-spacing:.12em;background:#ece5d3b8;padding:0 4px}
+@keyframes node-breathe{0%,100%{scale:1;opacity:.76}50%{scale:1.13;opacity:1}}
+@media(prefers-reduced-motion:reduce){.five-map .landmark.ready .trail-mark{animation:none}}
+
+.five-map .map-paint .traveller:not(.at-stop){display:none}
+
+.cross-leaf .clue-cut .ink-composition{height:auto;aspect-ratio:16/9;filter:grayscale(1)}
+
+.five-map .landmark.distant{pointer-events:none}
+.five-map .landmark.ready{z-index:4}

@@ -1,9 +1,19 @@
 # 融合开发与物料记录
 
-试玩：https://biaowww.github.io/konglie-youdu-preview/fusion/
-分场景试听：https://biaowww.github.io/konglie-youdu-preview/fusion/listening.html
+试玩：https://biaowww.github.io/konglie-youdu/fusion/
+测试版：https://biaowww.github.io/konglie-youdu/fusion/?lab=1
+分场景试听：https://biaowww.github.io/konglie-youdu/fusion/listening.html
 
-第二轮游戏源码为 `22e2d4e`，公开静态提交为 `3f49614`；漫画修复源码为 `f16b87a`，Seedance 三轨源码为 `70f4413`。1203 重构工作分支为 `fusion/1203-rebuild`，源码提交 `d88099c`、公开静态提交 `6098ff3`：五关与终关、开局流派、新地图、原画纹饰和独立纪事已接入 playable，并通过最终本地五路线验收。公开发布版本与复验见 `PUBLISHING.md`，逐项技术证据见 `QA.md`。
+## 1208 · Less is more、卷轴路网与双版本验收
+
+- 按主创反馈取消“玩法墨点、叙事具象 CG”的双轨方案。`app/src/art-reboot/ink-art.ts` 以同一套墨笔路径、纸色与轻微粗糙化滤镜构成五关、终关、守门、归途和九件纪事符号；不画具象主人，避免跨图人物与猫形不一致。它们是**程序墨笔符号草图**，不是原画师清稿或 AI 定稿。
+- 开场定格漫画与最终重逢动画保留；中段守门、触像和过关不再自动播放风格不一的旧 CG。终关山顶的“门后的人／黑猫”浮动标注移除。
+- 痴关保留“三横墨线＋墨点”灯形，干扰灯由五盏增至十二盏；疑关改为明确辨认连续湿痕和鞋尖方向，选项不再遮住石头证据。
+- 地图改为中国行路卷轴，彻底删除白色椭圆 `path-terrace`；起点与终点符号更大，可选节点呼吸，未开放节点不接收指针。新增问号事件层，每条完整路线恰有一个轻量收集事件。
+- `node tools/route-research.mjs` 通过 1000／1000 个种子：含山脚共 19 节点、6 条完整路线，五关换序、中央入口、真实分叉、一个未知事件、无孤岛与无 X 交叉均由正式生成器验证。
+- 玩家版不显示答案与设计说明；`?lab=1` 为同源码测试版，固定种子 0，支持五关直跳、回退及“观察—推理—通过条件—本局答案”展开，不维护另一套谜题逻辑。
+- 本轮没有调用 OpenRouter Claude 或图像生成模型，没有新增生成费用，没有启用 AutoDL。现有手册基线为 4090／4090D 24GB；主创截图中的 4090D 与 5090 均无库存，PRO 6000 96GB 对当前小样过剩，因此先不租云 GPU。
+- Godot 地图参考文档中的数据／表现分离、后贴标签、硬规则、脉冲与批量种子经验已整理进主创 Notion 页面，并附《游渡》实际反例和检查清单。
 
 ## 1208 · 墨点界面、真实路径与阶段化时间线
 

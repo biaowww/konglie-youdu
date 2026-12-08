@@ -10,7 +10,7 @@ function generate(seed){
   const route=generateRoute(seed)
   return{...route,nodes:route.layers.flat().map(node=>({
     id:node.id,x:node.pos[0],y:node.pos[1],
-    kind:node.stop==='start'?'start':node.stop==='eaves'?'story':node.stop==='boss'?'boss':node.stop==='top'?'summit':node.event==='memory'?'story':'knot',
+    kind:node.stop==='start'?'start':node.stop==='eaves'||node.stop==='memory'?'story':node.stop==='boss'?'boss':node.stop==='top'?'summit':'knot',
     theme:node.stop,
   }))}
 }
@@ -40,8 +40,9 @@ function validate(graph){
   checks['每个节点都能到达山顶']=graph.nodes.every(node=>reachable(graph,node.id,'summit'))
   const journeys=paths(graph)
   checks['至少四条完整路线']=journeys.length>=4
-  checks['五类主题均出现且顺序可变']=journeys.every(journey=>new Set(journey.slice(1,6).map(id=>nodes.get(id).theme)).size===5)
-  checks['半山回声位于终关之前']=journeys.every(journey=>journey[6]==='mountain-echo'&&journey[7]==='summit-boss'&&journey[8]==='summit')
+  checks['五类主题均出现且顺序可变']=journeys.every(journey=>new Set(journey.map(id=>nodes.get(id)).filter(node=>node.kind==='knot').map(node=>node.theme)).size===5)
+  checks['每条路线恰有一个未知事件']=journeys.every(journey=>journey.filter(id=>nodes.get(id).theme==='memory').length===1)
+  checks['半山回声位于终关之前']=journeys.every(journey=>journey[7]==='mountain-echo'&&journey[8]==='summit-boss'&&journey[9]==='summit')
   checks['不存在孤立岔口']=graph.nodes.every(node=>node.id==='start'||graph.edges.some(([,to])=>to===node.id))
   const columns=new Map(graph.nodes.map(node=>[node.id,node.x]))
   checks['节点只连接同列或相邻列']=graph.edges.every(([from,to])=>from==='start'||Math.abs(columns.get(from)-columns.get(to))<=26)

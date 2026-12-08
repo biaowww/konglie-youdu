@@ -1,0 +1,5925 @@
+{
+  "url": "http://127.0.0.1:7434/art-reboot.html",
+  "devices": [
+    {
+      "mode": "wind",
+      "seed": 0,
+      "width": 1440,
+      "height": 900,
+      "input": "mouse",
+      "checks": [
+        {
+          "label": "顶栏只有两个图标按钮",
+          "pass": true
+        },
+        {
+          "label": "设置打开透明扉页",
+          "pass": true
+        },
+        {
+          "label": "纪事按五个横轴章节排列",
+          "pass": true
+        },
+        {
+          "label": "纪事九幅共用墨笔符号语言",
+          "pass": true
+        },
+        {
+          "label": "同一阶段事件向上叠放",
+          "pass": true
+        },
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "序章封面静音",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开玩前弹窗已关闭",
+          "pass": true
+        },
+        {
+          "label": "开玩后四十八秒 Seedance 主题循环",
+          "pass": true
+        },
+        {
+          "label": "只关音乐",
+          "pass": true
+        },
+        {
+          "label": "打开手记时音乐暂停",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格任一时刻只显示一个画源",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "敲门时不叠静帧或抚猫画面",
+          "pass": true
+        },
+        {
+          "label": "可单独关拟音",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 0",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 1",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 2",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 3",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 4",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 5",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "序章预告五处心结",
+          "pass": true
+        },
+        {
+          "label": "开场不提前揭示角色名与关系",
+          "pass": true
+        },
+        {
+          "label": "守门改用统一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "开局三选一且有得有失",
+          "pass": true
+        },
+        {
+          "label": "开局没有货币或商店",
+          "pass": true
+        },
+        {
+          "label": "开局以观察者而非黑猫本人行动",
+          "pass": true
+        },
+        {
+          "label": "信物决定本程打法",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 0",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "卷轴起点清晰且不叠猫头像",
+          "pass": true
+        },
+        {
+          "label": "路径本身就是卷轴地形",
+          "pass": true
+        },
+        {
+          "label": "中央入口可直接到达",
+          "pass": true
+        },
+        {
+          "label": "可选节点有克制呼吸且终点更大",
+          "pass": true
+        },
+        {
+          "label": "地图音乐音量基准",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 0",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 0",
+          "pass": true
+        },
+        {
+          "label": "首关痴由隐示范",
+          "pass": true
+        },
+        {
+          "label": "关内隐头像使用透明派生图",
+          "pass": true
+        },
+        {
+          "label": "关内常驻隐头像格式正确",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "痴提示只指区域不报字",
+          "pass": true
+        },
+        {
+          "label": "提示不消耗货币",
+          "pass": true
+        },
+        {
+          "label": "痴有十二盏三横线简笔灯",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "卡面使用无框器物页不套纹饰",
+          "pass": true
+        },
+        {
+          "label": "终关步骤不套用场景比例",
+          "pass": true
+        },
+        {
+          "label": "收藏翻面",
+          "pass": true
+        },
+        {
+          "label": "纪事使用统一符号且无人形 CG",
+          "pass": true
+        },
+        {
+          "label": "纪事页面无横向溢出",
+          "pass": true
+        },
+        {
+          "label": "拾得旧物解锁对应纪事",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 1",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "第一层后仍保留岔路",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 1",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 1",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "疑只有完整桥景且游不切换",
+          "pass": true
+        },
+        {
+          "label": "桥石保持墨笔画面比例",
+          "pass": true
+        },
+        {
+          "label": "没有三连消除棋盘",
+          "pass": true
+        },
+        {
+          "label": "证据拼合后才可选石",
+          "pass": true
+        },
+        {
+          "label": "险径还要检查裂隙",
+          "pass": true
+        },
+        {
+          "label": "错误桥石可以退回",
+          "pass": true
+        },
+        {
+          "label": "湿痕与鞋印共同决定过桥",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 疑",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "中段守门不叠旧 CG",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 2",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "未知节点是一段轻量收集叙事",
+          "pass": true
+        },
+        {
+          "label": "未知事件不消耗解谜进度",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 3",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 3",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 3",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "提示指向观察处",
+          "pass": true
+        },
+        {
+          "label": "提示不消耗货币",
+          "pass": true
+        },
+        {
+          "label": "没有独立水位滑块",
+          "pass": true
+        },
+        {
+          "label": "量高坪只有完整墨笔场景",
+          "pass": true
+        },
+        {
+          "label": "不预先公布完整顺序",
+          "pass": true
+        },
+        {
+          "label": "先观察才显示动作",
+          "pass": true
+        },
+        {
+          "label": "顺序矛盾获反馈",
+          "pass": true
+        },
+        {
+          "label": "协作第 1 步改变绳结",
+          "pass": true
+        },
+        {
+          "label": "协作第 2 步改变绳结",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 慢",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 4",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 4",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 4",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "贪不再做接物反应测试",
+          "pass": true
+        },
+        {
+          "label": "贪只有完整取舍场景",
+          "pass": true
+        },
+        {
+          "label": "先听懂每件旧物",
+          "pass": true
+        },
+        {
+          "label": "只选一件纪念品",
+          "pass": true
+        },
+        {
+          "label": "可以改选而不是凑关卡 buff",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 5",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 5",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 5",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "嗔只有一幅完整场景",
+          "pass": true
+        },
+        {
+          "label": "嗔使用同一幅墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "嗔不再出现里长",
+          "pass": true
+        },
+        {
+          "label": "观察后才出现行动选择",
+          "pass": true
+        },
+        {
+          "label": "鼠未脱险不能松爪",
+          "pass": true
+        },
+        {
+          "label": "小鼠实际离开瓦下",
+          "pass": true
+        },
+        {
+          "label": "梁未稳仍不能松爪",
+          "pass": true
+        },
+        {
+          "label": "梁稳鼠安后才放行",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 嗔",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 6",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "半山只留两盏灯的叙事",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 7",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 7",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 7",
+          "pass": true
+        },
+        {
+          "label": "终关只有一扇门且不再套用落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "终关不靠付费降低难度",
+          "pass": true
+        },
+        {
+          "label": "终关只有连续揭示",
+          "pass": true
+        },
+        {
+          "label": "终关提示只指观察方向",
+          "pass": true
+        },
+        {
+          "label": "双扣后由玩家回应",
+          "pass": true
+        },
+        {
+          "label": "第一声后还不能听全回应",
+          "pass": true
+        },
+        {
+          "label": "第二声后允许听回应",
+          "pass": true
+        },
+        {
+          "label": "听清后由玩家选择停手",
+          "pass": true
+        },
+        {
+          "label": "忿亲手抬闩才完成终关",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 忿",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 半山回声",
+          "pass": true
+        },
+        {
+          "label": "重走 守闩终关",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 8",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "山顶前仍不点名",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "最终重逢才揭示游渡关系",
+          "pass": true
+        },
+        {
+          "label": "合玉切换独立终曲",
+          "pass": true
+        },
+        {
+          "label": "合玉音量展开",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "归途只留地点和镜次",
+          "pass": true
+        },
+        {
+          "label": "归途能停步",
+          "pass": true
+        },
+        {
+          "label": "自动归途完整进入卷尾",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "未集齐者一程一张卡",
+          "pass": true
+        },
+        {
+          "label": "卷尾能回封面、再攀或看归途",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "重开重新选择信物且无货币",
+          "pass": true
+        },
+        {
+          "label": "可结束本程并停在静音封面",
+          "pass": true
+        }
+      ],
+      "firstFrame": {
+        "action": "petting",
+        "pet": "block",
+        "door": "none",
+        "video": "none"
+      },
+      "effectState": {
+        "themePaused": false,
+        "themeSrc": "http://127.0.0.1:7434/assets/art-reboot/climb-theme-seedance.flac",
+        "foleyPaused": true,
+        "preference": "on",
+        "ended": false,
+        "time": 1.20962,
+        "hidden": false,
+        "score": "climb",
+        "phase": "comic"
+      },
+      "atlas": {
+        "terrain": "walkable-paths",
+        "paths": 885,
+        "platforms": 0,
+        "unknown": 2,
+        "legends": 6
+      },
+      "layout": "M50 94 Q38.85 88.05 27.7 82.1 M50 94 Q49.8 88.1 49.6 82.2 M50 94 Q61 88.05 72 82.1 M27.7 82.1 Q25.2 76.19999999999999 22.7 70.3 M27.7 82.1 Q35 76.3 42.3 70.5 M49.6 82.2 Q45.95 76.35 42.3 70.5 M49.6 82.2 Q53.2 76.1 56.8 70 M72 82.1 Q64.4 76.05 56.8 70 M72 82.1 Q75.25 75.94999999999999 78.5 69.8 M22.7 70.3 Q28.700000000000003 64.75 34.7 59.2 M42.3 70.5 Q38.5 64.85 34.7 59.2 M56.8 70 Q60.949999999999996 64.55 65.1 59.1 M78.5 69.8 Q71.8 64.45 65.1 59.1 M34.7 59.2 Q32.25 53.45 29.8 47.7 M65.1 59.1 Q66.94999999999999 53.400000000000006 68.8 47.7 M29.8 47.7 Q30.5 42.400000000000006 31.2 37.1 M68.8 47.7 Q69.35 42.150000000000006 69.9 36.6 M31.2 37.1 Q30.4 31.75 29.6 26.4 M69.9 36.6 Q69.80000000000001 31.75 69.7 26.9 M29.6 26.4 Q40.400000000000006 23.799999999999997 51.2 21.2 M69.7 26.9 Q60.45 24.049999999999997 51.2 21.2 M51.2 21.2 Q50.75 17.4 50.3 13.6 M50.3 13.6 Q50.15 10.3 50 7",
+      "arrival-0": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-0": "chi",
+      "mix-0": {
+        "map": 0.33,
+        "puzzle": 0.10435516278555651,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "arrival-1": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-1": "yi",
+      "mix-1": {
+        "map": 0.33,
+        "puzzle": 0.09758481863535318,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "arrival-2": {
+        "phase": "rest",
+        "hidden": false,
+        "dialog": false
+      },
+      "arrival-3": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-3": "man",
+      "mix-3": {
+        "map": 0.33,
+        "puzzle": 0.09624466628702036,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "manWeather": "flood",
+      "arrival-4": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-4": "tan",
+      "mix-4": {
+        "map": 0.33,
+        "puzzle": 0.09680444515697585,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "bag": "1 件 / bell",
+      "arrival-5": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-5": "chen",
+      "mix-5": {
+        "map": 0.33,
+        "puzzle": 0.09488615485544762,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "eavesDifficulty": false,
+      "arrival-6": {
+        "phase": "rest",
+        "hidden": false,
+        "dialog": false
+      },
+      "arrival-7": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-7": "boss",
+      "mix-7": {
+        "map": 0.33,
+        "puzzle": 0.09540161351467595,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "bossScene": {
+        "expected": "boss",
+        "phase": "inner",
+        "symbols": [
+          "boss"
+        ]
+      },
+      "arrival-8": {
+        "phase": "fen",
+        "hidden": false,
+        "dialog": false
+      },
+      "replayEnd": {
+        "phase": "colophon",
+        "hidden": false,
+        "actions": "重看归途回到序章封面"
+      },
+      "colophon": "空裂：游渡卷终 · 今夜有人应门空裂：游渡渡又说“没事”。游习惯性地往床下缩。他改了口：“其实手有点疼。”游趴在他手边，这回不用猜。山下的红猫门外的红猫松了爪。门里，有人给它垫了一块旧衣。再攀会换一条路，信物重新选择，山色重新铺开。已得藏品留在图册。再攀一次→收藏图册　2 / 9重看归途回到序章封面本程拾得 · 守隙猫像空裂：游渡卷终",
+      "colophonPhase": "colophon",
+      "solved": [
+        "痴",
+        "疑",
+        "慢",
+        "贪",
+        "嗔",
+        "忿"
+      ],
+      "itinerary": [
+        "山腰古寺",
+        "回身桥",
+        "山中异响",
+        "量高坪",
+        "松下集",
+        "落瓦巷",
+        "半山回声",
+        "守闩终关",
+        "山顶交界"
+      ],
+      "gainedInk": 8,
+      "cards": 1
+    },
+    {
+      "mode": "wick",
+      "seed": 0,
+      "width": 812,
+      "height": 375,
+      "input": "touch",
+      "checks": [
+        {
+          "label": "顶栏只有两个图标按钮",
+          "pass": true
+        },
+        {
+          "label": "设置打开透明扉页",
+          "pass": true
+        },
+        {
+          "label": "纪事按五个横轴章节排列",
+          "pass": true
+        },
+        {
+          "label": "纪事九幅共用墨笔符号语言",
+          "pass": true
+        },
+        {
+          "label": "同一阶段事件向上叠放",
+          "pass": true
+        },
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "序章封面静音",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开玩前弹窗已关闭",
+          "pass": true
+        },
+        {
+          "label": "开玩后四十八秒 Seedance 主题循环",
+          "pass": true
+        },
+        {
+          "label": "只关音乐",
+          "pass": true
+        },
+        {
+          "label": "打开手记时音乐暂停",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格任一时刻只显示一个画源",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "敲门时不叠静帧或抚猫画面",
+          "pass": true
+        },
+        {
+          "label": "可单独关拟音",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 0",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 1",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 2",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 3",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 4",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 5",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "序章预告五处心结",
+          "pass": true
+        },
+        {
+          "label": "开场不提前揭示角色名与关系",
+          "pass": true
+        },
+        {
+          "label": "守门改用统一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "开局三选一且有得有失",
+          "pass": true
+        },
+        {
+          "label": "开局没有货币或商店",
+          "pass": true
+        },
+        {
+          "label": "开局以观察者而非黑猫本人行动",
+          "pass": true
+        },
+        {
+          "label": "信物决定本程打法",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 0",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "卷轴起点清晰且不叠猫头像",
+          "pass": true
+        },
+        {
+          "label": "路径本身就是卷轴地形",
+          "pass": true
+        },
+        {
+          "label": "中央入口可直接到达",
+          "pass": true
+        },
+        {
+          "label": "可选节点有克制呼吸且终点更大",
+          "pass": true
+        },
+        {
+          "label": "地图音乐音量基准",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 0",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 0",
+          "pass": true
+        },
+        {
+          "label": "首关痴由隐示范",
+          "pass": true
+        },
+        {
+          "label": "关内隐头像使用透明派生图",
+          "pass": true
+        },
+        {
+          "label": "关内常驻隐头像格式正确",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "痴提示只指区域不报字",
+          "pass": true
+        },
+        {
+          "label": "提示不消耗货币",
+          "pass": true
+        },
+        {
+          "label": "痴有十二盏三横线简笔灯",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "卡面使用无框器物页不套纹饰",
+          "pass": true
+        },
+        {
+          "label": "终关步骤不套用场景比例",
+          "pass": true
+        },
+        {
+          "label": "收藏翻面",
+          "pass": true
+        },
+        {
+          "label": "纪事使用统一符号且无人形 CG",
+          "pass": true
+        },
+        {
+          "label": "纪事页面无横向溢出",
+          "pass": true
+        },
+        {
+          "label": "拾得旧物解锁对应纪事",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 1",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "第一层后仍保留岔路",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 1",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 1",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "疑只有完整桥景且游不切换",
+          "pass": true
+        },
+        {
+          "label": "桥石保持墨笔画面比例",
+          "pass": true
+        },
+        {
+          "label": "没有三连消除棋盘",
+          "pass": true
+        },
+        {
+          "label": "证据拼合后才可选石",
+          "pass": true
+        },
+        {
+          "label": "险径还要检查裂隙",
+          "pass": true
+        },
+        {
+          "label": "错误桥石可以退回",
+          "pass": true
+        },
+        {
+          "label": "湿痕与鞋印共同决定过桥",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 疑",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "中段守门不叠旧 CG",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 2",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "未知节点是一段轻量收集叙事",
+          "pass": true
+        },
+        {
+          "label": "未知事件不消耗解谜进度",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 3",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 3",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 3",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "没有独立水位滑块",
+          "pass": true
+        },
+        {
+          "label": "量高坪只有完整墨笔场景",
+          "pass": true
+        },
+        {
+          "label": "不预先公布完整顺序",
+          "pass": true
+        },
+        {
+          "label": "先观察才显示动作",
+          "pass": true
+        },
+        {
+          "label": "顺序矛盾获反馈",
+          "pass": true
+        },
+        {
+          "label": "协作第 1 步改变绳结",
+          "pass": true
+        },
+        {
+          "label": "协作第 2 步改变绳结",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 慢",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 4",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 4",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 4",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "贪不再做接物反应测试",
+          "pass": true
+        },
+        {
+          "label": "贪只有完整取舍场景",
+          "pass": true
+        },
+        {
+          "label": "先听懂每件旧物",
+          "pass": true
+        },
+        {
+          "label": "只选一件纪念品",
+          "pass": true
+        },
+        {
+          "label": "可以改选而不是凑关卡 buff",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 5",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 5",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 5",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "嗔只有一幅完整场景",
+          "pass": true
+        },
+        {
+          "label": "嗔使用同一幅墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "嗔不再出现里长",
+          "pass": true
+        },
+        {
+          "label": "观察后才出现行动选择",
+          "pass": true
+        },
+        {
+          "label": "鼠未脱险不能松爪",
+          "pass": true
+        },
+        {
+          "label": "小鼠实际离开瓦下",
+          "pass": true
+        },
+        {
+          "label": "梁未稳仍不能松爪",
+          "pass": true
+        },
+        {
+          "label": "梁稳鼠安后才放行",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 嗔",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 6",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "半山只留两盏灯的叙事",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 7",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 7",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 7",
+          "pass": true
+        },
+        {
+          "label": "终关只有一扇门且不再套用落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "终关只有连续揭示",
+          "pass": true
+        },
+        {
+          "label": "终关提示只指观察方向",
+          "pass": true
+        },
+        {
+          "label": "双扣后由玩家回应",
+          "pass": true
+        },
+        {
+          "label": "第一声后还不能听全回应",
+          "pass": true
+        },
+        {
+          "label": "第二声后允许听回应",
+          "pass": true
+        },
+        {
+          "label": "听清后由玩家选择停手",
+          "pass": true
+        },
+        {
+          "label": "忿亲手抬闩才完成终关",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 忿",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 半山回声",
+          "pass": true
+        },
+        {
+          "label": "重走 守闩终关",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 8",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "山顶前仍不点名",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "最终重逢才揭示游渡关系",
+          "pass": true
+        },
+        {
+          "label": "合玉切换独立终曲",
+          "pass": true
+        },
+        {
+          "label": "合玉音量展开",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "归途只留地点和镜次",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 半山回声",
+          "pass": true
+        },
+        {
+          "label": "重走 守闩终关",
+          "pass": true
+        },
+        {
+          "label": "重走 山顶交界",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "未集齐者一程一张卡",
+          "pass": true
+        },
+        {
+          "label": "卷尾能回封面、再攀或看归途",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "重开重新选择信物且无货币",
+          "pass": true
+        },
+        {
+          "label": "可结束本程并停在静音封面",
+          "pass": true
+        }
+      ],
+      "firstFrame": {
+        "action": "door",
+        "pet": "none",
+        "door": "block",
+        "video": "block"
+      },
+      "effectState": {
+        "themePaused": false,
+        "themeSrc": "http://127.0.0.1:7434/assets/art-reboot/climb-theme-seedance.flac",
+        "foleyPaused": true,
+        "preference": "on",
+        "ended": false,
+        "time": 1.063502,
+        "hidden": false,
+        "score": "climb",
+        "phase": "comic"
+      },
+      "atlas": {
+        "terrain": "walkable-paths",
+        "paths": 885,
+        "platforms": 0,
+        "unknown": 2,
+        "legends": 6
+      },
+      "layout": "M50 94 Q38.85 88.05 27.7 82.1 M50 94 Q49.8 88.1 49.6 82.2 M50 94 Q61 88.05 72 82.1 M27.7 82.1 Q25.2 76.19999999999999 22.7 70.3 M27.7 82.1 Q35 76.3 42.3 70.5 M49.6 82.2 Q45.95 76.35 42.3 70.5 M49.6 82.2 Q53.2 76.1 56.8 70 M72 82.1 Q64.4 76.05 56.8 70 M72 82.1 Q75.25 75.94999999999999 78.5 69.8 M22.7 70.3 Q28.700000000000003 64.75 34.7 59.2 M42.3 70.5 Q38.5 64.85 34.7 59.2 M56.8 70 Q60.949999999999996 64.55 65.1 59.1 M78.5 69.8 Q71.8 64.45 65.1 59.1 M34.7 59.2 Q32.25 53.45 29.8 47.7 M65.1 59.1 Q66.94999999999999 53.400000000000006 68.8 47.7 M29.8 47.7 Q30.5 42.400000000000006 31.2 37.1 M68.8 47.7 Q69.35 42.150000000000006 69.9 36.6 M31.2 37.1 Q30.4 31.75 29.6 26.4 M69.9 36.6 Q69.80000000000001 31.75 69.7 26.9 M29.6 26.4 Q40.400000000000006 23.799999999999997 51.2 21.2 M69.7 26.9 Q60.45 24.049999999999997 51.2 21.2 M51.2 21.2 Q50.75 17.4 50.3 13.6 M50.3 13.6 Q50.15 10.3 50 7",
+      "arrival-0": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-0": "chi",
+      "mix-0": {
+        "map": 0.33,
+        "puzzle": 0.09246038566073574,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "arrival-1": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-1": "yi",
+      "mix-1": {
+        "map": 0.33,
+        "puzzle": 0.09414552547931898,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "arrival-2": {
+        "phase": "rest",
+        "hidden": false,
+        "dialog": false
+      },
+      "arrival-3": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-3": "man",
+      "mix-3": {
+        "map": 0.33,
+        "puzzle": 0.09862300591837783,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "manWeather": "flood",
+      "arrival-4": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-4": "tan",
+      "mix-4": {
+        "map": 0.33,
+        "puzzle": 0.09846386771355023,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "bag": "1 件 / letter",
+      "arrival-5": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-5": "chen",
+      "mix-5": {
+        "map": 0.33,
+        "puzzle": 0.09589294466768326,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "eavesDifficulty": false,
+      "arrival-6": {
+        "phase": "rest",
+        "hidden": false,
+        "dialog": false
+      },
+      "bossMap": {
+        "rect": {
+          "x": 232,
+          "y": 72.078125,
+          "width": 46,
+          "height": 46
+        },
+        "scrollY": 20,
+        "hit": "<svg class=\"trail-mark\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><path d=\"M8 12h20v17H8zM12 12V8a4 4 0 0 1 8 0v4M16 17v6\"></path></svg>",
+        "viewport": {
+          "width": 812,
+          "height": 375
+        },
+        "choices": "守闩终关最终揭示　最终揭示 · 山色二墨"
+      },
+      "arrival-7": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-7": "boss",
+      "mix-7": {
+        "map": 0.33,
+        "puzzle": 0.09852235677291232,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "bossScene": {
+        "expected": "boss",
+        "phase": "inner",
+        "symbols": [
+          "boss"
+        ]
+      },
+      "arrival-8": {
+        "phase": "fen",
+        "hidden": false,
+        "dialog": false
+      },
+      "colophon": "空裂：游渡卷终 · 今夜有人应门空裂：游渡渡又说“没事”。游习惯性地往床下缩。他改了口：“其实手有点疼。”游趴在他手边，这回不用猜。山下的红猫红猫挪开一只爪。门里的人坐下来，陪它等了一会儿。再攀会换一条路，信物重新选择，山色重新铺开。已得藏品留在图册。再攀一次→收藏图册　3 / 9重看归途回到序章封面本程拾得 · 一截灯芯空裂：游渡卷终",
+      "colophonPhase": "colophon",
+      "solved": [
+        "痴",
+        "疑",
+        "慢",
+        "贪",
+        "嗔",
+        "忿"
+      ],
+      "itinerary": [
+        "山腰古寺",
+        "回身桥",
+        "山中异响",
+        "量高坪",
+        "松下集",
+        "落瓦巷",
+        "半山回声",
+        "守闩终关",
+        "山顶交界"
+      ],
+      "gainedInk": 9,
+      "cards": 1
+    },
+    {
+      "mode": "slip",
+      "seed": 5,
+      "width": 1440,
+      "height": 900,
+      "input": "mouse",
+      "checks": [
+        {
+          "label": "顶栏只有两个图标按钮",
+          "pass": true
+        },
+        {
+          "label": "设置打开透明扉页",
+          "pass": true
+        },
+        {
+          "label": "纪事按五个横轴章节排列",
+          "pass": true
+        },
+        {
+          "label": "纪事九幅共用墨笔符号语言",
+          "pass": true
+        },
+        {
+          "label": "同一阶段事件向上叠放",
+          "pass": true
+        },
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "序章封面静音",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开玩前弹窗已关闭",
+          "pass": true
+        },
+        {
+          "label": "开玩后四十八秒 Seedance 主题循环",
+          "pass": true
+        },
+        {
+          "label": "只关音乐",
+          "pass": true
+        },
+        {
+          "label": "打开手记时音乐暂停",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格任一时刻只显示一个画源",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "敲门时不叠静帧或抚猫画面",
+          "pass": true
+        },
+        {
+          "label": "可单独关拟音",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 0",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 1",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 2",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 3",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 4",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 5",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "序章预告五处心结",
+          "pass": true
+        },
+        {
+          "label": "开场不提前揭示角色名与关系",
+          "pass": true
+        },
+        {
+          "label": "守门改用统一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "开局三选一且有得有失",
+          "pass": true
+        },
+        {
+          "label": "开局没有货币或商店",
+          "pass": true
+        },
+        {
+          "label": "开局以观察者而非黑猫本人行动",
+          "pass": true
+        },
+        {
+          "label": "旧鱼铃只是开局收藏",
+          "pass": true
+        },
+        {
+          "label": "信物决定本程打法",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 0",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "卷轴起点清晰且不叠猫头像",
+          "pass": true
+        },
+        {
+          "label": "路径本身就是卷轴地形",
+          "pass": true
+        },
+        {
+          "label": "中央入口可直接到达",
+          "pass": true
+        },
+        {
+          "label": "可选节点有克制呼吸且终点更大",
+          "pass": true
+        },
+        {
+          "label": "地图音乐音量基准",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 0",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 0",
+          "pass": true
+        },
+        {
+          "label": "非古寺首关不凭空出现隐",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "疑只有完整桥景且游不切换",
+          "pass": true
+        },
+        {
+          "label": "桥石保持墨笔画面比例",
+          "pass": true
+        },
+        {
+          "label": "没有三连消除棋盘",
+          "pass": true
+        },
+        {
+          "label": "证据拼合后才可选石",
+          "pass": true
+        },
+        {
+          "label": "错误桥石可以退回",
+          "pass": true
+        },
+        {
+          "label": "湿痕与鞋印共同决定过桥",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 疑",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "卡面使用无框器物页不套纹饰",
+          "pass": true
+        },
+        {
+          "label": "终关步骤不套用场景比例",
+          "pass": true
+        },
+        {
+          "label": "收藏翻面",
+          "pass": true
+        },
+        {
+          "label": "纪事使用统一符号且无人形 CG",
+          "pass": true
+        },
+        {
+          "label": "纪事页面无横向溢出",
+          "pass": true
+        },
+        {
+          "label": "拾得旧物解锁对应纪事",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 1",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "第一层后仍保留岔路",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 1",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 1",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "贪不再做接物反应测试",
+          "pass": true
+        },
+        {
+          "label": "贪只有完整取舍场景",
+          "pass": true
+        },
+        {
+          "label": "先听懂每件旧物",
+          "pass": true
+        },
+        {
+          "label": "只选一件纪念品",
+          "pass": true
+        },
+        {
+          "label": "可以改选而不是凑关卡 buff",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "中段守门不叠旧 CG",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 2",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "未知节点是一段轻量收集叙事",
+          "pass": true
+        },
+        {
+          "label": "未知事件不消耗解谜进度",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 3",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 3",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 3",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "痴有十二盏三横线简笔灯",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 4",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 4",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 4",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "没有独立水位滑块",
+          "pass": true
+        },
+        {
+          "label": "量高坪只有完整墨笔场景",
+          "pass": true
+        },
+        {
+          "label": "不预先公布完整顺序",
+          "pass": true
+        },
+        {
+          "label": "先观察才显示动作",
+          "pass": true
+        },
+        {
+          "label": "顺序矛盾获反馈",
+          "pass": true
+        },
+        {
+          "label": "协作第 1 步改变绳结",
+          "pass": true
+        },
+        {
+          "label": "协作第 2 步改变绳结",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 慢",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 5",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 5",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 5",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "嗔只有一幅完整场景",
+          "pass": true
+        },
+        {
+          "label": "嗔使用同一幅墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "嗔不再出现里长",
+          "pass": true
+        },
+        {
+          "label": "观察后才出现行动选择",
+          "pass": true
+        },
+        {
+          "label": "鼠未脱险不能松爪",
+          "pass": true
+        },
+        {
+          "label": "小鼠实际离开瓦下",
+          "pass": true
+        },
+        {
+          "label": "梁未稳仍不能松爪",
+          "pass": true
+        },
+        {
+          "label": "梁稳鼠安后才放行",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 嗔",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 6",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "半山只留两盏灯的叙事",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 7",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 7",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 7",
+          "pass": true
+        },
+        {
+          "label": "终关只有一扇门且不再套用落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "终关只有连续揭示",
+          "pass": true
+        },
+        {
+          "label": "无探灯也能自行观察",
+          "pass": true
+        },
+        {
+          "label": "双扣后由玩家回应",
+          "pass": true
+        },
+        {
+          "label": "第一声后还不能听全回应",
+          "pass": true
+        },
+        {
+          "label": "第二声后允许听回应",
+          "pass": true
+        },
+        {
+          "label": "听清后由玩家选择停手",
+          "pass": true
+        },
+        {
+          "label": "忿亲手抬闩才完成终关",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 忿",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 半山回声",
+          "pass": true
+        },
+        {
+          "label": "重走 守闩终关",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 8",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "山顶前仍不点名",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "最终重逢才揭示游渡关系",
+          "pass": true
+        },
+        {
+          "label": "合玉切换独立终曲",
+          "pass": true
+        },
+        {
+          "label": "合玉音量展开",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "归途只留地点和镜次",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 半山回声",
+          "pass": true
+        },
+        {
+          "label": "重走 守闩终关",
+          "pass": true
+        },
+        {
+          "label": "重走 山顶交界",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "未集齐者一程一张卡",
+          "pass": true
+        },
+        {
+          "label": "卷尾能回封面、再攀或看归途",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "重开重新选择信物且无货币",
+          "pass": true
+        },
+        {
+          "label": "可结束本程并停在静音封面",
+          "pass": true
+        }
+      ],
+      "firstFrame": {
+        "action": "petting",
+        "pet": "block",
+        "door": "none",
+        "video": "none"
+      },
+      "effectState": {
+        "themePaused": false,
+        "themeSrc": "http://127.0.0.1:7434/assets/art-reboot/climb-theme-seedance.flac",
+        "foleyPaused": true,
+        "preference": "on",
+        "ended": false,
+        "time": 1.479736,
+        "hidden": false,
+        "score": "climb",
+        "phase": "comic"
+      },
+      "atlas": {
+        "terrain": "walkable-paths",
+        "paths": 798,
+        "platforms": 0,
+        "unknown": 2,
+        "legends": 6
+      },
+      "layout": "M50 94 Q39.25 87.9 28.5 81.8 M50 94 Q50 87.85 50 81.7 M50 94 Q60.45 88.2 70.9 82.4 M28.5 81.8 Q24.75 75.69999999999999 21 69.6 M28.5 81.8 Q35.25 76 42 70.2 M50 81.7 Q46 75.95 42 70.2 M50 81.7 Q53.6 76.05000000000001 57.2 70.4 M70.9 82.4 Q64.05000000000001 76.4 57.2 70.4 M70.9 82.4 Q74.4 76.15 77.9 69.9 M21 69.6 Q28.45 64.05 35.9 58.5 M42 70.2 Q38.95 64.35 35.9 58.5 M57.2 70.4 Q61.7 64.6 66.2 58.8 M77.9 69.9 Q72.05000000000001 64.35 66.2 58.8 M35.9 58.5 Q33.25 53.3 30.6 48.1 M66.2 58.8 Q68.2 53.4 70.2 48 M30.6 48.1 Q30.9 42.5 31.2 36.9 M70.2 48 Q70.1 42.35 70 36.7 M31.2 36.9 Q30.35 32.15 29.5 27.4 M70 36.7 Q69.6 31.8 69.2 26.9 M29.5 27.4 Q40.3 24.049999999999997 51.1 20.7 M69.2 26.9 Q60.150000000000006 23.799999999999997 51.1 20.7 M51.1 20.7 Q51 17.2 50.9 13.7 M50.9 13.7 Q50.45 10.35 50 7",
+      "arrival-0": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-0": "yi",
+      "mix-0": {
+        "map": 0.33,
+        "puzzle": 0.0998995139861929,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "arrival-1": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-1": "tan",
+      "mix-1": {
+        "map": 0.33,
+        "puzzle": 0.09815442379282305,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "bag": "1 件 / wick",
+      "arrival-2": {
+        "phase": "rest",
+        "hidden": false,
+        "dialog": false
+      },
+      "arrival-3": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-3": "chi",
+      "mix-3": {
+        "map": 0.33,
+        "puzzle": 0.09608252322882342,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "arrival-4": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-4": "man",
+      "mix-4": {
+        "map": 0.33,
+        "puzzle": 0.09605088553262142,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "manWeather": "flood",
+      "arrival-5": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-5": "chen",
+      "mix-5": {
+        "map": 0.33,
+        "puzzle": 0.0938137504017504,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "eavesDifficulty": false,
+      "arrival-6": {
+        "phase": "rest",
+        "hidden": false,
+        "dialog": false
+      },
+      "arrival-7": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-7": "boss",
+      "mix-7": {
+        "map": 0.33,
+        "puzzle": 0.09649819693100885,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "bossScene": {
+        "expected": "boss",
+        "phase": "inner",
+        "symbols": [
+          "boss"
+        ]
+      },
+      "arrival-8": {
+        "phase": "fen",
+        "hidden": false,
+        "dialog": false
+      },
+      "colophon": "空裂：游渡卷终 · 今夜有人应门空裂：游渡入夜，渡又折回来查门。往常他走几趟，游就起来几趟。这次他摸摸游的耳尖，把凳子拉到门边，陪它睡着了。山下的红猫门外的红猫松了爪。门里，有人给它垫了一块旧衣。再攀会换一条路，信物重新选择，山色重新铺开。已得藏品留在图册。再攀一次→收藏图册　5 / 9重看归途回到序章封面本程拾得 · 红猫 · 守闩相空裂：游渡卷终",
+      "colophonPhase": "colophon",
+      "solved": [
+        "疑",
+        "贪",
+        "痴",
+        "慢",
+        "嗔",
+        "忿"
+      ],
+      "itinerary": [
+        "回身桥",
+        "松下集",
+        "山中异响",
+        "山腰古寺",
+        "量高坪",
+        "落瓦巷",
+        "半山回声",
+        "守闩终关",
+        "山顶交界"
+      ],
+      "gainedInk": 7,
+      "cards": 1
+    },
+    {
+      "mode": "borrow",
+      "seed": 8,
+      "width": 375,
+      "height": 812,
+      "input": "touch",
+      "checks": [
+        {
+          "label": "顶栏只有两个图标按钮",
+          "pass": true
+        },
+        {
+          "label": "设置打开透明扉页",
+          "pass": true
+        },
+        {
+          "label": "纪事按五个横轴章节排列",
+          "pass": true
+        },
+        {
+          "label": "纪事九幅共用墨笔符号语言",
+          "pass": true
+        },
+        {
+          "label": "同一阶段事件向上叠放",
+          "pass": true
+        },
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "序章封面静音",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "观众拥有空白物志",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开玩前弹窗已关闭",
+          "pass": true
+        },
+        {
+          "label": "开玩后四十八秒 Seedance 主题循环",
+          "pass": true
+        },
+        {
+          "label": "只关音乐",
+          "pass": true
+        },
+        {
+          "label": "打开手记时音乐暂停",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格任一时刻只显示一个画源",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "敲门时不叠静帧或抚猫画面",
+          "pass": true
+        },
+        {
+          "label": "可单独关拟音",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 0",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 1",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 2",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 3",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 4",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 5",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "序章预告五处心结",
+          "pass": true
+        },
+        {
+          "label": "开场不提前揭示角色名与关系",
+          "pass": true
+        },
+        {
+          "label": "守门改用统一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "开局三选一且有得有失",
+          "pass": true
+        },
+        {
+          "label": "开局没有货币或商店",
+          "pass": true
+        },
+        {
+          "label": "开局以观察者而非黑猫本人行动",
+          "pass": true
+        },
+        {
+          "label": "信物决定本程打法",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 0",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "卷轴起点清晰且不叠猫头像",
+          "pass": true
+        },
+        {
+          "label": "路径本身就是卷轴地形",
+          "pass": true
+        },
+        {
+          "label": "中央入口可直接到达",
+          "pass": true
+        },
+        {
+          "label": "可选节点有克制呼吸且终点更大",
+          "pass": true
+        },
+        {
+          "label": "地图音乐音量基准",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 0",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 0",
+          "pass": true
+        },
+        {
+          "label": "非古寺首关不凭空出现隐",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "没有独立水位滑块",
+          "pass": true
+        },
+        {
+          "label": "量高坪只有完整墨笔场景",
+          "pass": true
+        },
+        {
+          "label": "不预先公布完整顺序",
+          "pass": true
+        },
+        {
+          "label": "先观察才显示动作",
+          "pass": true
+        },
+        {
+          "label": "顺序矛盾获反馈",
+          "pass": true
+        },
+        {
+          "label": "协作第 1 步改变绳结",
+          "pass": true
+        },
+        {
+          "label": "协作第 2 步改变绳结",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 慢",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "卡面使用无框器物页不套纹饰",
+          "pass": true
+        },
+        {
+          "label": "终关步骤不套用场景比例",
+          "pass": true
+        },
+        {
+          "label": "收藏翻面",
+          "pass": true
+        },
+        {
+          "label": "纪事使用统一符号且无人形 CG",
+          "pass": true
+        },
+        {
+          "label": "纪事页面无横向溢出",
+          "pass": true
+        },
+        {
+          "label": "拾得旧物解锁对应纪事",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 1",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "第一层后仍保留岔路",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 1",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 1",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "贪不再做接物反应测试",
+          "pass": true
+        },
+        {
+          "label": "贪只有完整取舍场景",
+          "pass": true
+        },
+        {
+          "label": "先听懂每件旧物",
+          "pass": true
+        },
+        {
+          "label": "只选一件纪念品",
+          "pass": true
+        },
+        {
+          "label": "可以改选而不是凑关卡 buff",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "中段守门不叠旧 CG",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 2",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "未知节点是一段轻量收集叙事",
+          "pass": true
+        },
+        {
+          "label": "未知事件不消耗解谜进度",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 3",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 3",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 3",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "疑只有完整桥景且游不切换",
+          "pass": true
+        },
+        {
+          "label": "桥石保持墨笔画面比例",
+          "pass": true
+        },
+        {
+          "label": "没有三连消除棋盘",
+          "pass": true
+        },
+        {
+          "label": "证据拼合后才可选石",
+          "pass": true
+        },
+        {
+          "label": "错误桥石可以退回",
+          "pass": true
+        },
+        {
+          "label": "湿痕与鞋印共同决定过桥",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 疑",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 4",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 4",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 4",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "痴有十二盏三横线简笔灯",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 5",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 5",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 5",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "嗔只有一幅完整场景",
+          "pass": true
+        },
+        {
+          "label": "嗔使用同一幅墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "嗔不再出现里长",
+          "pass": true
+        },
+        {
+          "label": "观察后才出现行动选择",
+          "pass": true
+        },
+        {
+          "label": "鼠未脱险不能松爪",
+          "pass": true
+        },
+        {
+          "label": "小鼠实际离开瓦下",
+          "pass": true
+        },
+        {
+          "label": "梁未稳仍不能松爪",
+          "pass": true
+        },
+        {
+          "label": "梁稳鼠安后才放行",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 嗔",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 6",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "半山只留两盏灯的叙事",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 7",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 7",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 7",
+          "pass": true
+        },
+        {
+          "label": "终关只有一扇门且不再套用落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "终关只有连续揭示",
+          "pass": true
+        },
+        {
+          "label": "无探灯也能自行观察",
+          "pass": true
+        },
+        {
+          "label": "双扣后由玩家回应",
+          "pass": true
+        },
+        {
+          "label": "第一声后还不能听全回应",
+          "pass": true
+        },
+        {
+          "label": "第二声后允许听回应",
+          "pass": true
+        },
+        {
+          "label": "听清后由玩家选择停手",
+          "pass": true
+        },
+        {
+          "label": "忿亲手抬闩才完成终关",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 忿",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 半山回声",
+          "pass": true
+        },
+        {
+          "label": "重走 守闩终关",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 8",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "山顶前仍不点名",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "最终重逢才揭示游渡关系",
+          "pass": true
+        },
+        {
+          "label": "合玉切换独立终曲",
+          "pass": true
+        },
+        {
+          "label": "合玉音量展开",
+          "pass": true
+        },
+        {
+          "label": "静读模式等候点播",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "归途只留地点和镜次",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 半山回声",
+          "pass": true
+        },
+        {
+          "label": "重走 守闩终关",
+          "pass": true
+        },
+        {
+          "label": "重走 山顶交界",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "未集齐者一程一张卡",
+          "pass": true
+        },
+        {
+          "label": "卷尾能回封面、再攀或看归途",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "重开重新选择信物且无货币",
+          "pass": true
+        },
+        {
+          "label": "访客不写本机玩家档",
+          "pass": true
+        },
+        {
+          "label": "交棒从新封面与空册开始",
+          "pass": true
+        }
+      ],
+      "firstFrame": {
+        "action": "door",
+        "pet": "none",
+        "door": "block",
+        "video": "block"
+      },
+      "effectState": {
+        "themePaused": false,
+        "themeSrc": "http://127.0.0.1:7434/assets/art-reboot/climb-theme-seedance.flac",
+        "foleyPaused": true,
+        "preference": "on",
+        "ended": false,
+        "time": 1.07687,
+        "hidden": false,
+        "score": "climb",
+        "phase": "comic"
+      },
+      "atlas": {
+        "terrain": "walkable-paths",
+        "paths": 830,
+        "platforms": 0,
+        "unknown": 2,
+        "legends": 6
+      },
+      "layout": "M50 94 Q39.25 88.05 28.5 82.1 M50 94 Q50.35 88.3 50.7 82.6 M50 94 Q61.1 87.7 72.2 81.4 M28.5 82.1 Q25.15 75.9 21.8 69.7 M28.5 82.1 Q35.15 76.05 41.8 70 M50.7 82.6 Q46.25 76.3 41.8 70 M50.7 82.6 Q54.75 76.15 58.8 69.7 M72.2 81.4 Q65.5 75.55000000000001 58.8 69.7 M72.2 81.4 Q75.6 75.65 79 69.9 M21.8 69.7 Q28.75 64.5 35.7 59.3 M41.8 70 Q38.75 64.65 35.7 59.3 M58.8 69.7 Q61.349999999999994 64.1 63.9 58.5 M79 69.9 Q71.45 64.2 63.9 58.5 M35.7 59.3 Q33.150000000000006 53.849999999999994 30.6 48.4 M63.9 58.5 Q67.5 53.45 71.1 48.4 M30.6 48.4 Q30.65 42.849999999999994 30.7 37.3 M71.1 48.4 Q71.05 42.45 71 36.5 M30.7 37.3 Q29.799999999999997 32 28.9 26.7 M71 36.5 Q70 31.6 69 26.7 M28.9 26.7 Q39.05 23.549999999999997 49.2 20.4 M69 26.7 Q59.1 23.549999999999997 49.2 20.4 M49.2 20.4 Q49.55 17.35 49.9 14.3 M49.9 14.3 Q49.95 10.65 50 7",
+      "arrival-0": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-0": "man",
+      "mix-0": {
+        "map": 0.33,
+        "puzzle": 0.09781983351102666,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "manWeather": "flood",
+      "arrival-1": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-1": "tan",
+      "mix-1": {
+        "map": 0.33,
+        "puzzle": 0.0954522291970104,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "bag": "1 件 / letter",
+      "arrival-2": {
+        "phase": "rest",
+        "hidden": false,
+        "dialog": false
+      },
+      "arrival-3": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-3": "yi",
+      "mix-3": {
+        "map": 0.33,
+        "puzzle": 0.09845141228014453,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "arrival-4": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-4": "chi",
+      "mix-4": {
+        "map": 0.33,
+        "puzzle": 0.1000279272593089,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "arrival-5": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-5": "chen",
+      "mix-5": {
+        "map": 0.33,
+        "puzzle": 0.09470822247920979,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "eavesDifficulty": false,
+      "arrival-6": {
+        "phase": "rest",
+        "hidden": false,
+        "dialog": false
+      },
+      "bossMap": {
+        "rect": {
+          "x": 171.140625,
+          "y": 92.203125,
+          "width": 46,
+          "height": 46
+        },
+        "scrollY": 0,
+        "hit": "<svg class=\"trail-mark\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><path d=\"M8 12h20v17H8zM12 12V8a4 4 0 0 1 8 0v4M16 17v6\"></path></svg>",
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "choices": "守闩终关最终揭示　最终揭示 · 山色二墨"
+      },
+      "arrival-7": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-7": "boss",
+      "mix-7": {
+        "map": 0.33,
+        "puzzle": 0.09855326863242724,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "bossScene": {
+        "expected": "boss",
+        "phase": "inner",
+        "symbols": [
+          "boss"
+        ]
+      },
+      "arrival-8": {
+        "phase": "fen",
+        "hidden": false,
+        "dialog": false
+      },
+      "colophon": "空裂：游渡卷终 · 今夜有人应门空裂：游渡渡换上灯芯才发觉，灯挂得太高，游的碗全在阴影里。他把灯降下一截，让碗边也有了光。山下的红猫门外的红猫松了爪。门里，有人给它垫了一块旧衣。再攀会换一条路，信物重新选择，山色重新铺开。本次访客的藏品仍在。再攀一次→收藏图册　2 / 9重看归途回到序章封面本程拾得 · 无名水尺空裂：游渡卷终",
+      "colophonPhase": "colophon",
+      "solved": [
+        "慢",
+        "贪",
+        "疑",
+        "痴",
+        "嗔",
+        "忿"
+      ],
+      "itinerary": [
+        "量高坪",
+        "松下集",
+        "山中异响",
+        "回身桥",
+        "山腰古寺",
+        "落瓦巷",
+        "半山回声",
+        "守闩终关",
+        "山顶交界"
+      ],
+      "gainedInk": 7,
+      "cards": 1
+    },
+    {
+      "mode": "late",
+      "seed": 6,
+      "width": 1440,
+      "height": 900,
+      "input": "mouse",
+      "checks": [
+        {
+          "label": "顶栏只有两个图标按钮",
+          "pass": true
+        },
+        {
+          "label": "设置打开透明扉页",
+          "pass": true
+        },
+        {
+          "label": "纪事按五个横轴章节排列",
+          "pass": true
+        },
+        {
+          "label": "纪事九幅共用墨笔符号语言",
+          "pass": true
+        },
+        {
+          "label": "同一阶段事件向上叠放",
+          "pass": true
+        },
+        {
+          "label": "可停留的中文封面",
+          "pass": true
+        },
+        {
+          "label": "手写字体实际载入",
+          "pass": true
+        },
+        {
+          "label": "序章封面静音",
+          "pass": true
+        },
+        {
+          "label": "手记可查 people",
+          "pass": true
+        },
+        {
+          "label": "手记可查 knots",
+          "pass": true
+        },
+        {
+          "label": "手记可查 world",
+          "pass": true
+        },
+        {
+          "label": "手记可查 walk",
+          "pass": true
+        },
+        {
+          "label": "两件旧物有独立器物正面",
+          "pass": true
+        },
+        {
+          "label": "开玩前弹窗已关闭",
+          "pass": true
+        },
+        {
+          "label": "开玩后四十八秒 Seedance 主题循环",
+          "pass": true
+        },
+        {
+          "label": "只关音乐",
+          "pass": true
+        },
+        {
+          "label": "打开手记时音乐暂停",
+          "pass": true
+        },
+        {
+          "label": "开场六格仅显一格",
+          "pass": true
+        },
+        {
+          "label": "首格任一时刻只显示一个画源",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .reading",
+          "pass": true
+        },
+        {
+          "label": "敲门时不叠静帧或抚猫画面",
+          "pass": true
+        },
+        {
+          "label": "可单独关拟音",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 0",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 1",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 2",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 3",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 4",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "本格拟音已解码 5",
+          "pass": true
+        },
+        {
+          "label": "两段原文在当前画格",
+          "pass": true
+        },
+        {
+          "label": "序章预告五处心结",
+          "pass": true
+        },
+        {
+          "label": "开场不提前揭示角色名与关系",
+          "pass": true
+        },
+        {
+          "label": "守门改用统一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "开局三选一且有得有失",
+          "pass": true
+        },
+        {
+          "label": "开局没有货币或商店",
+          "pass": true
+        },
+        {
+          "label": "开局以观察者而非黑猫本人行动",
+          "pass": true
+        },
+        {
+          "label": "旧鱼铃只是开局收藏",
+          "pass": true
+        },
+        {
+          "label": "信物决定本程打法",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 0",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "卷轴起点清晰且不叠猫头像",
+          "pass": true
+        },
+        {
+          "label": "路径本身就是卷轴地形",
+          "pass": true
+        },
+        {
+          "label": "中央入口可直接到达",
+          "pass": true
+        },
+        {
+          "label": "可选节点有克制呼吸且终点更大",
+          "pass": true
+        },
+        {
+          "label": "地图音乐音量基准",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "可触碰画中的神像",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 0",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 0",
+          "pass": true
+        },
+        {
+          "label": "首关痴由隐示范",
+          "pass": true
+        },
+        {
+          "label": "关内隐头像使用透明派生图",
+          "pass": true
+        },
+        {
+          "label": "关内常驻隐头像格式正确",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "暂退可接回同题",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "痴有十二盏三横线简笔灯",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 痴",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 1",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "第一层后仍保留岔路",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 1",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 1",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "贪不再做接物反应测试",
+          "pass": true
+        },
+        {
+          "label": "贪只有完整取舍场景",
+          "pass": true
+        },
+        {
+          "label": "先听懂每件旧物",
+          "pass": true
+        },
+        {
+          "label": "只选一件纪念品",
+          "pass": true
+        },
+        {
+          "label": "可以改选而不是凑关卡 buff",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 贪",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "忿主人的夜班",
+          "pass": true
+        },
+        {
+          "label": "中段守门不叠旧 CG",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 2",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "未知节点是一段轻量收集叙事",
+          "pass": true
+        },
+        {
+          "label": "未知事件不消耗解谜进度",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 3",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 3",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 3",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "没有独立水位滑块",
+          "pass": true
+        },
+        {
+          "label": "量高坪只有完整墨笔场景",
+          "pass": true
+        },
+        {
+          "label": "不预先公布完整顺序",
+          "pass": true
+        },
+        {
+          "label": "先观察才显示动作",
+          "pass": true
+        },
+        {
+          "label": "顺序矛盾获反馈",
+          "pass": true
+        },
+        {
+          "label": "协作第 1 步改变绳结",
+          "pass": true
+        },
+        {
+          "label": "协作第 2 步改变绳结",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 慢",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 4",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 4",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 4",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "疑只有完整桥景且游不切换",
+          "pass": true
+        },
+        {
+          "label": "桥石保持墨笔画面比例",
+          "pass": true
+        },
+        {
+          "label": "没有三连消除棋盘",
+          "pass": true
+        },
+        {
+          "label": "证据拼合后才可选石",
+          "pass": true
+        },
+        {
+          "label": "错误桥石可以退回",
+          "pass": true
+        },
+        {
+          "label": "湿痕与鞋印共同决定过桥",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 疑",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "卡面使用无框器物页不套纹饰",
+          "pass": true
+        },
+        {
+          "label": "终关步骤不套用场景比例",
+          "pass": true
+        },
+        {
+          "label": "收藏翻面",
+          "pass": true
+        },
+        {
+          "label": "纪事使用统一符号且无人形 CG",
+          "pass": true
+        },
+        {
+          "label": "纪事页面无横向溢出",
+          "pass": true
+        },
+        {
+          "label": "拾得旧物解锁对应纪事",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 5",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 5",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 5",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "嗔只有一幅完整场景",
+          "pass": true
+        },
+        {
+          "label": "嗔使用同一幅墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "嗔不再出现里长",
+          "pass": true
+        },
+        {
+          "label": "观察后才出现行动选择",
+          "pass": true
+        },
+        {
+          "label": "鼠未脱险不能松爪",
+          "pass": true
+        },
+        {
+          "label": "小鼠实际离开瓦下",
+          "pass": true
+        },
+        {
+          "label": "梁未稳仍不能松爪",
+          "pass": true
+        },
+        {
+          "label": "梁稳鼠安后才放行",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 嗔",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 6",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "安全节点不掉藏品",
+          "pass": true
+        },
+        {
+          "label": "半山只留两盏灯的叙事",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 7",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "表里沿用同一墨笔构图",
+          "pass": true
+        },
+        {
+          "label": "未解线索保持灰阶",
+          "pass": true
+        },
+        {
+          "label": "使用解谜专属变奏 7",
+          "pass": true
+        },
+        {
+          "label": "解谜音乐比地图低约十分贝 7",
+          "pass": true
+        },
+        {
+          "label": "终关只有一扇门且不再套用落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "进入对应关卡墨笔绘景",
+          "pass": true
+        },
+        {
+          "label": "探灯只作为通用观察辅助",
+          "pass": true
+        },
+        {
+          "label": "难度与选路预告一致",
+          "pass": true
+        },
+        {
+          "label": "终关只有连续揭示",
+          "pass": true
+        },
+        {
+          "label": "无探灯也能自行观察",
+          "pass": true
+        },
+        {
+          "label": "双扣后由玩家回应",
+          "pass": true
+        },
+        {
+          "label": "第一声后还不能听全回应",
+          "pass": true
+        },
+        {
+          "label": "第二声后允许听回应",
+          "pass": true
+        },
+        {
+          "label": "听清后由玩家选择停手",
+          "pass": true
+        },
+        {
+          "label": "忿亲手抬闩才完成终关",
+          "pass": true
+        },
+        {
+          "label": "顺利解结 忿",
+          "pass": true
+        },
+        {
+          "label": "结算沿用同一符号并改变现场",
+          "pass": true
+        },
+        {
+          "label": "中段结算不强制播放旧 CG",
+          "pass": true
+        },
+        {
+          "label": "每结都有完整过场回声",
+          "pass": true
+        },
+        {
+          "label": "本关新增墨量与累计山色",
+          "pass": true
+        },
+        {
+          "label": "旧物不抢占过关主操作",
+          "pass": true
+        },
+        {
+          "label": "回望场景没有漂移猫影",
+          "pass": true
+        },
+        {
+          "label": "重走 山腰古寺",
+          "pass": true
+        },
+        {
+          "label": "重走 松下集",
+          "pass": true
+        },
+        {
+          "label": "重走 山中异响",
+          "pass": true
+        },
+        {
+          "label": "重走 量高坪",
+          "pass": true
+        },
+        {
+          "label": "重走 回身桥",
+          "pass": true
+        },
+        {
+          "label": "重走 落瓦巷",
+          "pass": true
+        },
+        {
+          "label": "重走 半山回声",
+          "pass": true
+        },
+        {
+          "label": "重走 守闩终关",
+          "pass": true
+        },
+        {
+          "label": "山图完整可读",
+          "pass": true
+        },
+        {
+          "label": "复色按实得墨累加 · 8",
+          "pass": true
+        },
+        {
+          "label": "山色只沿已解谜路线洇开",
+          "pass": true
+        },
+        {
+          "label": "游沿选中道路行走",
+          "pass": true
+        },
+        {
+          "label": "抵达选中路标",
+          "pass": true
+        },
+        {
+          "label": "山顶前仍不点名",
+          "pass": true
+        },
+        {
+          "label": "合玉前出现断口近景",
+          "pass": true
+        },
+        {
+          "label": "最终重逢才揭示游渡关系",
+          "pass": true
+        },
+        {
+          "label": "合玉切换独立终曲",
+          "pass": true
+        },
+        {
+          "label": "合玉音量展开",
+          "pass": true
+        },
+        {
+          "label": "短片实际解码 .peak-film",
+          "pass": true
+        },
+        {
+          "label": "归途只留地点和镜次",
+          "pass": true
+        },
+        {
+          "label": "卷尾停留且点题",
+          "pass": true
+        },
+        {
+          "label": "未集齐者一程一张卡",
+          "pass": true
+        },
+        {
+          "label": "卷尾能回封面、再攀或看归途",
+          "pass": true
+        },
+        {
+          "label": "山路带回了家里的细节",
+          "pass": true
+        },
+        {
+          "label": "重开重新选择信物且无货币",
+          "pass": true
+        },
+        {
+          "label": "可结束本程并停在静音封面",
+          "pass": true
+        }
+      ],
+      "firstFrame": {
+        "action": "petting",
+        "pet": "block",
+        "door": "none",
+        "video": "none"
+      },
+      "effectState": {
+        "themePaused": false,
+        "themeSrc": "http://127.0.0.1:7434/assets/art-reboot/climb-theme-seedance.flac",
+        "foleyPaused": true,
+        "preference": "on",
+        "ended": false,
+        "time": 1.571846,
+        "hidden": false,
+        "score": "climb",
+        "phase": "comic"
+      },
+      "atlas": {
+        "terrain": "walkable-paths",
+        "paths": 802,
+        "platforms": 0,
+        "unknown": 2,
+        "legends": 6
+      },
+      "layout": "M50 94 Q38.85 87.75 27.7 81.5 M50 94 Q50.5 87.8 51 81.6 M50 94 Q61.05 88.25 72.1 82.5 M27.7 81.5 Q24.85 75.95 22 70.4 M27.7 81.5 Q34.8 75.8 41.9 70.1 M51 81.6 Q46.45 75.85 41.9 70.1 M51 81.6 Q54.35 75.69999999999999 57.7 69.8 M72.1 82.5 Q64.9 76.15 57.7 69.8 M72.1 82.5 Q75.19999999999999 76.2 78.3 69.9 M22 70.4 Q28.1 65 34.2 59.6 M41.9 70.1 Q38.05 64.85 34.2 59.6 M57.7 69.8 Q61.550000000000004 64.65 65.4 59.5 M78.3 69.9 Q71.85 64.7 65.4 59.5 M34.2 59.6 Q32 53.900000000000006 29.8 48.2 M65.4 59.5 Q67.95 54 70.5 48.5 M29.8 48.2 Q30 42.45 30.2 36.7 M70.5 48.5 Q70 42.95 69.5 37.4 M30.2 36.7 Q30.549999999999997 32.1 30.9 27.5 M69.5 37.4 Q69.35 31.9 69.2 26.4 M30.9 27.5 Q40.3 24.05 49.7 20.6 M69.2 26.4 Q59.45 23.5 49.7 20.6 M49.7 20.6 Q50.150000000000006 17.05 50.6 13.5 M50.6 13.5 Q50.3 10.25 50 7",
+      "arrival-0": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-0": "chi",
+      "mix-0": {
+        "map": 0.33,
+        "puzzle": 0.09381283918742876,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "arrival-1": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-1": "tan",
+      "mix-1": {
+        "map": 0.33,
+        "puzzle": 0.09434197905342476,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "bag": "1 件 / letter",
+      "arrival-2": {
+        "phase": "rest",
+        "hidden": false,
+        "dialog": false
+      },
+      "arrival-3": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-3": "man",
+      "mix-3": {
+        "map": 0.33,
+        "puzzle": 0.09506262625157982,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "manWeather": "ebb",
+      "arrival-4": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-4": "yi",
+      "mix-4": {
+        "map": 0.33,
+        "puzzle": 0.09545833785106404,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "arrival-5": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-5": "chen",
+      "mix-5": {
+        "map": 0.33,
+        "puzzle": 0.09485377360615398,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "eavesDifficulty": false,
+      "arrival-6": {
+        "phase": "rest",
+        "hidden": false,
+        "dialog": false
+      },
+      "arrival-7": {
+        "phase": "outer",
+        "hidden": false,
+        "dialog": false
+      },
+      "kind-7": "boss",
+      "mix-7": {
+        "map": 0.33,
+        "puzzle": 0.09665094637509489,
+        "paused": false,
+        "score": "puzzle",
+        "src": "http://127.0.0.1:7434/assets/art-reboot/puzzle-theme-seedance.flac"
+      },
+      "bossScene": {
+        "expected": "boss",
+        "phase": "inner",
+        "symbols": [
+          "boss"
+        ]
+      },
+      "arrival-8": {
+        "phase": "fen",
+        "hidden": false,
+        "dialog": false
+      },
+      "colophon": "空裂：游渡卷终 · 今夜有人应门空裂：游渡渡又说“没事”。游习惯性地往床下缩。他改了口：“其实手有点疼。”游趴在他手边，这回不用猜。山下的红猫门外的红猫松了爪。门里，有人给它垫了一块旧衣。再攀会换一条路，信物重新选择，山色重新铺开。已得藏品留在图册。再攀一次→收藏图册　6 / 9重看归途回到序章封面本程拾得 · 拓下的鞋纹空裂：游渡卷终",
+      "colophonPhase": "colophon",
+      "solved": [
+        "痴",
+        "贪",
+        "慢",
+        "疑",
+        "嗔",
+        "忿"
+      ],
+      "itinerary": [
+        "山腰古寺",
+        "松下集",
+        "山中异响",
+        "量高坪",
+        "回身桥",
+        "落瓦巷",
+        "半山回声",
+        "守闩终关",
+        "山顶交界"
+      ],
+      "gainedInk": 7,
+      "cards": 1
+    }
+  ],
+  "problems": []
+}

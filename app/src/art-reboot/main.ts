@@ -11,6 +11,7 @@ import './afterimages.css'
 import './dots.css'
 import './journey.css'
 import './chi-lamps.css'
+import './ink-art.css'
 import {teachFirstTrial} from './guidance'
 import {startScore,reuniteScore,suspendScore,resumeScore,stopScore,playCue,sceneScore} from './soundscape'
 import {openDesk} from './desk'
@@ -22,6 +23,8 @@ import { encounter, mini, cleared, rest, summit } from './chapters'
 import { bridge, market } from './puzzles'
 import {bossEncounter,bossCleared,bossMini,bossPuzzle} from './boss'
 import {originChoices} from './origins'
+import {inkScene} from './ink-art'
+import {labMode,labLogic} from './play-mode'
 type Phase = 'comic' | 'title' | 'path' | 'map' | 'outer' | 'guide' | 'inner' | 'clear' | 'rest' | 'summit' | 'fen' | 'replay' | 'colophon'
 const newMountain = () => new Mountain(crypto.getRandomValues(new Uint32Array(1))[0])
 let mountain = newMountain()
@@ -56,16 +59,15 @@ let hintActive = false
 const action = (label: string, key: string) => '<button class="primary" data-do="' + key + '">' + label + '<span aria-hidden="true">→</span></button>'
 const stamp = '<img class="brand-cat" src="'+art('artist-logo')+'" alt="">'
 function header() {
-  return '<header><div class="brand">' + stamp + '<strong>空裂：游渡</strong></div><div class="tools"><button data-settings aria-label="设定" title="设定"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/menu-settings.png" alt=""></button><button data-break aria-label="暂停与退出" title="暂停与退出"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/menu-pause.png" alt=""></button></div></header>'
-}
-function plate(name: string, alt: string, cls = '') {
-  return '<img draggable="false" class="plate ' + cls + '" src="' + art(name) + '" alt="' + alt + '">'
+  const tools='<header><div class="brand">' + stamp + '<strong>空裂：游渡</strong></div><div class="tools"><button data-settings aria-label="设定" title="设定"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/menu-settings.png" alt=""></button><button data-break aria-label="暂停与退出" title="暂停与退出"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/menu-pause.png" alt=""></button></div></header>'
+  if(!labMode)return tools
+  return tools+'<nav class="lab-strip" aria-label="测试版关卡导航"><strong>测试版 · 固定种子 0</strong><button data-lab="back">← 回退</button><button data-lab="map">地图</button>'+(['chi','chen','man','yi','tan'] as Trial[]).map(id=>'<button data-lab="'+id+'">'+({chi:'痴',chen:'嗔',man:'慢',yi:'疑',tan:'贪'}[id])+'</button>').join('')+'</nav>'
 }
 function titlePage() {
   return '<section class="door-cover title-cover"><img src="'+art('home-ink-v1')+'" alt="墨点聚成的黑猫坐在门缝旁"><div class="cover-copy"><h1>空裂：游渡</h1><p>门那边，还有回应。</p>'+action('开始','start')+'</div></section>'
 }
 function inner() {
-  return '<section class="play-layout"><div class="scene inner" id="field" aria-label="探灯字场">' + plate('chi-temple-v1','古寺神龛里的抽象猫神像，神龛前有煤油灯，黑猫在阶下','chi-scene') + '<div class="oil-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
+  return '<section class="play-layout"><div class="scene inner" id="field" aria-label="探灯字场">' + inkScene('chi',false,'plate chi-scene') + '<div class="oil-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
   '<div class="scene-label">山腰古寺　／　提灯寻声</div><div class="progress" aria-label="收回的声音"><span>玉玦</span> <strong id="count">0 / 3</strong></div>' +
   '<div class="glyphs">' + words.map((w,i)=>'<button class="glyph" data-glyph="'+i+'" aria-label="辨认第'+(i+1)+'道灯影" style="left:'+w.x+'%;top:'+w.y+'%">'+w.char+'</button>').join('') +
   '</div><div class="fog"></div><div class="lens"></div><div class="wisp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="echo" aria-live="polite"></div></div>' +
@@ -77,11 +79,11 @@ function render() {
   const views:Record<Phase,()=>string>={
     comic:()=>comicSpread(art), title:titlePage, path:()=>originChoices(art), map:()=>mountain.draw(art),
     outer:()=>mountain.current?.stop==='boss'?bossEncounter(art,false):encounter(active,false,art,mountain.knotsCleared===0),guide:()=>mountain.current?.stop==='boss'?bossEncounter(art,true):encounter(active,true,art,mountain.knotsCleared===0),
-    inner:()=>mountain.current?.stop==='boss'?bossMini(art):active==='chi'?inner():mini(active,art),
-    clear:()=>mountain.visited.at(-1)?.stop==='boss'?bossCleared(art,earned,mountain.pigment):cleared(active,art,reward,earned,mountain.knotsCleared,mountain.pigment), rest:()=>rest(mountain.current?.stop==='tea',art,mountain),
+    inner:()=>mountain.current?.stop==='boss'?bossMini():active==='chi'?inner():mini(active),
+    clear:()=>mountain.visited.at(-1)?.stop==='boss'?bossCleared(earned,mountain.pigment):cleared(active,art,reward,earned,mountain.knotsCleared,mountain.pigment), rest:()=>rest(mountain.current?.stop==='tea'?'tea':mountain.current?.stop==='memory'?'memory':'eaves',art,mountain),
     summit:()=>summit(reunion,art),
-    fen:()=>fenScene(meeting,fenStep,art),
-    replay:()=>replay(mountain.visited,replayStep,finalWalk,art),
+    fen:()=>fenScene(meeting,fenStep),
+    replay:()=>replay(mountain.visited,replayStep,finalWalk),
     colophon:()=>colophon(mountain,art,shared,found)
   }
   const place=phase==='clear'?mountain.visited.at(-1)?.stop:mountain.current?.stop
@@ -90,13 +92,11 @@ function render() {
   game.dataset.place = place?sites[place].name:sites[active].name
   game.dataset.path = mountain.path??''
   sceneScore(phase==='summit'&&reunion===3?'reunion':phase==='inner'?'puzzle':phase==='map'?'map':'story')
-  game.querySelectorAll('.watch-response,.shrine-response').forEach(el=>cueFilm(el,true))
   if(phase==='replay' && (finalWalk||replayStep<mountain.visited.length-1)){
     const pause=document.createElement('button');pause.className='quiet';pause.dataset.do='pause-film'
     pause.textContent=paused?'自动行走':'停步细看';game.querySelector('.turn-acts')!.append(pause)
     if(!paused)replayTimer=window.setTimeout(()=>{if(document.hidden){paused=true;render()}else advance(replayStep===mountain.visited.length-1?'leave-replay':'forward')},finalWalk?3200:5600)
   }
-  if(phase==='clear')cueFilm(game.querySelector('.after-scene')!,true)
   if (phase==='comic') showPanel(frame,furthestFrame,false)
   if(phase==='summit'&&reunion===3)cueFilm(game.querySelector('.peak-film')!,true)
   if (phase==='inner') {
@@ -122,7 +122,29 @@ function render() {
       ;(host??game.querySelector('.guidance')!).append(help)
     }
     if(!mountain.knotsCleared&&active==='chi')teachFirstTrial(game,active)
+    if(labMode&&mountain.current?.stop!=='boss'&&active!=='yi')(host??game.querySelector('.guidance')!).insertAdjacentHTML('beforeend',labLogic(active))
   }
+}
+function beginInner(){
+  phase='inner';collected.clear();hintActive=false
+  const mirror=mountain.random()<.5
+  words=positions.map(w=>({...w,x:mirror?100-w.x:w.x,y:w.y+Math.round(mountain.random()*6)-3}))
+  focus={x:words[0].x,y:words[0].y}
+}
+function jumpLab(key:string){
+  if(key==='back'){
+    mountain.current=null
+    mountain.visited.pop()
+    phase='map';render();return
+  }
+  mountain=new Mountain(0);mountain.path='flame'
+  if(key==='map'){phase='map';render();return}
+  if(!(['chi','chen','man','yi','tan'] as string[]).includes(key))return
+  const layer=mountain.layers.findIndex(nodes=>nodes.some(node=>node.stop===key))
+  if(layer<0)return
+  for(let i=0;i<layer;i++)mountain.visited.push(mountain.layers[i][0])
+  mountain.current=mountain.layers[layer].find(node=>node.stop===key)!
+  active=key as Trial;beginInner();render()
 }
 function advance(key: string) {
   if(key==='meet'||key==='join'||key.startsWith('path-'))playCue('jade')
@@ -142,7 +164,7 @@ function advance(key: string) {
   if (phase==='map' && key.startsWith('route-')) {
     const node=mountain.choose(Number(key.slice(6)));if(!node)return
     if(node.stop==='top'){reunion=0;meetFen('peak')}
-    else if(node.stop==='tea'||node.stop==='eaves'){phase='rest'}
+    else if(node.stop==='tea'||node.stop==='eaves'||node.stop==='memory'){phase='rest'}
     else if(node.stop==='boss'){active='chen';phase='outer'}
     else {active=node.stop as Trial;phase='outer'}
   }
@@ -164,7 +186,7 @@ function advance(key: string) {
   }
   if(key==='onward'&&phase==='clear'){if(mountain.knotsCleared===2)meetFen('hearth');else phase='map'}
   if(key==='back'&&phase==='clear')startReplay(false)
-  if(phase==='rest'&&key==='rested'){mountain.complete();phase='map'}
+  if(phase==='rest'&&key==='rested'){if(mountain.current?.stop==='memory')registerKeepsake('council');mountain.complete();phase='map'}
   if(phase==='replay'){
     if(key==='pause-film')paused=!paused
     if(key==='forward')replayStep=Math.min(replayStep+1,mountain.visited.length-1)
@@ -176,9 +198,7 @@ function advance(key: string) {
     }
   }
   if (key === 'meet') phase = 'guide'
-  if (key === 'enter') { phase = 'inner'; collected.clear(); hintActive = false; const mirror=mountain.random()<.5
-    words=positions.map(w=>({...w,x:mirror?100-w.x:w.x,y:w.y+Math.round(mountain.random()*6)-3}))
-    focus={x:words[0].x,y:words[0].y} }
+  if (key === 'enter') beginInner()
   if(key==='finish'&&phase==='inner'&&mountain.current){
     const resting=mountain.visited.find(n=>n.stop==='tea'||n.stop==='eaves')
     reward=found?undefined:rollRelic(active,resting?.stop,mountain.rewardRandom,mountain.knotsCleared>=4)
@@ -315,6 +335,8 @@ game.addEventListener('click',e=>{
   if(phase==='comic'&&target.closest('.reading .replay-wind'))playFolioSound(frame)
   if(target.closest('[data-settings]')){consult('settings');return}
   if(target.closest('[data-break]')){consult('pause');return}
+  const labButton=target.closest<HTMLElement>('[data-lab]')
+  if(labButton&&labMode){jumpLab(labButton.dataset.lab!);return}
   const item=(e.target as Element).closest<HTMLElement>('[data-relic],[data-cabinet]')
   if(item){playCue('turn');openCabinet(item.dataset.relic);return}
   const btn=(e.target as Element).closest<HTMLButtonElement>('[data-do]')
