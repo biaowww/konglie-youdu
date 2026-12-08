@@ -1,0 +1,118 @@
+{
+  "url": "http://127.0.0.1:7434/art-reboot.html",
+  "checks": [
+    {
+      "label": "玩家版没有测试导航",
+      "pass": true
+    },
+    {
+      "label": "测试版有回退、地图、五关直跳和两个新原型",
+      "pass": true
+    },
+    {
+      "label": "测试地图固定种子并可复现",
+      "pass": true
+    },
+    {
+      "label": "纪事实图为五章横轴与具体原画",
+      "pass": true
+    },
+    {
+      "label": "chi 可直接进入谜题",
+      "pass": true
+    },
+    {
+      "label": "chi 显示设计逻辑",
+      "pass": true
+    },
+    {
+      "label": "chi 恢复完整场景素材",
+      "pass": true
+    },
+    {
+      "label": "chi 可回退到同一卷轴",
+      "pass": true
+    },
+    {
+      "label": "chen 可直接进入谜题",
+      "pass": true
+    },
+    {
+      "label": "chen 显示设计逻辑",
+      "pass": true
+    },
+    {
+      "label": "chen 恢复完整场景素材",
+      "pass": true
+    },
+    {
+      "label": "chen 可回退到同一卷轴",
+      "pass": true
+    },
+    {
+      "label": "man 可直接进入谜题",
+      "pass": true
+    },
+    {
+      "label": "man 显示设计逻辑",
+      "pass": true
+    },
+    {
+      "label": "man 恢复完整场景素材",
+      "pass": true
+    },
+    {
+      "label": "man 可回退到同一卷轴",
+      "pass": true
+    },
+    {
+      "label": "yi 可直接进入谜题",
+      "pass": true
+    },
+    {
+      "label": "yi 显示设计逻辑",
+      "pass": true
+    },
+    {
+      "label": "yi 恢复完整场景素材",
+      "pass": true
+    },
+    {
+      "label": "测试版公开本局脚印答案",
+      "pass": true
+    },
+    {
+      "label": "鞋尖方向与按钮不遮证据",
+      "pass": true
+    },
+    {
+      "label": "yi 可回退到同一卷轴",
+      "pass": true
+    },
+    {
+      "label": "tan 可直接进入谜题",
+      "pass": true
+    },
+    {
+      "label": "tan 显示设计逻辑",
+      "pass": true
+    },
+    {
+      "label": "tan 恢复完整场景素材",
+      "pass": true
+    },
+    {
+      "label": "tan 可回退到同一卷轴",
+      "pass": true
+    },
+    {
+      "label": "测试版保留独立原型入口",
+      "pass": true
+    },
+    {
+      "label": "无浏览器或资源错误",
+      "pass": true
+    }
+  ],
+  "problems": []
+}

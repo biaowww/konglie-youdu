@@ -4,6 +4,16 @@
 测试版：https://biaowww.github.io/konglie-youdu/fusion/?lab=1
 分场景试听：https://biaowww.github.io/konglie-youdu/fusion/listening.html
 
+## 1209 · 具体美术回调与双玩法原型
+
+- 上一版整幅程序符号属于过度抽象，已退出运行路径并删除其源码。五关恢复完整场景与可动素材，横向纪事恢复具体 GPT 原画；痴、嗔、慢、贪及触像的已筛选中段动画接回。
+- 红猫统一使用 `story-affidavit-v1.webp` 的水彩长毛形象；火焰、绿色与明显不一致的差分不进入守门、终关和对应纪事。主人仍不露脸。
+- 地图不改合法拓扑，只取消随机坐标扰动、让连线在节点前收笔，并增加手机卷轴高度；视觉图标与点击热区分离，未开放节点不抢触摸。
+- 测试版新增两个独立原型：`casual-lab.ts` 的“贪 · 接与放”使用恒速落物、三格布囊与长按放下；“疑 · 滑开虚影”使用 4×4 整行／整列循环滑动、三枚消除、撤销与重开。二者不替换正式五关，等待主创试玩。
+- 叙事与玩法评审原稿为 `docs/NARRATIVE_REVIEW.md`、`docs/GAMEPLAY_REVIEW.md`，带黄色高亮与批注的 Word 已导出至 `ai-playground`，并在 `release/` 留备份。
+- 独立 Claude 设计评审只调用一次 `anthropic/claude-sonnet-4.6`，未传聊天历史、未读仓库、未开搜索；实际费用 **$0.033516**。输出达到 2000 token 上限，没有再次付费续写；原文与用量在 `release/reviews/`。
+- 本地 ComfyUI 已恢复，新增 `https://offcircle-studios.local:9444`，原 `9443` 服务未受影响。AutoDL RTX 5090／32GB、PyTorch 2.8＋CUDA 12.8 已实际连接验证；程序克隆成功，但最新前端依赖在默认镜像与官方 PyPI 的解析均未完成，云端尚未作为可用生图环境，未下载模型。
+
 ## 1208 · Less is more、卷轴路网与双版本验收
 
 - 按主创反馈取消“玩法墨点、叙事具象 CG”的双轨方案。`app/src/art-reboot/ink-art.ts` 以同一套墨笔路径、纸色与轻微粗糙化滤镜构成五关、终关、守门、归途和九件纪事符号；不画具象主人，避免跨图人物与猫形不一致。它们是**程序墨笔符号草图**，不是原画师清稿或 AI 定稿。

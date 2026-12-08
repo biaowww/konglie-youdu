@@ -46,20 +46,20 @@ try{
   const lab=new URL(base);lab.searchParams.set('lab','1')
   await call('Page.navigate',{url:lab.href})
   for(let i=0;i<50&&!await ev('document.querySelector(".lab-strip [data-lab]")');i++)await pause(100)
-  check('测试版有回退、地图和五关直跳',await ev('document.querySelectorAll(".lab-strip [data-lab]").length===7'))
+  check('测试版有回退、地图、五关直跳和两个新原型',await ev('document.querySelectorAll(".lab-strip [data-lab]").length===9'))
   await tap('[data-lab="map"]')
   const layout=await ev('document.querySelector(".future-way").getAttribute("d")')
   check('测试地图固定种子并可复现',layout===await ev('document.querySelector(".future-way").getAttribute("d")'))
   await shot('1208-lab-map')
   await tap('[data-settings]');await tap('[data-desk="album"]');await tap('[data-timeline]')
-  check('纪事实图为五章横轴',await ev('document.querySelectorAll(".story-chapter-axis").length===5&&document.querySelector(".story-track").scrollWidth>=document.querySelector(".story-track").clientWidth'))
+  check('纪事实图为五章横轴与具体原画',await ev('document.querySelectorAll(".story-chapter-axis").length===5&&document.querySelectorAll(".story-node-art").length===9&&document.querySelector(".story-track").scrollWidth>=document.querySelector(".story-track").clientWidth'))
   await shot('1208-lab-timeline');await tap('[data-leave]');if(await ev('document.querySelector("[data-desk=close]")'))await tap('[data-desk="close"]')
   const trials=['chi','chen','man','yi','tan']
   for(const kind of trials){
     await tap('[data-lab="'+kind+'"]')
     check(kind+' 可直接进入谜题',await ev('document.querySelector("#game").dataset.phase')==='inner')
     check(kind+' 显示设计逻辑',await ev('document.querySelector(".lab-logic").textContent.includes("观察")&&document.querySelector(".lab-logic").textContent.includes("通过")'))
-    check(kind+' 使用统一墨笔场景',await ev('document.querySelector(".trial-portrait [data-ink-scene],#field [data-ink-scene]").dataset.inkScene')===kind)
+    check(kind+' 恢复完整场景素材',await ev('(()=>{const img=document.querySelector(".trial-portrait img,#field img");return img&&img.complete&&img.naturalWidth>0})()'))
     if(kind==='yi'){
       check('测试版公开本局脚印答案',await ev('document.querySelector(".lab-logic").textContent.includes("本局答案")'))
       await tap('[data-inspect="water"]');await tap('[data-inspect="sole"]')
@@ -69,7 +69,7 @@ try{
     await tap('[data-lab="back"]')
     check(kind+' 可回退到同一卷轴',await ev('document.querySelector("#game").dataset.phase')==='map'&&await ev('document.querySelector(".future-way").getAttribute("d")')===layout)
   }
-  check('测试版没有中段旧 CG',!await ev('document.querySelector(".watch-response,.shrine-response,.outcome video")'))
+  check('测试版保留独立原型入口',await ev('document.querySelector("[data-lab=catch-proto]")!==null&&document.querySelector("[data-lab=slide-proto]")!==null'))
   check('无浏览器或资源错误',problems.length===0)
   await send('Target.closeTarget',{targetId})
 }catch(error){problems.push(String(error));process.exitCode=1}

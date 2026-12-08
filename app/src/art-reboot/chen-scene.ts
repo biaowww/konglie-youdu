@@ -1,14 +1,14 @@
 import {clearSign,signTarget} from './guidance'
 import {playCue} from './soundscape'
 import './chen-scene.css'
-import {inkScene} from './ink-art'
 
+type Art=(name:string)=>string
 type Observation='beam'|'paw'|'mouse'
 type Action='stabilize'|'guide'|'release'|'rush'
 type Aid=()=>boolean
 
-export function chenMini(){
-  return '<section class="trial-paper chen-live"><div class="chen-stage trial-portrait">'+inkScene('chen',false,'chen-art')+'</div><div id="mini"></div></section>'
+export function chenMini(art:Art){
+  return '<section class="trial-paper chen-live"><div class="chen-stage trial-portrait"><img class="chen-art" draggable="false" src="'+art('chen-scene-v1')+'" alt="黑猫在左侧观察，断梁在左，红猫在右侧撑瓦，小鼠在瓦下，右下有空隙"></div><div id="mini"></div></section>'
 }
 
 export function testimony(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void):Aid{
@@ -19,6 +19,7 @@ export function testimony(host:HTMLElement,random:()=>number,hard:boolean,win:()
   ]
   if(random()<.5)observations.reverse()
   const scene=host.closest('.chen-live')!.querySelector<HTMLElement>('.chen-stage')!
+  const image=scene.querySelector<HTMLImageElement>('.chen-art')!
   const seen=new Set<Observation>()
   let stable=false,safe=false
   host.innerHTML='<div class="puzzle-head"><small>观察 · 落瓦巷</small><h2>先别碰瓦。</h2><p>要穿过去，但别让任何人受伤。先看梁、爪和小鼠，再决定怎么做。</p></div><div class="chen-actions"></div><p class="puzzle-note" aria-live="polite"></p>'
@@ -40,7 +41,8 @@ export function testimony(host:HTMLElement,random:()=>number,hard:boolean,win:()
     host.dataset.mouseSafe=String(safe)
     scene.dataset.stable=String(stable)
     scene.dataset.safe=String(safe)
-    scene.querySelector('.chen-art')!.outerHTML=inkScene('chen',safe,'chen-art')
+    image.src=import.meta.env.BASE_URL+'assets/art-reboot/'+(safe?'chen-mouse-safe-v1':'chen-scene-v1')+'.webp'
+    image.alt=safe?'小鼠已经到右下空地，红猫仍撑瓦，黑猫在观察':'黑猫在左侧观察，断梁在左，红猫在右侧撑瓦，小鼠在瓦下，右下有空隙'
     scene.querySelectorAll<HTMLButtonElement>('[data-observe]').forEach(mark=>mark.classList.toggle('observed',seen.has(mark.dataset.observe as Observation)))
     host.querySelector('.chen-actions')!.innerHTML=seen.size===3?'<button data-action="stabilize" '+(stable?'disabled':'')+'>'+(stable?'梁已稳住':'用半玉稳住断梁')+'</button><button data-action="guide" '+(safe?'disabled':'')+'>'+(safe?'小鼠已脱险':'把光落在右下空隙')+'</button><button data-action="release">让红猫慢慢松爪</button><button class="chen-rush" data-action="rush">直接拨开瓦</button>':''
   }
