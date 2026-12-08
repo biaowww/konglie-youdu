@@ -1,13 +1,12 @@
 import {clearSign,signTarget} from './guidance'
 import {playCue} from './soundscape'
 import './market-scene.css'
+import {inkScene} from './ink-art'
 
 type Keepsake='letter'|'bell'|'wick'
 type Aid=()=>boolean
-type Art=(name:string)=>string
-
-export function tanMini(art:Art){
-  return '<section class="trial-paper market-live"><div class="market-stage trial-portrait"><img class="market-art" draggable="false" src="'+art('tan-market-v1')+'" alt="墨点黑猫观察石台上的家书、旧鱼铃和灯芯"></div><div id="mini"></div></section>'
+export function tanMini(){
+  return '<section class="trial-paper market-live"><div class="market-stage trial-portrait">'+inkScene('tan',false,'market-art')+'</div><div id="mini"></div></section>'
 }
 
 const items:{id:Keepsake,name:string,use:string,story:string}[]=[

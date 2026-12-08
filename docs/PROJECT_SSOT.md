@@ -25,8 +25,8 @@
 
 - 正式 playable：`https://biaowww.github.io/konglie-youdu/fusion/`。
 - 旧 V1 的根链接 `https://biaowww.github.io/konglie-youdu/` 保留，并保存它实际使用的历史静态文件。
-- 两个旧预览仓在新入口五路线验收后只读归档，不继续承担源码职责。`youdu-ink-preview` 的历史另存于主仓 `archive/ink-preview`；旧 `konglie-youdu-preview/fusion/` 跳转至当前 playable。
-- 用户要求删除旧仓。完整历史已备份到 `.worktrees/backups/konglie-youdu-all-refs.bundle`，并通过实际镜像恢复检查。删除操作仍需 GitHub `delete_repo` 权限，不能用普通 `repo` scope 绕过。
+- 两个旧预览仓 `konglie-youdu-preview` 与 `youdu-ink-preview` 已于 2026-12-08 按用户确认删除，不再承担源码或发布职责。`youdu-ink-preview` 的历史另存于主仓 `archive/ink-preview`，旧 `konglie-youdu-preview` 的历史另存于 `archive/konglie-youdu-preview`。
+- 完整历史已备份到 `.worktrees/backups/konglie-youdu-all-refs.bundle`，通过 `git bundle verify` 与实际镜像恢复检查；删除前已取得 GitHub `delete_repo` 权限。
 - 本地遗留 worktree 只作为历史或未提交文件的保存位置，统一收进项目根的 `.worktrees/`，不出现在工作区根目录的并列项目中。
 
 ## 当前叙事约定
@@ -35,4 +35,4 @@
 
 ## 当前美术约定
 
-玩法场景与 GUI 使用 `03 Art/美术风格稿（手绘+ai）/` 的墨点、墨线与留白；叙事 CG 使用较具体的原画、漫画和动画，不把两种画风混在一层。黑猫、红猫使用同一组角色参考，先小样再扩展。地图以真实路径为地形，不画与实际通路冲突的复杂山峰。道具分为通用观察辅助、随身收藏与路线信息，不要求先学会关卡。卡牌使用无框纸本器物页，不再套原画纹饰。时间线按阶段与角色组织，每个阶段允许多个事件。
+玩法、纪事与 GUI 统一采用墨点、墨线与留白，以物件和关系传达事件，避免具象主人与跨图角色不一致。开场定格漫画与最终重逢演出可以保留具体原画；中段不统一的 CG 不自动播放。地图以真实路径为地形，不画与实际通路冲突的复杂山峰，也不使用白色节点底盘。道具分为通用观察辅助、随身收藏与路线信息，不要求先学会关卡。卡牌使用无框纸本器物页，不再套原画纹饰。纪事使用从左到右的章节横轴，同一阶段的多个事件在时间节点上方叠放。

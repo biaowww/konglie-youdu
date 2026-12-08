@@ -1,10 +1,10 @@
 import type {Trial} from './trail'
 
-export type RouteStop=Trial|'tea'|'eaves'|'boss'|'top'|'start'
+export type RouteStop=Trial|'tea'|'eaves'|'memory'|'boss'|'top'|'start'
 export type Point=[number,number]
-export type RouteNode={id:string,stop:RouteStop,pos:Point,hard:boolean,theme?:Trial,event?:'memory',earned?:number}
+export type RouteNode={id:string,stop:RouteStop,pos:Point,hard:boolean,theme?:Trial,earned?:number}
 export type RouteEdge=[string,string]
-export const start:Point=[50,96]
+export const start:Point=[50,94]
 export const trialLabels:Record<Trial,string>={chi:'痴',chen:'嗔',man:'慢',yi:'疑',tan:'贪'}
 export function seeded(seed:number){
   return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
@@ -13,27 +13,31 @@ export function generateRoute(seed:number){
   const random=seeded(seed)
   const themes:Trial[]=['chi','chen','man','yi','tan']
   for(let i=themes.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[themes[i],themes[j]]=[themes[j],themes[i]]}
-  const specs=[
-    {id:'foothill',xs:[28,50,72],y:83},
-    {id:'switchback',xs:[22,42,58,78],y:71},
-    {id:'hollow',xs:[30,70],y:59},
-    {id:'saddle',xs:[30,70],y:47},
-    {id:'ridge',xs:[30,70],y:35},
+  const specs:{id:string,xs:number[],y:number,stop?:RouteStop}[]=[
+    {id:'foothill',xs:[28,50,72],y:82},
+    {id:'switchback',xs:[22,42,58,78],y:70},
+    {id:'whisper',xs:[35,65],y:59,stop:'memory'},
+    {id:'hollow',xs:[30,70],y:48},
+    {id:'saddle',xs:[30,70],y:37},
+    {id:'ridge',xs:[30,70],y:27},
   ]
-  const tiers:RouteNode[][]=specs.map((spec,tier)=>spec.xs.map((x,index)=>({
-    id:spec.id+'-'+index,
-    stop:themes[tier],
-    pos:[x,spec.y] as Point,
-    hard:index===1,
-    theme:themes[tier],
-    ...(tier===1&&index===1&&spec.xs.length===3?{event:'memory' as const}:{}),
-  })))
+  let trial=0
+  const tiers:RouteNode[][]=specs.map(spec=>{
+    const stop=spec.stop??themes[trial++]
+    return spec.xs.map((x,index)=>({
+      id:spec.id+'-'+index,
+      stop,
+      pos:[x,spec.y] as Point,
+      hard:stop!=='memory'&&index===1,
+      ...(!spec.stop?{theme:stop as Trial}:{})
+    }))
+  })
   const layers:RouteNode[][]=[
     [{id:'start',stop:'start',pos:start,hard:false}],
     ...tiers,
-    [{id:'mountain-echo',stop:'eaves',pos:[50,25],hard:false}],
-    [{id:'summit-boss',stop:'boss',pos:[50,15],hard:true}],
-    [{id:'summit',stop:'top',pos:[50,6],hard:false}],
+    [{id:'mountain-echo',stop:'eaves',pos:[50,21],hard:false}],
+    [{id:'summit-boss',stop:'boss',pos:[50,14],hard:true}],
+    [{id:'summit',stop:'top',pos:[50,7],hard:false}],
   ]
   const edges:RouteEdge[]=[]
   const join=(a:RouteNode,b:RouteNode)=>{

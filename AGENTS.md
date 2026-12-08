@@ -15,7 +15,7 @@
 
 ## 当前项目结构
 
-唯一 SSOT 见 `docs/PROJECT_SSOT.md`。本地只以 `konglie-youdu/` 为项目根；GitHub 只以 `biaowww/konglie-youdu` 为源码仓。`develop` 为集成主线，`preview` 为静态发布产物分支，旧目录与旧仓只保留历史，不再各自开发。
+唯一 SSOT 见 `docs/PROJECT_SSOT.md`。本地只以 `konglie-youdu/` 为项目根；GitHub 只以 `biaowww/konglie-youdu` 为源码仓。`develop` 为集成主线，`preview` 为静态发布产物分支。旧目录只保留历史；两个旧预览仓已在完整备份后删除，不再各自开发。
 
 ## 必须遵守
 

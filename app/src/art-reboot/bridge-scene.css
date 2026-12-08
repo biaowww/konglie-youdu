@@ -2,10 +2,10 @@
 .bridge-live .bridge-stage{position:relative;min-height:0;height:auto;aspect-ratio:16/9;overflow:hidden;background:#e8e5da}
 .bridge-live .bridge-stage>.bridge-art{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;filter:none}
 .bridge-stones{position:absolute;inset:0;pointer-events:none}
-.bridge-stones button{position:absolute;z-index:3;min-width:68px;min-height:46px;padding:6px 8px;border:1px dashed #826e4e;background:#eee5cfdf;color:#4c4f3b;font:inherit;font-size:13px;transform:translateX(-50%) rotate(-2deg);pointer-events:auto}
+.bridge-stones button{position:absolute;z-index:3;min-width:68px;min-height:46px;padding:6px 8px;border:0;border-bottom:1px solid #826e4e;background:transparent;color:#4c4f3b;font:inherit;font-size:13px;transform:translate(-50%,-50%) rotate(-2deg);pointer-events:auto;text-shadow:0 1px 3px #eee5cf}
 .bridge-stones button:disabled{opacity:0;pointer-events:none}
 .bridge-observations{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.bridge-observations button{min-height:42px;padding:7px 11px;border:0;border-bottom:1px dashed #8d7653;background:#e5dcc4a6;font:inherit;color:#3e4939}
-.bridge-sole{position:absolute;z-index:2;width:24px;height:34px;fill:#64716a;opacity:.75;transform:translateX(-50%) rotate(18deg);pointer-events:none}.bridge-sole.backward{transform:translateX(-50%) rotate(180deg);opacity:.38}.bridge-sole.outward{fill:#6f7f57;opacity:.9}
+.bridge-sole{position:absolute;z-index:2;width:34px;height:46px;fill:#64716a;opacity:.75;transform:translateX(-50%) rotate(18deg);transform-origin:center;pointer-events:none}.bridge-sole.backward{transform:translateX(-50%) rotate(180deg);opacity:.5}.bridge-sole.outward{fill:#6f7f57;opacity:.9}
 .bridge-water{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}.bridge-water path{fill:none;stroke:#6e8c88;stroke-width:1.1;stroke-linecap:round;stroke-dasharray:1.7 2.4;vector-effect:non-scaling-stroke}
 .bridge-crack{position:absolute;z-index:2;width:34px;height:34px;border:1px dashed #8d5945;transform:translateX(-50%) rotate(20deg);pointer-events:none}.bridge-crack:before,.bridge-crack:after{content:'';position:absolute;left:15px;top:2px;width:1px;height:30px;background:#8d5945}.bridge-crack:after{transform:rotate(45deg)}.bridge-crack:before{transform:rotate(-28deg)}
 .bridge-stage[data-crossed="true"] .bridge-water path{stroke:#6f855e;stroke-dasharray:none;stroke-width:1.6}
