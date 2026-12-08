@@ -1,5 +1,18 @@
 # 公开发布记录
 
+## 1208 · Less is more 卷轴与双版本 playable
+
+**玩家版：https://biaowww.github.io/konglie-youdu/fusion/**
+
+**测试版：https://biaowww.github.io/konglie-youdu/fusion/?lab=1**
+
+- 源码合并提交 `6e2c4d0`，功能提交 `7801c8c`；静态发布分支 `preview` 提交 `62087e7`，Pages 工作流 `48020088332` 成功。
+- 五关、终关、守门、归途和纪事统一为程序墨笔符号草图；开场定格漫画与最终重逢动画保留，中段不一致的旧 CG 已撤下。地图改为无白框卷轴，含问号事件层；测试版提供固定种子、五关直跳、回退与设计逻辑。
+- 线上与本地 `artReboot-Cw9v6H7W.js` SHA-256 均为 `80cfca94340589addda010add45bbbbad40563681ed1fac3d3e7558643adbe13`，`artReboot-AhFN8SRI.css` 均为 `74565da6baf419536588682b20a8a327a5d140d9dcf6986c379e4936b500045e`。
+- 旧 V1 根入口未覆盖，`index-Bu1HPTfZ.js` SHA-256 仍为 `dee40e8f15a0477a91a7e76e5acabbd8820942e72cf5b5a93028e03d6501a0bb`。
+- 公开玩家版五路线全部通过：wind 259、wick 254、slip 257、borrow 251、late 250，`problems: []`；公开测试版 28 项通过。报告为 `1208-less-public-report.json`、`1208-less-public-lab-report.json`。
+- 公开三轨试听十二项与漫画四窗口二十四格通过，报告为 `1208-less-public-listening-report.json`、`1208-less-public-folio-report.json`。
+
 ## 1208 · 墨点界面与真实路径 playable
 
 **https://biaowww.github.io/konglie-youdu/fusion/**

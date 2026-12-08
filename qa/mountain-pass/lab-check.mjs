@@ -5,6 +5,7 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 const output=process.env.QA_OUTPUT??path.dirname(fileURLToPath(import.meta.url))
+fs.mkdirSync(output,{recursive:true})
 const base=process.env.GAME_URL??'http://127.0.0.1:7434/art-reboot.html'
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'youdu-lab-'))
 const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--remote-debugging-pipe','--no-first-run','--disable-extensions','--disable-gpu','--mute-audio','--user-data-dir='+temp,'about:blank'],{stdio:['ignore','ignore','ignore','pipe','pipe']})

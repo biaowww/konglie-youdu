@@ -8,6 +8,7 @@
 - 疑关以连续湿痕和不对称鞋尖为证据，按钮移至桥石下方。玩家版不显示设计说明；`?lab=1` 固定种子，可直跳五关、回退并展开观察、推理、通过条件和本局答案。
 - 本地完整五路线全部通过：wind 259、wick 254、slip 257、borrow 251、late 250，`problems: []`。报告为 `1208-less-report.json`；测试版 28 项通过，报告为 `1208-lab-report.json`。
 - 实图为 `1208-scroll-map.jpg`、`1208-horizontal-timeline.jpg`、`1208-yi-evidence.jpg`。构建、lint、路网与验收脚本语法检查通过。
+- 公开玩家版以相同数量完成五路线，公开测试版同样通过 28 项，`problems: []`。公开报告为 `1208-less-public-report.json`、`1208-less-public-lab-report.json`；公开三轨十二项与漫画四窗口二十四格也通过。
 - 本轮无 OpenRouter 或图像生成费用，未启用 AutoDL。程序符号是统一方向的可玩草图，不冒充原画师清稿；风格、笔触与抽象程度仍需主创审核。
 
 ## 1208 · 墨点界面、真实路径与通用道具
