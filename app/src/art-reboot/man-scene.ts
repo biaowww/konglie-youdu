@@ -2,20 +2,20 @@ import {clearSign,signTarget} from './guidance'
 import {playCue} from './soundscape'
 import './cooperation.css'
 import './man-scene.css'
-import {inkScene} from './ink-art'
 
+type Art=(name:string)=>string
 type Aid=()=>boolean
 
-export function manMini(){
-  return '<section class="trial-paper man-live"><div class="man-stage trial-portrait">'+inkScene('man',false,'man-art')+'</div><div id="mini"></div></section>'
+export function manMini(art:Art){
+  return '<section class="trial-paper man-live"><div class="man-stage trial-portrait"><img class="man-art" draggable="false" src="'+art('man-cooperation-v1')+'" alt="柳枝与绳结在左，小鼠在窄洞，黑猫在水边，红猫在右侧托石"></div><div id="mini"></div></section>'
 }
 
 export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void):Aid{
   const flood=random()<.5
   const tracks=[
-    {actor:'小鼠',object:flood?'水洞':'窄洞',action:'衔绳',why:flood?'洞里有水。先把绳圈放进水里，小鼠才能衔住带过去。':'只有小鼠能穿过窄洞，把露在外面的绳头衔回来。',path:'M500 235 Q420 230 330 210'},
-    {actor:'黑猫',object:flood?'柳梢':'绳结',action:flood?'放绳':'系绳',why:flood?'绳圈还挂在柳梢。黑猫先把它拨进水里，小鼠才有绳可衔。':'绳头已经到黑猫爪边。黑猫把它系到柳枝上，红猫才能借绳托石。',path:'M148 141 Q240 180 330 210'},
-    {actor:'红猫',object:'石板',action:'托石',why:'石板很重。先让绳固定，红猫再用肩托住，大家才能从低处通过。',path:'M500 235 Q550 250 580 215'}
+    {actor:'小鼠',object:flood?'水洞':'窄洞',action:'衔绳',why:flood?'洞里有水。先把绳圈放进水里，小鼠才能衔住带过去。':'只有小鼠能穿过窄洞，把露在外面的绳头衔回来。',path:'M454 225 Q385 218 315 200'},
+    {actor:'黑猫',object:flood?'柳梢':'绳结',action:flood?'放绳':'系绳',why:flood?'绳圈还挂在柳梢。黑猫先把它拨进水里，小鼠才有绳可衔。':'绳头已经到黑猫爪边。黑猫把它系到柳枝上，红猫才能借绳托石。',path:'M176 146 Q250 183 315 200'},
+    {actor:'红猫',object:'石板',action:'托石',why:'石板很重。先让绳固定，红猫再用肩托住，大家才能从低处通过。',path:'M454 225 Q555 250 646 208'}
   ]
   const steps=flood?[1,0,2]:[0,1,2]
   const order=random()<.5?[2,0,1]:[1,2,0]
@@ -30,14 +30,14 @@ export function perspective(host:HTMLElement,random:()=>number,hard:boolean,win:
   scene.dataset.inspected=''
   const ropes=document.createElementNS('http://www.w3.org/2000/svg','svg')
   ropes.setAttribute('class','rope-layer')
-  ropes.setAttribute('viewBox','0 0 640 360')
+  ropes.setAttribute('viewBox','0 0 887 295')
   ropes.setAttribute('preserveAspectRatio','none')
   ropes.setAttribute('aria-hidden','true')
   scene.append(ropes)
   function draw(){
     scene.dataset.cooperation=String(placed)
     scene.dataset.inspected=[...seen].join(',')
-    ropes.innerHTML=steps.slice(0,placed).map(i=>'<path class="rope-done" d="'+tracks[i].path+'"/>').join('')+(placed>=2&&!flood?'<circle class="rope-knot" cx="148" cy="141" r="12"/>':'')+(placed>=2&&flood?'<circle class="rope-knot" cx="580" cy="215" r="12"/>':'')+(placed>=3&&!flood?'<circle class="rope-knot" cx="580" cy="215" r="10"/>':'')
+    ropes.innerHTML=steps.slice(0,placed).map(i=>'<path class="rope-done" d="'+tracks[i].path+'"/>').join('')+(placed>=2&&!flood?'<circle class="rope-knot" cx="176" cy="146" r="12"/>':'')+(placed>=2&&flood?'<circle class="rope-knot" cx="646" cy="208" r="12"/>':'')+(placed>=3&&!flood?'<circle class="rope-knot" cx="646" cy="208" r="10"/>':'')
     order.forEach(i=>{
       const button=host.querySelector<HTMLButtonElement>('[data-lead="'+i+'"]')!
       const done=steps.slice(0,placed).includes(i)

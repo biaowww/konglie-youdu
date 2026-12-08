@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:7434/art-reboot.html",
+  "checks": [
+    {
+      "label": "接物原型打开且有六件物件",
+      "pass": true
+    },
+    {
+      "label": "拖布囊能真实接到第一件旧物",
+      "pass": true
+    },
+    {
+      "label": "长按能放下且不会要求复杂背包",
+      "pass": true
+    },
+    {
+      "label": "滑动原型为四乘四墨块",
+      "pass": true
+    },
+    {
+      "label": "整行拖动产生真实一步",
+      "pass": true
+    },
+    {
+      "label": "撤销恢复棋盘和步数",
+      "pass": true
+    },
+    {
+      "label": "十八步内可完成六枚目标并自动接路",
+      "pass": true
+    },
+    {
+      "label": "原型无浏览器或资源错误",
+      "pass": true
+    }
+  ],
+  "problems": []
+}

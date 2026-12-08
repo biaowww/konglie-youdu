@@ -4,6 +4,8 @@
 
 可编辑 Word 评审稿位于 `02 GDD/协作修订/游渡-下一轮设计评审提案.docx`：保留原有 8 条提案批注与主创 `e29187` 的 7 条意见，另以新批注回复，不覆盖原文。回复脚本为 `tools/reply_design_review.py`，导出脚本为 `tools/export_design_review.py`。
 
+1209 叙事与玩法专项评审另见 `NARRATIVE_REVIEW.md`、`GAMEPLAY_REVIEW.md`；对应 Word 已在 `ai-playground` 导出，便于直接添加主创批注。
+
 ## 1208 · 路径、通用道具、时间线与两种画风
 
 - 地图不再以复杂山形图片解释路线。墨线表示实际可走的边，落墨平台表示节点；中央入口真实存在，只连接同列或相邻列，禁止断路、孤岛和 X 交叉。1000 个种子以同一 `route-model.ts` 校验。

@@ -2,7 +2,6 @@ import './relic-mount.css'
 import './timeline.css'
 import {playCue} from './soundscape'
 import {guest} from './desk'
-import {storyMark} from './ink-art'
 const relics = {
   affidavit:{name:'平安底联',type:'街坊留档',place:'落瓦巷',hint:'验清落瓦的前因',inscription:'查无啮痕，仍有余温。',story:'底联比正本少一行。油灯一照，压痕里还有四个小字：“承蒙它挡。”第二天巷里的瓦匠牵来一架梯子。'},
   tide:{name:'无名水尺',type:'山坪石拓',place:'量高坪',hint:'在低处找到过路次序',inscription:'水来时，大家一样高。',story:'第一道刻痕齐过红猫的肩，最底下的一道只及鼠耳。最早知道水涨的，总是洞里的小住户。'},
@@ -23,7 +22,7 @@ const stories:Record<Relic,Story>={
   chi:{phase:'02 · 回避',actor:'黑猫',chapter:'事件一',title:'他总说没事',image:'story-chi-v1.webp',body:'那个人修灯时烫到了手，仍说<mark>没事</mark>。黑猫记住了这句没有说出口的疼。'},
   tan:{phase:'02 · 回避',actor:'黑猫',chapter:'事件二',title:'只带一只铃',image:'story-tan-v1.webp',body:'搬家时，那个人把旧物塞进箱子，黑猫也把铃叼进窝。后来他清空一只抽屉，说<mark>想念不必装满</mark>。黑猫把修过的旧铃放进去，只响一声。'},
   affidavit:{phase:'03 · 守门',actor:'红猫',chapter:'事件一',title:'红猫自己闩上了门',image:'story-affidavit-v1.webp',body:'主人一遍遍摸门闩。红猫想起他曾说“别再走了”，便自己把门扣死。它以为，<mark>闩住就是保护</mark>。'},
-  fen:{phase:'03 · 守门',actor:'红猫',chapter:'事件二',title:'红猫自己松了爪',image:'story-fen-v1.webp',body:'两下轻叩之后，红猫听见主人，也听见门外的黑猫。它主动抬起门闩，让主人自己决定什么时候出门。'},
+  fen:{phase:'03 · 守门',actor:'红猫',chapter:'事件二',title:'红猫自己松了爪',image:'story-affidavit-v1.webp',body:'两下轻叩之后，红猫听见主人，也听见门外的黑猫。它主动抬起门闩，让主人自己决定什么时候出门。'},
   yi:{phase:'04 · 回应',actor:'同行者',chapter:'事件一',title:'先听完，再回答',image:'story-yi-v2.webp',body:'黑猫听见脚步声总想先抬爪。这一次，它先听水声和门后的呼吸，才认出那个人右脚微撇的鞋印。<mark>回应不是抢答</mark>。'},
   tide:{phase:'04 · 回应',actor:'同行者',chapter:'事件二',title:'低处也有路',image:'story-tide-v1.webp',body:'水涨时，洞里的小鼠最先报信。黑猫系绳，红猫托石。没有谁名次更高，只有<mark>彼此叫醒</mark>。'},
   sprig:{phase:'05 · 放手',actor:'守像猫',chapter:'尾声',title:'答案还在路上',image:'story-sprig-v1.webp',body:'守像猫不告诉黑猫该往哪里走。它只提醒：<mark>先听清，再选择回应</mark>。剩下的路，要自己走完。'}
@@ -64,6 +63,7 @@ export const relicName=(id:Relic)=>relics[id].name
 export function rewardSlip(id:Relic){
   return '<button class="reward-slip" data-relic="'+id+'"><img src="'+asset(id)+'" alt=""><span><small>本程拾得 · 已收入收藏</small><b>'+relics[id].name+'</b></span><em>翻看 ↗</em></button>'
 }
+const storyArt=(id:Relic)=>import.meta.env.BASE_URL+'assets/art-reboot/'+stories[id].image
 const phases=[...new Set(timeline.map(id=>stories[id].phase))]
 export function openCabinet(first?:string){
   if(document.querySelector('.cabinet'))return
@@ -79,12 +79,12 @@ export function openCabinet(first?:string){
     if(mode==='stories'){
       const story=storyId?stories[storyId]:undefined
       dialog.innerHTML=heading+(story&&storyId?
-        '<article class="story-spread" data-story="'+storyId+'" data-order="'+timeline.indexOf(storyId)+'"><small>'+story.phase+' · '+story.actor+' · '+story.chapter+'</small><h3>'+story.title+'</h3><div class="story-symbol-large">'+storyMark(storyId,story.title)+'</div><p>'+story.body+'</p><button class="return-index" data-story-index>←　回到纪事时间线</button></article>':
+        '<article class="story-spread" data-story="'+storyId+'" data-order="'+timeline.indexOf(storyId)+'"><small>'+story.phase+' · '+story.actor+' · '+story.chapter+'</small><h3>'+story.title+'</h3><img src="'+storyArt(storyId)+'" alt="'+story.title+'"><p>'+story.body+'</p><button class="return-index" data-story-index>←　回到纪事时间线</button></article>':
         '<div class="timeline-shell"><p>沿墨线向右，拾起山中的小事。</p><div class="story-track" aria-label="从左到右的章节时间线">'+phases.map((phase,chapter)=>{
           const events=timeline.filter(id=>stories[id].phase===phase)
           return '<section class="story-chapter" data-chapter="'+chapter+'"><div class="story-events">'+events.map(id=>{
             const i=timeline.indexOf(id),unlocked=owned.has(id),story=stories[id]
-            return '<button class="story-node '+(unlocked?'unlocked':'locked')+'" data-story="'+id+'" data-order="'+i+'" data-phase="'+story.phase+'" '+(unlocked?'':'disabled')+'>'+storyMark(id,unlocked?story.title:'尚未听见')+'<span class="story-event-copy"><small class="story-phase">'+story.actor+' · '+story.chapter+'</small><b>'+(unlocked?story.title:'尚未听见')+'</b></span></button>'
+            return '<button class="story-node '+(unlocked?'unlocked':'locked')+'" data-story="'+id+'" data-order="'+i+'" data-phase="'+story.phase+'" '+(unlocked?'':'disabled')+'><img class="story-node-art" src="'+storyArt(id)+'" alt=""><span class="story-event-copy"><small class="story-phase">'+story.actor+' · '+story.chapter+'</small><b>'+(unlocked?story.title:'尚未听见')+'</b></span></button>'
           }).join('')+'</div><div class="story-chapter-axis"><i></i><small>0'+(chapter+1)+'</small><h4>'+phase.slice(5)+'</h4></div></section>'
         }).join('')+'</div></div>')
       return

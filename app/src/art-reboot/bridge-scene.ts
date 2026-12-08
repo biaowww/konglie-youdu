@@ -1,14 +1,14 @@
 import {clearSign,signTarget} from './guidance'
 import {playCue} from './soundscape'
 import './bridge-scene.css'
-import {inkScene} from './ink-art'
 import {labLogic} from './play-mode'
 
 type Observation='water'|'sole'|'wear'
 type Aid=()=>boolean
 
-export function yiMini(){
-  return '<section class="trial-paper bridge-live"><div class="bridge-stage trial-portrait">'+inkScene('yi',false,'bridge-art')+'</div><div id="mini"></div></section>'
+type Art=(name:string)=>string
+export function yiMini(art:Art){
+  return '<section class="trial-paper bridge-live"><div class="bridge-stage trial-portrait"><img class="bridge-art" draggable="false" src="'+art('yi-bridge-v1')+'" alt="黑猫在左侧，三块旧桥石在浅水中延伸，石面完整可见"></div><div id="mini"></div></section>'
 }
 
 export function bridge(host:HTMLElement,random:()=>number,hard:boolean,win:()=>void):Aid{

@@ -60,15 +60,13 @@ export function generateRoute(seed:number){
       }else join(parent,children[index])
     }
   }
-  for(const node of layers.flat()){
-    if(node.stop==='start'||node.stop==='top')continue
-    node.pos[0]+=Math.round((random()-.5)*2*1.2*10)/10
-    node.pos[1]+=Math.round((random()-.5)*2*.6*10)/10
-  }
   return{seed,layers,edges}
 }
 export function routeCurve(a:Point,b:Point){
   if(a[1]<=b[1])return null
-  const bend=(a[0]+b[0])/2
-  return'M'+a.join(' ')+' Q'+bend+' '+((a[1]+b[1])/2)+' '+b.join(' ')
+  const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy),inset=Math.min(2.4,length/4)
+  const from:Point=[a[0]+dx/length*inset,a[1]+dy/length*inset]
+  const to:Point=[b[0]-dx/length*inset,b[1]-dy/length*inset]
+  const bend=(from[0]+to[0])/2
+  return'M'+from.join(' ')+' Q'+bend+' '+((from[1]+to[1])/2)+' '+to.join(' ')
 }
