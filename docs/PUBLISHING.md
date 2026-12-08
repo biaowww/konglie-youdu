@@ -1,5 +1,20 @@
 # 公开发布记录
 
+## 1209 · 具体美术回调与双玩法原型 playable
+
+**玩家版：https://biaowww.github.io/konglie-youdu/fusion/**
+
+**测试版：https://biaowww.github.io/konglie-youdu/fusion/?lab=1**
+
+- 源码合并提交 `6165efb`，功能提交 `dca7fc6`；静态发布 `preview` 提交 `0f4bd96`，Pages 工作流 `48107336248` 成功。
+- 五关恢复完整场景，横向纪事恢复具体原画；红猫统一水彩长毛形象，五段合适的中段动画接回。地图固定列层、连线收笔并增加手机卷轴高度。
+- 测试版新增接物与滑动消除独立原型，正式五关未替换。叙事与玩法 Word 评审稿已导出，主创批注后再决定下一轮。
+- 线上与本地 `artReboot-CBkMGYjz.js` SHA-256 均为 `ffc93df78cf044f04758b0be0aa0c1c232c7bb6a8ae163ebbc1e08444ecf982c`，`artReboot-R0-6hHFM.css` 均为 `b60a14b0b19d120b0d1d97a765bf043f6cf53570b895931b81877a8c4e7882c5`。
+- 旧 V1 根入口未覆盖，`index-Bu1HPTfZ.js` SHA-256 仍为 `dee40e8f15a0477a91a7e76e5acabbd8820942e72cf5b5a93028e03d6501a0bb`。
+- 公开玩家版五路线全部通过：wind 260、wick 260、slip 258、borrow 257、late 251，`problems: []`，实际呈现四种主题顺序。报告为 `1209-public-report.json`。
+- 公开测试版 28 项与公开新玩法原型 8 项通过，报告为 `1209-public-lab-report.json`、`1209-public-casual-report.json`。
+- 公开三轨试听十二项与漫画四窗口二十四格通过，报告为 `1209-public-listening-report.json`、`1209-public-folio-report.json`。
+
 ## 1208 · Less is more 卷轴与双版本 playable
 
 **玩家版：https://biaowww.github.io/konglie-youdu/fusion/**

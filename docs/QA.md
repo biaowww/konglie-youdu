@@ -7,6 +7,7 @@
 - 本地完整五路线通过：wind 260、wick 260、slip 258、borrow 257、late 251，`problems: []`。报告为 `1209-rebalance-report.json`；测试版 28 项通过，报告为 `1209-lab-report.json`。
 - 接物与滑动原型八项专项通过：真实接取、长按放下、整行拖动、撤销、六枚目标与自动接路；滑动在测试中四步完成。375px 触屏另实际拖动一行，无横向溢出。报告为 `1209-casual-report.json`。
 - 实图为 `1209-ordered-map.jpg`、`1209-concrete-timeline.jpg`、`1209-catch-prototype.jpg`、`1209-slide-prototype.jpg`。
+- 公开地址以相同数量完成五路线，公开测试版 28 项、公开原型 8 项、三轨十二项与漫画二十四格均通过。公开报告为 `1209-public-report.json`、`1209-public-lab-report.json`、`1209-public-casual-report.json` 等。
 - 原型仅在测试版，未替换正式五关。美术恢复不等于风格定稿；叙事与玩法仍以主创对两份 Word 评审稿的批注为准。
 
 ## 1208 · Less is more、卷轴路网与双版本验收

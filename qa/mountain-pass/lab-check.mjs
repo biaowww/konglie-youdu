@@ -59,6 +59,7 @@ try{
     await tap('[data-lab="'+kind+'"]')
     check(kind+' 可直接进入谜题',await ev('document.querySelector("#game").dataset.phase')==='inner')
     check(kind+' 显示设计逻辑',await ev('document.querySelector(".lab-logic").textContent.includes("观察")&&document.querySelector(".lab-logic").textContent.includes("通过")'))
+    await ev('document.querySelector(".trial-portrait img,#field img").decode()')
     check(kind+' 恢复完整场景素材',await ev('(()=>{const img=document.querySelector(".trial-portrait img,#field img");return img&&img.complete&&img.naturalWidth>0})()'))
     if(kind==='yi'){
       check('测试版公开本局脚印答案',await ev('document.querySelector(".lab-logic").textContent.includes("本局答案")'))

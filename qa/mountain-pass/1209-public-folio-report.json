@@ -1,0 +1,662 @@
+{
+  "url": "https://biaowww.github.io/konglie-youdu/fusion/",
+  "phase": "after",
+  "devices": [
+    {
+      "width": 1440,
+      "height": 900,
+      "frames": [
+        {
+          "index": 0,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "VIDEO",
+              "src": "./assets/art-reboot/door-rhythm.mp4"
+            }
+          ],
+          "frameRatio": 2.000049862877088,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "1",
+              "className": "gate-film playing",
+              "current": "yes",
+              "time": 0.3827
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "index": 1,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.000049862877088,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0.5936
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "index": 2,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 1,
+          "expectedRatio": 1,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0.5936
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "index": 3,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.000049783442027,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0.5936
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "index": 4,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.000049783442027,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0.5936
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "index": 5,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.000049783442027,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0.5936
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "VIDEO",
+              "src": "./assets/art-reboot/door-rhythm.mp4"
+            }
+          ],
+          "frameRatio": 2.000094020308387,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "1",
+              "className": "gate-film playing",
+              "current": "yes",
+              "time": 0.3948
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "index": 1,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.000094020308387,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0.4574
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "index": 2,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 1,
+          "expectedRatio": 1,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0.4574
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "index": 3,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.0000937382827146,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0.4574
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "index": 4,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.0000937382827146,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0.4574
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "index": 5,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.0000937382827146,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0.4574
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 768,
+          "height": 1024
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "frames": [
+        {
+          "index": 0,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "current": "yes",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 375,
+          "height": 812
+        },
+        {
+          "index": 1,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 375,
+          "height": 812
+        },
+        {
+          "index": 2,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 1,
+          "expectedRatio": 1,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 375,
+          "height": 812
+        },
+        {
+          "index": 3,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 375,
+          "height": 812
+        },
+        {
+          "index": 4,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 375,
+          "height": 812
+        },
+        {
+          "index": 5,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 375,
+          "height": 812
+        }
+      ]
+    },
+    {
+      "width": 812,
+      "height": 375,
+      "frames": [
+        {
+          "index": 0,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.0000687096330907,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "current": "yes",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 812,
+          "height": 375
+        },
+        {
+          "index": 1,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.0000687096330907,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 812,
+          "height": 375
+        },
+        {
+          "index": 2,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 1,
+          "expectedRatio": 1,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 812,
+          "height": 375
+        },
+        {
+          "index": 3,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.000068620050779,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 812,
+          "height": 375
+        },
+        {
+          "index": 4,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.000068620050779,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 812,
+          "height": 375
+        },
+        {
+          "index": 5,
+          "action": "door",
+          "visible": [
+            {
+              "tag": "IMG",
+              "src": "./assets/art-reboot/door-rhythm.webp"
+            }
+          ],
+          "frameRatio": 2.000068620050779,
+          "expectedRatio": 2,
+          "videoState": [
+            {
+              "opacity": "0",
+              "className": "gate-film",
+              "time": 0
+            }
+          ],
+          "nativeVideoControls": false,
+          "layout": {
+            "equal": true,
+            "previewFull": true
+          },
+          "width": 812,
+          "height": 375
+        }
+      ]
+    }
+  ],
+  "problems": [],
+  "duplicates": [],
+  "ratioMismatches": [],
+  "layoutFailures": []
+}

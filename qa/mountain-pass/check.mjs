@@ -455,7 +455,7 @@ try{
   if(!selected.length)throw Error('Unknown QA_MODE '+process.env.QA_MODE)
   for(const [mobile,seed,mode] of selected){await play(mobile,seed,mode);console.log('通过 '+mode)}
   if(selected.length===5){
-    if(new Set(report.devices.map(d=>d.layout)).size<2)throw Error('路网未更换')
+    if(new Set(report.devices.map(d=>d.itinerary.join('→'))).size<3)throw Error('路线主题顺序未更换')
     const poisons=['痴','嗔','慢','疑','贪']
     if(report.devices.some(d=>poisons.some(k=>!d.solved.includes(k))||d.solved.at(-1)!=='忿'))throw Error('五毒或终关未全覆盖')
     if(new Set(report.devices.map(d=>d.bag).filter(Boolean)).size<2)throw Error('行囊方案未发生变化')
