@@ -4,7 +4,9 @@
 
 - 痴关依次为红黑猫追赶 CG、灰白佛龛、触碰神像进入原画灯海、三种书形寻字、同一张佛龛原画复色。没有再用“再看触像”代替进入，也没有切换到另一张结算 CG。
 - 普通难度字固定；高难度未找到的字移位、同轮廓红猫跑场，已找到的字保持不动。桌面与 375px 触屏各 14 项通过，报告为 `1209-chi-report.json`、`1209-chi-report-touch.json`。
+- 公开痴关直达地址同样完成桌面与触屏各 14 项，`problems: []`；公开报告为 `1209-public-chi-report.json`、`1209-public-chi-report-touch.json`。
 - 本地完整五路线通过：wind 258、wick 256、slip 260、borrow 258、late 249，`problems: []`。报告为 `1209-chi-flow-report.json`。
+- 公开完整五路线以相同数量通过，报告为 `1209-public-chi-flow-report.json`。
 - 四幕实图为 `1209-chi-chase.jpg`、`1209-chi-shrine.jpg`、`1209-chi-lamp-sea.jpg`、`1209-chi-restored.jpg`。复色截图等待完整 2.4 秒过渡后采集。
 - 其他四关明确标记 `Teaser · to be finished`；地图横向卷轴与材质体系仍未定稿。本轮 Flux Q8 小样仅作性能测试，36.1 秒，风格不采用。
 

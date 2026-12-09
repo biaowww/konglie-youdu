@@ -233,6 +233,7 @@ async function play(mobile,seed,mode) {
       await go('enter')
     }
     device['kind-'+stage]=kind
+    await ev('Promise.all(Array.from(document.querySelectorAll("#field img,.trial-portrait img"),img=>img.decode()))')
     for(let i=0;i<100;i++){
       if(await ev('document.querySelector("#climb-theme").dataset.score==="puzzle"&&Math.abs(document.querySelector("#climb-theme").volume-'+referenceVolume*Math.pow(10,-10/20)+')<.012'))break
       await pause(100)

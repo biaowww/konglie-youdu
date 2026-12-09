@@ -1,0 +1,63 @@
+{
+  "url": "https://biaowww.github.io/konglie-youdu/fusion/",
+  "mobile": false,
+  "checks": [
+    {
+      "label": "追赶CG红猫在前黑猫在后",
+      "pass": true
+    },
+    {
+      "label": "灰白佛龛只有进入操作",
+      "pass": true
+    },
+    {
+      "label": "触碰神像进入原画灯海",
+      "pass": true
+    },
+    {
+      "label": "三种书形含两种打包字体与原画字",
+      "pass": true
+    },
+    {
+      "label": "拖动真实移动探灯",
+      "pass": true
+    },
+    {
+      "label": "可切换高难度",
+      "pass": true
+    },
+    {
+      "label": "高难度让未找到的字移位",
+      "pass": true
+    },
+    {
+      "label": "同轮廓红猫短暂跑场",
+      "pass": true
+    },
+    {
+      "label": "提示只照向未找到区域",
+      "pass": true
+    },
+    {
+      "label": "找到一字后计数更新",
+      "pass": true
+    },
+    {
+      "label": "已找到的字不移动",
+      "pass": true
+    },
+    {
+      "label": "三种痴字均可找到",
+      "pass": true
+    },
+    {
+      "label": "回到同机位佛龛并复色",
+      "pass": true
+    },
+    {
+      "label": "桌面或触屏无浏览器资源错误",
+      "pass": true
+    }
+  ],
+  "problems": []
+}

@@ -1,5 +1,18 @@
 # 公开发布记录
 
+## 1209 · 痴关三幕原画流程 playable
+
+**痴关直达：https://biaowww.github.io/konglie-youdu/fusion/?scene=chi**
+
+**完整玩家版：https://biaowww.github.io/konglie-youdu/fusion/**
+
+- 源码合并提交 `20c22f8`，功能提交 `52c6d9e`；静态发布 `preview` 提交 `8c704e1`，Pages 工作流 `48250876130` 成功。
+- 痴关按原画实现追赶 CG、灰白佛龛、触碰神像进入灯海、三种书形、高难度移位与同机位复色；其他四关标记 `Teaser · to be finished`。地图仍未宣称定稿。
+- 线上与本地 `artReboot-BED82I4A.js` SHA-256 均为 `8f5bb8cd9fcb7b7b45c777320a4835b40e569dc5077ff81fa37a75172386f1cd`，`artReboot-TOP4bkEG.css` 均为 `de37325ea6bd67e7ad30dafe1bfbff798cd6b6f34a37b95f83d6cdd78f4e6e69`。
+- 公开完整五路线通过：wind 258、wick 256、slip 260、borrow 258、late 249，`problems: []`，报告为 `1209-public-chi-flow-report.json`。
+- 公开痴关桌面与 375px 触屏各 14 项通过，报告为 `1209-public-chi-report.json`、`1209-public-chi-report-touch.json`。
+- 旧 V1 根入口未覆盖；本轮不将痴关候选或其他 teaser 称为全游戏设计定稿。
+
 ## 1209 · 具体美术回调与双玩法原型 playable
 
 **玩家版：https://biaowww.github.io/konglie-youdu/fusion/**
