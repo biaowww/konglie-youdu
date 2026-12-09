@@ -4,6 +4,16 @@
 测试版：https://biaowww.github.io/konglie-youdu/fusion/?lab=1
 分场景试听：https://biaowww.github.io/konglie-youdu/fusion/listening.html
 
+## 1209 · 痴关三幕原画流程重做
+
+- 本轮只重做痴，其他四关在地图与场景中标记 `Teaser · to be finished`，不把可通关等同于设计完成。`?scene=chi` 可直接评审，不必每次走完整地图。
+- 三幕为：现有 `inside-chi.webp` 红黑猫追赶 CG → `chi-shrine-original.webp` 灰白佛龛与灯芯闪烁 → 触碰神像进入 `chi-lamp-field-original.webp` 原画灯海。找到三字后回到与佛龛完全相同的图像和机位，以青绿、暖色与灯芯闪烁完成复色，不切换另一张结算 CG。
+- 三个目标采用两套随游戏打包的书法字和一处原画痴字；普通难度固定，高难度每约 3.6 秒移动尚未找到的字，已找到的不移动。红猫使用黑猫同一原画轮廓的红色遮罩，短暂跑场，不引入另一套角色画风。
+- 三张原画及原画字形均由 `tools/prepare_assets.py` 从 Drive 只读原稿派生；神像按钮背景已透明化。其他历史缺失素材仍按 manifest 如实记录，未伪造补齐。
+- 本地模型目录当前只安装 Flux.1 dev Q8，没有第二套 SDXL／Checkpoint。实际 Flux 小样 seed 71431、20 steps、1024²、36.1 秒；结果偏写实古街且出现人物与伪文字，不符合原画风格，未采用。它只证明本地可运行与速度，不证明风格适合。
+- AutoDL 的模型应下载到云端实例而不是 Mac；当前未完成的是软件包依赖，不是 GPU 硬件故障。按主创要求本轮先测本地，未继续安装云端或下载模型。
+- Claude 评审 Markdown 与用量 JSON 已复制到 `ai-playground`，不再只提供本地相对链接。叙事 Word 与玩法 Word 内容不同；Drive 版用于批注，`release/` 版仅作备份。
+
 ## 1209 · 具体美术回调与双玩法原型
 
 - 上一版整幅程序符号属于过度抽象，已退出运行路径并删除其源码。五关恢复完整场景与可动素材，横向纪事恢复具体 GPT 原画；痴、嗔、慢、贪及触像的已筛选中段动画接回。

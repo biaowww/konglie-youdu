@@ -51,13 +51,17 @@ const clues:Record<Trial,string>={
   man:'石碑脚下露出了柳绳、窄洞和一块能托起的石板。'
 }
 export function encounter(kind:Trial,inside:boolean,art:Art,first:boolean){
+  if(kind==='chi'){
+    if(!inside)return '<section class="play-layout encounter chi-approach"><div class="scene crossing"><div class="chi-chase-frame"><img src="'+art('inside-chi')+'" alt="红猫在前，黑猫沿古寺石阶追赶"><i></i></div><div class="scene-label">山腰古寺　／　追赶</div></div><div class="guidance"><div class="speaker person person-0">痴</div><div><h2>前面的红影，又远了一点。</h2><p>黑猫沿石阶向上追。灯越来越多，方向却越来越乱。</p></div>'+go('追上去','meet')+'</div></section>'
+    return '<section class="play-layout encounter chi-threshold"><div class="scene crossing"><div class="chi-shrine-scene grey-scene"><img src="'+import.meta.env.BASE_URL+'assets/chi-shrine-original.webp" alt="黑猫在佛龛前，煤油灯轻轻闪动"><i class="chi-lamp-flicker"></i></div><button class="chi-station" data-do="enter"><img src="'+import.meta.env.BASE_URL+'assets/statue.webp" alt="猫神像"><span>触碰猫神像</span></button><div class="scene-label">山腰古寺　／　佛龛</div></div><div class="guidance"><div class="speaker person person-0">佛龛</div><div><h2>灯芯晃了一下。</h2><p>触碰猫神像，进入灯海。除此之外，这里不需要别的操作。</p></div></div></section>'
+  }
   const scene=scenes[kind],site=sites[kind]
   const label=inside?'山中线索':'尚待复色'
   const glimpse=first?'<div class="shrine-response"><img class="shrine-still" src="'+art('shrine-contact')+'" alt="黑猫以半玉触像，守像猫醒来">'+film('shrine-response','再看触像')+'</div>':''
   const picture=inside
     ? '<div class="cross-leaf"><figure class="clue-cut"><img src="'+art('inside-'+kind)+'" alt="'+clues[kind]+'"></figure>'+glimpse+motes()+'</div>'
     : '<img class="plate grey" src="'+art(site.image)+'" alt="'+site.name+'尚未复色的山路">'+(first?'<button class="shrine-insert" data-do="meet"><img src="'+art('shrine-contact')+'" alt="黑猫颈前的半玉触到石猫，石纹透出青色"><b>触猫神像</b></button>':'')
-  return '<section class="play-layout encounter"><div class="scene crossing '+(inside?'real-across':'')+'">'+picture+'<div class="scene-label">'+label+'　／　'+site.name+'</div></div><div class="guidance"><div class="speaker person person-0">观察</div><div><h2>'+(inside?scene.line:site.poison+' · '+knots[kind].habit)+'</h2><p>'+(inside?scene.inner:scene.outer)+'</p></div>'+go(inside?site.task:'把半玉贴在猫神像上',inside?'enter':'meet')+'</div></section>'
+  return '<section class="play-layout encounter"><div class="scene crossing '+(inside?'real-across':'')+'">'+picture+'<div class="scene-label">'+label+'　／　'+site.name+'</div><em class="teaser-label">Teaser · to be finished</em></div><div class="guidance"><div class="speaker person person-0">观察</div><div><h2>'+(inside?scene.line:site.poison+' · '+knots[kind].habit)+'</h2><p>'+(inside?scene.inner:scene.outer)+'</p></div>'+go(inside?site.task:'把半玉贴在猫神像上',inside?'enter':'meet')+'</div></section>'
 }
 export function mini(kind:Exclude<Trial,'chi'>,art:Art){
   if(kind==='chen')return chenMini(art)
@@ -67,8 +71,9 @@ export function mini(kind:Exclude<Trial,'chi'>,art:Art){
 }
 export function cleared(kind:Trial,art:Art,reward:Relic|undefined,earn:number,index:number,pigment=earn){
   const s=scenes[kind]
+  if(kind==='chi')return '<section class="story-page chi-restored"><div class="after-scene outcome"><div class="chi-shrine-scene restored-scene"><img src="'+import.meta.env.BASE_URL+'assets/chi-shrine-original.webp" alt="同一座佛龛，颜色重新浮现"><i class="chi-lamp-flicker"></i><b class="colour-return"></b></div></div><div class="story-copy"><small>山腰古寺　／　同机位复色</small><h1>还是这座佛龛。</h1><p>三种痴字回到灯里。墨色没有换一幅画，颜色只在原来的细节上慢慢浮起。</p>'+pigmentGauge(pigment,earn)+(reward?rewardSlip(reward):'')+go('继续上山','onward')+'<button class="quiet" data-do="back">回望来路</button></div></section>'
   const result=kind==='yi'?'after-yi-v1':'after-'+kind
-  return '<section class="story-page"><div class="after-scene cleared-wash outcome"><img class="story-art" src="'+art(result)+'" alt="'+s.heading+'">'+(kind==='yi'?'':kind==='chi'?film('chi-step','再看黑猫踏上石阶'):film('after-'+kind,{tan:'再听旧铃',chen:'再看瓦下',man:'再看水落'}[kind]))+'</div><div class="story-copy"><small>卦山行旅　／　解开第'+index+'处心结</small><h1>'+s.heading+'</h1><p>'+s.end+'</p>'+pigmentGauge(pigment,earn)+(reward?rewardSlip(reward):'')+go('沿复色的路继续','onward')+'<button class="quiet" data-do="back">回望来路</button>'+'</div></section>'
+  return '<section class="story-page"><div class="after-scene cleared-wash outcome"><img class="story-art" src="'+art(result)+'" alt="'+s.heading+'">'+(kind==='yi'?'':film('after-'+kind,{tan:'再听旧铃',chen:'再看瓦下',man:'再看水落'}[kind]))+'</div><div class="story-copy"><small>卦山行旅　／　解开第'+index+'处心结</small><h1>'+s.heading+'</h1><p>'+s.end+'</p>'+pigmentGauge(pigment,earn)+(reward?rewardSlip(reward):'')+go('沿复色的路继续','onward')+'<button class="quiet" data-do="back">回望来路</button>'+'</div></section>'
 }
 export function rest(stop:'tea'|'eaves'|'memory',art:Art,m:Mountain){
   if(stop==='memory')return '<section class="story-page"><img class="story-art" src="'+art('story-council-v1')+'" alt="山中的猫聚在废殿，各自留下知道的事情"><div class="story-copy"><small>山中异响　／　未知节点</small><h1>几件小事，围成半圈。</h1><p>废殿里没有争吵。山里的猫围着一张白纸，各自补上一笔。空裂以后，它们也试着弄明白山上发生了什么。</p><div class="turn-acts">'+go('收下这页，继续走','rested')+'</div></div></section>'

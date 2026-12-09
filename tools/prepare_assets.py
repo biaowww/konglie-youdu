@@ -19,7 +19,9 @@ ASSETS = {
     'logo': (ART / 'ui:CG:演出/logo/logo.png', 512),
     'chen-outer': (ART / '场景/五毒/嗔/表世界树上小庙.JPG', 1920),
     'chen-inner': (ART / '场景/五毒/嗔/里世界树上小庙.png', 1920),
-    'chi-scene': (ART / '场景/五毒/痴/痴 山腰古寺.JPG', 1920),
+    'chi-scene': (ART / '关卡场景/五毒/痴/痴 山腰古寺.JPG', 1920),
+    'chi-shrine-original': (ART / '关卡场景/五毒/痴/痴 山腰古寺-带煤油灯.jpg', 1920),
+    'chi-lamp-field-original': (ART / '关卡场景/五毒/痴/煤油灯滤镜干扰.jpg', 1920),
     'man-scene': (ART / '场景/五毒/慢/慢-小庙堂.png', 1920),
     'yi-scene': (ART / '场景/五毒/疑/疑 碑林.png', 1920),
     'tan-scene': (ART / '场景/五毒/贪/贪 大殿.JPG', 1920),
@@ -112,7 +114,7 @@ for name, (source, max_size) in ASSETS.items():
     image.thumbnail((max_size, max_size), Image.Resampling.LANCZOS)
     if name == 'yi-scene':
         image = flatten(image)
-    elif name == 'du':
+    elif name in {'du', 'statue'}:
         image = remove_edge_background(image)
     elif name in {'fen-red', 'fen-green'}:
         image = paper_sprite(image)
@@ -130,6 +132,21 @@ for name, (source, max_size) in ASSETS.items():
         'source': str(source), 'file': target.name, 'originalSize': original_size,
         'size': image.size, 'bytes': target.stat().st_size,
     }
+
+glyph_source = ART / '关卡场景/五毒/痴/痴 山腰古寺.JPG'
+if glyph_source.exists():
+    glyph_image = ImageOps.exif_transpose(Image.open(glyph_source)).convert('RGBA')
+    for index, box in ((2, (.32, .70, .48, .98)),):
+        left, top, right, bottom = box
+        glyph = glyph_image.crop((round(left * glyph_image.width), round(top * glyph_image.height), round(right * glyph_image.width), round(bottom * glyph_image.height)))
+        glyph = paper_sprite(glyph)
+        glyph.thumbnail((360, 360), Image.Resampling.LANCZOS)
+        target = OUT / f'chi-glyph-{index}.png'
+        glyph.save(target)
+        manifest['assets'][f'chi-glyph-{index}'] = {
+            'source': str(glyph_source), 'file': target.name, 'crop': box,
+            'size': glyph.size, 'bytes': target.stat().st_size,
+        }
 
 walk_source = OLD / '01_character_art/animation/walk_24/you_walk_24.gif'
 if walk_source.exists():
