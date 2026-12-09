@@ -19,11 +19,13 @@
 |---|---|---|
 | 本地 Flux t2i，纯提示词 | 1024²、20 steps、36.1 秒 | 偏写实古街并出现人物与伪文字，不采用 |
 | 本地 Flux img2img，参考佛龛、denoise 0.38 | 1872×1360、20 steps、253.7 秒 | 构图与笔触位置最接近原图，适合慢速打磨一致性关键帧 |
+| AutoDL RTX 5090 Flux img2img，同图同参数同 seed | 1872×1360、20 steps、35.1 秒 | 与本地结果逐通道平均像素差仅 0.33–0.38／255；约快 7.2 倍，适合批量一致性关键帧 |
 | OpenRouter GPT Image Sunburst medium，参考同一佛龛 | 1536×1152、43.4 秒、3123 tokens、$0.053745 | 水粉晕染自然，但会重组部分笔触，适合允许再创作的关键 CG |
 
-- 本地新工作流为 `kl_chi_shrine_img2img_flux_mac_v002.json`，提示词由实际调用的 `anthropic/claude-sonnet-5.5` 生成；没有使用 Sonnet 4.6。候选图分别为 `20261210_test_chi_shrine_img2img_71431.png` 与 `20261210_test_chi_shrine_gpt_ref.png`，均留在既有分类目录，未直接当成定稿接入。
+- 本地新工作流为 `kl_chi_shrine_img2img_flux_mac_v002.json`，提示词由实际调用的 `anthropic/claude-sonnet-5.5` 生成；没有使用 Sonnet 4.6。候选图分别为 `20261210_test_chi_shrine_img2img_71431.png`、`20261210_test_chi_shrine_img2img_autodl.png` 与 `20261210_test_chi_shrine_gpt_ref.png`，均留在既有分类目录，未直接当成定稿接入。
 - 本地 ComfyUI 已由 LaunchAgent 保持运行，`https://offcircle-studios.local:9444` 与 8188 实测可用；模型仍只在 MacSSD，没有下载到 Mac 原机硬盘。
-- AutoDL 使用 RTX 5090，模型应下载到云端实例。默认 PyPI 是连接超时，阿里镜像则缺少指定新版前端包，二者不是同一问题；云端生图是否可用必须以实际依赖完成和出图为准，不能只看 CUDA 正常。
+- AutoDL 已实际完成 ComfyUI 依赖、既有 ComfyUI-GGUF 节点、模型与参考工作流配置，并通过 RTX 5090 出图验收。默认 PyPI 超时、阿里镜像缺包，最终采用清华主镜像＋腾讯补缺失包。VAE 使用可用的 Lumina 仓库同文件；主模型断点续传完成。结果 JSON 为 `autodl-generation-result.json`。
+- 当前分工证据：严格保持原画与批量变体优先 AutoDL Flux img2img；无云 GPU 时用本地同工作流；允许重新组织场景与笔触时用 GPT Image。以上只针对本次痴关佛龛测试，其他角色、UI 与复杂场景仍需小样评审。
 
 ## 1209 · 具体美术回调与双玩法原型
 
