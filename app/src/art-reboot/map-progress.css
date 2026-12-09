@@ -91,3 +91,22 @@
 @media(orientation:landscape) and (max-height:540px){.five-map .map-paint{aspect-ratio:3/4;min-height:560px}.five-map .map-key{align-self:start;padding-top:38px}}
 
 .map-key nav button{position:relative;flex-wrap:wrap}.map-key nav button>strong{font-family:山中字,serif;font-size:16px;letter-spacing:.08em}.route-teaser{flex-basis:100%;font-size:9px;font-style:normal;color:#947358;letter-spacing:.09em;text-align:right}.map-paint{box-shadow:inset 0 0 35px #796b4620,0 3px 9px #594d3224}
+
+.five-map .map-scroll{position:relative;min-width:0;max-width:100%;align-self:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#8b7754 #e7dec9;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.atlas.five-map .map-paint{width:100%;min-width:0;min-height:0;aspect-ratio:16/9;justify-self:start;margin:10px 7px 22px;background-color:#ece5d3;background-image:repeating-linear-gradient(7deg,transparent 0 17px,#796b4607 18px,transparent 19px 37px),repeating-linear-gradient(93deg,transparent 0 31px,#fff8e318 32px,transparent 33px 61px),url('./grain.png');box-shadow:inset 0 0 32px #796b4618,0 3px 9px #594d3224;overflow:clip}
+.five-map .map-paint:before,.five-map .map-paint:after{top:-5px;bottom:-5px;left:0;right:auto;width:10px;height:auto;border-radius:45%;transform:none}
+.five-map .map-paint:after{left:auto;right:0}
+.five-map .map-scroll:after{content:'横向滑动 · 继续往右';display:none;position:sticky;left:12px;bottom:4px;color:#766246;font-size:11px;letter-spacing:.08em;pointer-events:none}
+.five-map .landmark.ready{min-width:48px;min-height:48px}
+.five-map .landmark.stop-top,.five-map .landmark.stop-boss{min-width:58px;min-height:58px}
+.five-map .map-start{transform:translate(-50%,-50%)}
+@media(max-width:760px){
+  .five-map .map-scroll{width:100%;padding-bottom:17px}
+  .atlas.five-map .map-paint{width:860px;min-width:860px;height:440px;min-height:0;aspect-ratio:auto}
+  .five-map .map-scroll:after{display:block}
+  .five-map .map-key{padding-top:12px}
+}
+@media(orientation:landscape) and (max-height:540px){.atlas.five-map .map-paint{width:860px;min-width:860px;height:420px;min-height:0;aspect-ratio:auto}.five-map .map-scroll{padding-bottom:17px}.five-map .map-scroll:after{display:block}.five-map .map-key{padding-top:16px}}
+
+.five-map .landmark{height:58px}.five-map .landmark small{display:block;margin-top:2px;font-family:归山题字,"Kaiti SC",serif;font-size:16px;font-weight:400;line-height:1;color:currentColor;text-shadow:0 1px 3px #fffae8;background:none;letter-spacing:0}
+.five-map .landmark.stop-top small,.five-map .landmark.stop-boss small{font-size:18px}

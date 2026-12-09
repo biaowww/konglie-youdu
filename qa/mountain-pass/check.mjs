@@ -179,9 +179,10 @@ async function play(mobile,seed,mode) {
     if(!stage){
       check('卷轴起点清晰且不叠猫头像',await ev('document.querySelector(".map-start svg")!==null&&getComputedStyle(document.querySelector(".traveller")).display==="none"&&document.querySelector(".traveller").getBoundingClientRect().width===0'))
       await ev('document.querySelector(".route-landscape").getBoundingClientRect().width>0')
-      device.atlas=await ev('({terrain:document.querySelector(".route-landscape").dataset.terrain,paths:document.querySelector(".trail-bed").getAttribute("d").length,platforms:document.querySelectorAll(".path-terrace").length,unknown:document.querySelectorAll(".stop-memory").length,legends:document.querySelectorAll(".dot-legend svg").length})')
+      device.atlas=await ev('({terrain:document.querySelector(".route-landscape").dataset.terrain,paths:document.querySelector(".trail-bed").getAttribute("d").length,platforms:document.querySelectorAll(".path-terrace").length,scroll:{width:document.querySelector(".map-scroll").scrollWidth,client:document.querySelector(".map-scroll").clientWidth,paint:document.querySelector(".map-paint").getBoundingClientRect().width,css:getComputedStyle(document.querySelector(".map-paint")).width},unknown:document.querySelectorAll(".stop-memory").length,legends:document.querySelectorAll(".dot-legend svg").length})')
       check('路径本身就是卷轴地形',await ev('document.querySelector(".route-landscape").dataset.terrain==="walkable-paths" && !document.querySelector(".map-paint>img.mountains") && document.querySelector(".trail-bed").getAttribute("d").length>0 && document.querySelectorAll(".path-terrace").length===0 && document.querySelectorAll(".stop-memory").length===2 && document.querySelectorAll(".dot-legend svg").length===6'))
-      check('中央入口可直接到达',await ev('Array.from(document.querySelectorAll(".landmark.ready")).some(el=>Math.abs(parseFloat(el.style.left)-50)<2)'))
+      check('横向卷轴从左侧起点可向右到达',await ev('document.querySelector(".map-scroll")!==null&&Array.from(document.querySelectorAll(".landmark.ready")).every(el=>el.dataset.node&&parseFloat(el.style.left)>parseFloat(document.querySelector(".map-start").style.left))'))
+      if(mobile)check('手机卷轴确实可以横向滑动',await ev('document.querySelector(".map-scroll").scrollWidth>document.querySelector(".map-scroll").clientWidth+100'))
       check('可选节点有克制呼吸且终点更大',(mobile?await ev('getComputedStyle(document.querySelector(".landmark.ready .trail-mark")).animationName==="none"'):await ev('getComputedStyle(document.querySelector(".landmark.ready .trail-mark")).animationName==="node-breathe"'))&&await ev('document.querySelector(".stop-top .trail-mark").getBoundingClientRect().width>=40'))
       await take('map');device.layout=await ev('document.querySelector(".future-way").getAttribute("d")')
       for(let i=0;i<35;i++){referenceVolume=await ev('document.querySelector("#climb-theme").volume');if(Math.abs(referenceVolume-.33)<.008)break;await pause(100)}check('地图音乐音量基准',referenceVolume>.3)}
@@ -193,6 +194,7 @@ async function play(mobile,seed,mode) {
     if(mobile&&stage===7){device.bossMap=await ev('(()=>{const el=document.querySelector(".landmark.ready");el.scrollIntoView({block:"nearest"});const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return{rect:{x:r.x,y:r.y,width:r.width,height:r.height},scrollY,hit:hit?.outerHTML.slice(0,300),viewport:{width:innerWidth,height:innerHeight},choices:document.querySelector(".map-key nav").textContent}})()');await take('boss-map')}
     actual.push((await ev('document.querySelector('+JSON.stringify(landmark)+').getAttribute("aria-label")')).slice(2))
     const forecast=(await content('.map-key nav [data-do=route-'+key+']')).includes('二墨')
+    if(stage===0)device.firstRouteHit=await ev('(()=>{const el=document.querySelector('+JSON.stringify(landmark)+');el.scrollIntoView({block:"nearest"});const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return{rect:{x:r.x,y:r.y,width:r.width,height:r.height},hit:hit?.outerHTML.slice(0,240),scroll:document.querySelector(".map-scroll").scrollLeft}})()')
     await tap(landmark)
     if(!mobile)check('游沿选中道路行走',await exists('.map-paint[data-walking]'))
     for(let n=0;n<40&&await phase()==='map';n++)await pause(60)
@@ -215,11 +217,11 @@ async function play(mobile,seed,mode) {
     const chiRoute=await exists('.chi-approach')
     let kind='',inside=''
     if(chiRoute){
-      check('痴先展示红黑猫追赶CG',await ev('document.querySelector(".chi-chase-frame img").src.endsWith("inside-chi.webp")'))
+      check('痴先展示红黑猫追赶CG',await ev('document.querySelector(".chase-background").src.endsWith("inside-chi.webp")&&document.querySelector(".chase-black").src.endsWith("you-walk-alpha.webp")'))
       await go('meet')
-      check('触碰神像前为灰白原画佛龛',await ev('document.querySelector(".grey-scene img").src.endsWith("chi-shrine-original.webp")'))
-      inside=await ev('document.querySelector(".grey-scene img").src');kind='chi'
-      await tap('.chi-station')
+      check('触碰神像沿用触像CG',await ev('document.querySelector(".chi-contact-scene>img").src.endsWith("shrine-contact.webp")&&document.querySelectorAll(".chi-station img").length===0'))
+      inside=await ev('document.querySelector(".chi-contact-scene>img").src');kind='chi'
+      await tap('.chi-station');await pause(1000)
     }else{
       const outer=await ev('document.querySelector(".crossing .grey")?.src')
       if(!stage){check('可触碰画中的神像',await exists('.shrine-insert'));await tap('.shrine-insert')}
@@ -242,7 +244,7 @@ async function play(mobile,seed,mode) {
     check('使用解谜专属变奏 '+stage,await ev('document.querySelector("#climb-theme").dataset.score==="puzzle"&&document.querySelector("#climb-theme").currentSrc.endsWith("/puzzle-theme-seedance.flac")'))
     check('解谜音乐比地图低约十分贝 '+stage,await ev('Math.abs(document.querySelector("#climb-theme").volume-'+referenceVolume*Math.pow(10,-10/20)+')<.012'))
     if(!stage){
-      check(kind==='chi'?'痴使用三种书形而非旧教学':'非古寺首关不凭空出现隐',kind==='chi'?await ev('document.querySelectorAll(".chi-glyph").length===3&&document.querySelectorAll(".chi-glyph span").length===2&&document.querySelector(".chi-variant-2 img")!==null'):!await exists('.first-gesture'))
+      check(kind==='chi'?'痴使用三种书形而非旧教学':'非古寺首关不凭空出现隐',kind==='chi'?await ev('document.querySelectorAll(".chi-glyph").length===3&&document.querySelectorAll(".chi-glyph span").length===3&&document.querySelector(".chi-variant-2 span")!==null'):!await exists('.first-gesture'))
       await take('inner-'+kind)
     }
     if(kind==='chen'||kind==='man')await take(kind+'-puzzle')
@@ -272,7 +274,7 @@ async function play(mobile,seed,mode) {
       check('提示不消耗货币',await ev('!document.querySelector("[data-ask-slip]").disabled'))
     }
     if(await exists('#field')){
-      check('痴使用原画灯海与三种书形',await ev('document.querySelector(".chi-lamp-field").naturalWidth>0&&document.querySelectorAll(".chi-glyph").length===3&&document.querySelector(".chi-variant-0 span")!==null&&document.querySelector(".chi-variant-1 span")!==null&&document.querySelector(".chi-variant-2 img")!==null'))
+      check('痴使用原画灯海与三种书形',await ev('document.querySelector(".chi-lamp-field").naturalWidth>0&&document.querySelectorAll(".chi-glyph").length===3&&document.querySelector(".chi-variant-0 span")!==null&&document.querySelector(".chi-variant-1 span")!==null&&document.querySelector(".chi-variant-2 span")!==null'))
       solved.push('痴')
       for(let n=0;n<3;n++){
         await tap('[data-do=hint]')
@@ -379,7 +381,7 @@ async function play(mobile,seed,mode) {
     }
     check('顺利解结 '+solved.at(-1),await phase()==='clear')
     if(kind==='chi'){
-      check('痴回到同机位佛龛并复色',await ev('document.querySelector(".restored-scene img").src==='+JSON.stringify(inside)+'&&document.querySelector(".colour-return")!==null&&!document.querySelector(".outcome video")'))
+      check('痴回到同机位佛龛并复色',await ev('document.querySelector(".restored-under").src.endsWith("chi-shrine-original.webp")&&document.querySelector(".restored-colour").src.endsWith("chi-scene.webp")&&document.querySelector(".colour-return")!==null&&!document.querySelector(".outcome video")'))
     }else{
       await ev('document.querySelector(".outcome .story-art").decode()')
       if(kind==='boss')check('终关统一红猫形象',await ev('document.querySelector(".outcome .story-art").src.endsWith("story-affidavit-v1.webp")'))

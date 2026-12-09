@@ -66,9 +66,9 @@ function titlePage() {
   return '<section class="door-cover title-cover"><img src="'+art('home-ink-v1')+'" alt="墨点聚成的黑猫坐在门缝旁"><div class="cover-copy"><h1>空裂：游渡</h1><p>门那边，还有回应。</p>'+action('开始','start')+'</div></section>'
 }
 function inner() {
-  return '<section class="play-layout"><div class="scene inner chi-lamp-sea" id="field" aria-label="在原画灯海中拖动探灯寻找痴字"><img draggable="false" class="plate chi-lamp-field" src="'+originalArt('chi-lamp-field-original.webp')+'" alt="原画灯海，由无数三横线煤油灯和墨点构成"><div class="chi-redcat" aria-hidden="true"></div>' +
+  return '<section class="play-layout chi-inner-layout"><div class="scene inner chi-lamp-sea" id="field" aria-label="在原画灯海中拖动探灯寻找痴字"><img draggable="false" class="plate chi-lamp-field" src="'+originalArt('chi-lamp-field-original.webp')+'" alt="原画灯海，由无数三横线煤油灯和墨点构成"><img class="chi-redcat" src="'+originalArt('fen-red.webp')+'" alt="" aria-hidden="true" draggable="false">' +
   '<div class="scene-label">山腰古寺　／　灯海寻痴</div><div class="progress" aria-label="收回的声音"><span>玉玦</span> <strong id="count">0 / 3</strong></div>' +
-  '<div class="glyphs">' + words.map((w,i)=>'<button class="glyph chi-glyph chi-variant-'+w.id+'" data-glyph="'+i+'" aria-label="辨认第'+(i+1)+'种痴字" style="left:'+w.x+'%;top:'+w.y+'%">'+(w.id===2?'<img src="'+originalArt('chi-glyph-2.png')+'" alt="痴">':'<span>痴</span>')+'</button>').join('') +
+  '<div class="glyphs">' + words.map((w,i)=>'<button class="glyph chi-glyph chi-variant-'+w.id+'" data-glyph="'+i+'" aria-label="辨认第'+(i+1)+'种痴字" style="left:'+w.x+'%;top:'+w.y+'%">'+'<span>痴</span>'+'</button>').join('') +
   '</div><div class="fog"></div><div class="lens"></div><div class="wisp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="echo" aria-live="polite"></div></div>' +
   '<div class="guidance"><div class="guide-text"><h2 id="guide-title">在灯海里，找三种“痴”。</h2><p id="guide" aria-live="polite">拖动光圈，看清后轻点。三处书形都不一样。</p></div><div class="chi-guide-actions"><button class="hint" data-do="hint">照向一处</button><button class="hint" data-do="chi-toggle" aria-pressed="'+mountain.hard+'">'+(mountain.hard?'高难度 · 字会移位':'普通难度 · 字不移动')+'</button></div></div></section>'
 }
@@ -91,6 +91,7 @@ function render() {
   game.dataset.phase = phase
   game.dataset.place = place?sites[place].name:sites[active].name
   game.dataset.path = mountain.path??''
+  if(phase==='map')mountain.revealRoute()
   sceneScore(phase==='summit'&&reunion===3?'reunion':phase==='inner'?'puzzle':phase==='map'?'map':'story')
   game.querySelectorAll('.watch-response,.shrine-response').forEach(el=>cueFilm(el,true))
   if(phase==='replay' && (finalWalk||replayStep<mountain.visited.length-1)){
@@ -105,7 +106,7 @@ function render() {
     const host=game.querySelector<HTMLElement>('#mini')
     let assist:()=>boolean
     if(active==='chi'){
-      bindField();if(mountain.hard)startChiChaos()
+      bindField();startChiChaos()
       assist=()=>{const i=words.findIndex(w=>w.id!==undefined&&!collected.has(w.id));if(i<0)return false;showHint(false);return true}
     }else{
       const puzzles={yi:bridge,tan:market,chen:testimony,man:perspective}
@@ -146,8 +147,8 @@ function startChiChaos(){
     const cat=document.querySelector<HTMLElement>('.chi-redcat');if(!cat)return
     cat.classList.remove('running');void cat.offsetWidth;cat.classList.add('running')
   }
-  chiMoveTimer=window.setInterval(relocate,3600)
-  chiCatTimer=window.setInterval(runCat,5400)
+  if(mountain.hard)chiMoveTimer=window.setInterval(relocate,5200)
+  chiCatTimer=window.setInterval(runCat,mountain.hard?5400:11000)
   window.setTimeout(runCat,900)
 }
 function beginInner(){
@@ -226,7 +227,18 @@ function advance(key: string) {
     }
   }
   if (key === 'meet') phase = 'guide'
-  if (key === 'enter') beginInner()
+  if(key==='enter'&&phase==='guide'&&active==='chi'){
+    const scene=game.querySelector<HTMLElement>('.chi-contact-scene')
+    if(scene&&!scene.classList.contains('is-dissolving')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      scene.classList.add('is-dissolving')
+      game.querySelector<HTMLButtonElement>('.chi-station')!.disabled=true
+      game.querySelector('.guidance h2')!.textContent='灯影漫过来了。'
+      game.querySelector('.guidance p')!.textContent='沿着玉上的青光，走进同一座寺的灯海。'
+      window.setTimeout(()=>{beginInner();render()},900)
+      return
+    }
+    beginInner()
+  }else if (key === 'enter') beginInner()
   if(key==='finish'&&phase==='inner'&&mountain.current){
     const resting=mountain.visited.find(n=>n.stop==='tea'||n.stop==='eaves')
     reward=found?undefined:rollRelic(active,resting?.stop,mountain.rewardRandom,mountain.knotsCleared>=4)
