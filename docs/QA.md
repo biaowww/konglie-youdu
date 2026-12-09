@@ -7,7 +7,8 @@
 - 地图从左向右展开，真实路网不变。桌面完整呈现；375px 竖屏与 812px 横屏保留 860px 卷轴并可横滑，后续节点自动进入视野，短字不压图标。修复了过宽卷轴被居中裁切和内层隐藏滚动导致触摸落空的问题。
 - 本地完整五路线通过：wind 258、wick 257、slip 260、borrow 259、late 249，`problems: []`。报告为 `1209-minimum-playable-report.json`。桌面与横屏地图实图为 `1209-horizontal-map-desktop.jpg`、`1209-horizontal-map-touch.jpg`。
 - `npm run build`、`npm run lint`、两个验收脚本语法检查、`git diff --check` 均通过；`node tools/route-research.mjs` 为 1000／1000 个种子通过，仍为 19 节点、6 条完整路线。
-- 本地 Flux 参考图与 GPT 同原图对比见 `FUSION.md`。这些结果不等于主创已通过地图或生成美术的风格审核；其他四关仍标 `Teaser · to be finished`。公开验收在发布后另记 `PUBLISHING.md`。
+- 公开痴关桌面与触屏各 15 项通过；公开完整五路线以相同数量通过，`problems: []`，报告为 `1209-public-chi-report.json`、`1209-public-chi-report-touch.json`、`1209-public-minimum-playable-report.json`。线上 JS/CSS 与本地构建哈希一致，工作流 `48349092760` 成功。
+- 本地 Flux 参考图与 GPT 同原图对比见 `FUSION.md`。这些结果不等于主创已通过地图或生成美术的风格审核；其他四关仍标 `Teaser · to be finished`。发布信息另记 `PUBLISHING.md`。
 
 ## 1209 · 具体美术回调、地图秩序与双玩法原型
 

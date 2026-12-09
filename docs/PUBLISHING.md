@@ -1,5 +1,18 @@
 # 公开发布记录
 
+## 1210 · 最小可玩单元与横向卷轴 playable
+
+**完整玩家版：https://biaowww.github.io/konglie-youdu/fusion/**
+
+**痴关直达：https://biaowww.github.io/konglie-youdu/fusion/?scene=chi**
+
+- 功能提交 `beeff16`，源码合并提交 `b34ece6`，静态发布 `preview` 提交 `3cbb1cd`；Pages 工作流 `48349092760` 成功。
+- 痴关完成角色步行追赶、触像溶解、三种书形、两档红猫干扰、找字消散与同机位复色。地图改为左到右的真实路网卷轴，桌面展开、手机横滑。其他四关仍标 `Teaser · to be finished`。
+- 线上与本地 `artReboot-Ct3gjtHm.js` SHA-256 均为 `b21a091b9b60bf0925bae795057dc85b04803bfb325bcfc8880b45f027e0b684`，`artReboot-DVYF5Vwq.css` 均为 `bd1475ba49fc3d1d6f4b1da3d5c3661833b00f059726f1289cb7387ea5cbf59a`。
+- 公开痴关桌面与 375px 触屏各 15 项通过，`problems: []`，报告为 `1209-public-chi-report.json`、`1209-public-chi-report-touch.json`。
+- 公开完整五路线通过：wind 258、wick 257、slip 260、borrow 259、late 249，`problems: []`，报告为 `1209-public-minimum-playable-report.json`。
+- 旧 V1 根入口未覆盖。生成图对比与 AutoDL 配置状态见 `FUSION.md`，均不当作美术定稿。
+
 ## 1209 · 痴关三幕原画流程 playable
 
 **痴关直达：https://biaowww.github.io/konglie-youdu/fusion/?scene=chi**

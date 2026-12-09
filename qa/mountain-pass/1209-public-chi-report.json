@@ -3,11 +3,11 @@
   "mobile": false,
   "checks": [
     {
-      "label": "追赶CG红猫在前黑猫在后",
+      "label": "追赶CG有前后角色与真实步行帧",
       "pass": true
     },
     {
-      "label": "灰白佛龛只有进入操作",
+      "label": "沿用触像CG且无独立神像",
       "pass": true
     },
     {
@@ -15,7 +15,11 @@
       "pass": true
     },
     {
-      "label": "三种书形含两种打包字体与原画字",
+      "label": "三种可辨认书形有不同大小与墨色",
+      "pass": true
+    },
+    {
+      "label": "普通难度也有红猫干扰",
       "pass": true
     },
     {
@@ -31,7 +35,7 @@
       "pass": true
     },
     {
-      "label": "同轮廓红猫短暂跑场",
+      "label": "两档均为真实红猫跑场",
       "pass": true
     },
     {
