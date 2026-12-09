@@ -10,8 +10,7 @@ import './doorway.css'
 import './afterimages.css'
 import './dots.css'
 import './journey.css'
-import './chi-lamps.css'
-import {teachFirstTrial} from './guidance'
+import './chi-rebuild.css'
 import {startScore,reuniteScore,suspendScore,resumeScore,stopScore,playCue,sceneScore} from './soundscape'
 import {openDesk} from './desk'
 import {testimony,perspective} from './testimony'
@@ -39,6 +38,8 @@ function startReplay(final:boolean){finalWalk=final;replayStep=0;paused=false;ph
 function meetFen(where:typeof meeting){meeting=where;fenStep=0;phase='fen'}
 const game = document.querySelector<HTMLElement>('#game')!
 const art = (name: string) => import.meta.env.BASE_URL + 'assets/art-reboot/' + name + '.webp'
+const originalArt = (name:string) => import.meta.env.BASE_URL + 'assets/' + name
+let chiMoveTimer=0,chiCatTimer=0
 let phase: Phase = 'title'
 let frame = 0
 let furthestFrame = 0
@@ -46,10 +47,9 @@ let hintTimer = 0
 const collected = new Set<number>()
 const memories = ['回来', '我在', '山上']
 const positions = [
-  { x: 22, y: 44, char: '痴', id: 0 }, { x: 67, y: 27, char: '痴', id: 1 }, { x: 74, y: 72, char: '痴', id: 2 },
-  { x: 38, y: 23, char: '知' }, { x: 48, y: 58, char: '迟' }, { x: 26, y: 78, char: '池' },
-  { x: 81, y: 46, char: '灯' }, { x: 56, y: 80, char: '思' }, { x: 12, y: 20, char: '疾' },
+  { x: 19, y: 28, id: 0 }, { x: 67, y: 25, id: 1 }, { x: 52, y: 68, id: 2 },
 ]
+const chiSpots:[number,number][]=[[19,28],[37,20],[67,25],[81,40],[28,48],[52,43],[70,59],[18,72],[42,75],[61,82],[82,76],[52,68]]
 let words=positions.map(w=>({...w}))
 let focus = { x: 22, y: 44 }
 let pointer: { id: number, x: number, y: number, moved: boolean } | null = null
@@ -57,9 +57,6 @@ let hintActive = false
 
 const action = (label: string, key: string) => '<button class="primary" data-do="' + key + '">' + label + '<span aria-hidden="true">→</span></button>'
 const stamp = '<img class="brand-cat" src="'+art('artist-logo')+'" alt="">'
-function plate(name: string, alt: string, cls = '') {
-  return '<img draggable="false" class="plate ' + cls + '" src="' + art(name) + '" alt="' + alt + '">'
-}
 function header() {
   const tools='<header><div class="brand">' + stamp + '<strong>空裂：游渡</strong></div><div class="tools"><button data-settings aria-label="设定" title="设定"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/menu-settings.png" alt=""></button><button data-break aria-label="暂停与退出" title="暂停与退出"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/menu-pause.png" alt=""></button></div></header>'
   if(!labMode)return tools
@@ -69,15 +66,16 @@ function titlePage() {
   return '<section class="door-cover title-cover"><img src="'+art('home-ink-v1')+'" alt="墨点聚成的黑猫坐在门缝旁"><div class="cover-copy"><h1>空裂：游渡</h1><p>门那边，还有回应。</p>'+action('开始','start')+'</div></section>'
 }
 function inner() {
-  return '<section class="play-layout"><div class="scene inner" id="field" aria-label="探灯字场">' + plate('chi-temple-v1','古寺神龛里的抽象猫神像，神龛前有煤油灯，黑猫在阶下','chi-scene') + '<div class="oil-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
-  '<div class="scene-label">山腰古寺　／　提灯寻声</div><div class="progress" aria-label="收回的声音"><span>玉玦</span> <strong id="count">0 / 3</strong></div>' +
-  '<div class="glyphs">' + words.map((w,i)=>'<button class="glyph" data-glyph="'+i+'" aria-label="辨认第'+(i+1)+'道灯影" style="left:'+w.x+'%;top:'+w.y+'%">'+w.char+'</button>').join('') +
+  return '<section class="play-layout"><div class="scene inner chi-lamp-sea" id="field" aria-label="在原画灯海中拖动探灯寻找痴字"><img draggable="false" class="plate chi-lamp-field" src="'+originalArt('chi-lamp-field-original.webp')+'" alt="原画灯海，由无数三横线煤油灯和墨点构成"><div class="chi-redcat" aria-hidden="true"></div>' +
+  '<div class="scene-label">山腰古寺　／　灯海寻痴</div><div class="progress" aria-label="收回的声音"><span>玉玦</span> <strong id="count">0 / 3</strong></div>' +
+  '<div class="glyphs">' + words.map((w,i)=>'<button class="glyph chi-glyph chi-variant-'+w.id+'" data-glyph="'+i+'" aria-label="辨认第'+(i+1)+'种痴字" style="left:'+w.x+'%;top:'+w.y+'%">'+(w.id===2?'<img src="'+originalArt('chi-glyph-2.png')+'" alt="痴">':'<span>痴</span>')+'</button>').join('') +
   '</div><div class="fog"></div><div class="lens"></div><div class="wisp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="echo" aria-live="polite"></div></div>' +
-  '<div class="guidance"><div class="idol-speaker"><div class="idol-print" style="background-image:url(' + import.meta.env.BASE_URL + 'assets/art-reboot/yin-cut.png)"></div><div class="speaker">守像猫</div></div><div class="guide-text"><h2 id="guide-title">把灯拖近，找出三个“痴”。</h2><p id="guide" aria-live="polite">第一处已经照亮。先轻点亮处的“痴”，听玉里传回什么。</p></div><button class="hint" data-do="hint">听玉寻字</button></div></section>'
+  '<div class="guidance"><div class="guide-text"><h2 id="guide-title">在灯海里，找三种“痴”。</h2><p id="guide" aria-live="polite">拖动光圈，看清后轻点。三处书形都不一样。</p></div><div class="chi-guide-actions"><button class="hint" data-do="hint">照向一处</button><button class="hint" data-do="chi-toggle" aria-pressed="'+mountain.hard+'">'+(mountain.hard?'高难度 · 字会移位':'普通难度 · 字不移动')+'</button></div></div></section>'
 }
 function render() {
   window.clearTimeout(replayTimer)
   window.clearTimeout(hintTimer);  pointer = null
+  window.clearInterval(chiMoveTimer);window.clearInterval(chiCatTimer)
   const views:Record<Phase,()=>string>={
     comic:()=>comicSpread(art), title:titlePage, path:()=>originChoices(art), map:()=>mountain.draw(art),
     outer:()=>mountain.current?.stop==='boss'?bossEncounter(art,false):encounter(active,false,art,mountain.knotsCleared===0),guide:()=>mountain.current?.stop==='boss'?bossEncounter(art,true):encounter(active,true,art,mountain.knotsCleared===0),
@@ -107,7 +105,7 @@ function render() {
     const host=game.querySelector<HTMLElement>('#mini')
     let assist:()=>boolean
     if(active==='chi'){
-      bindField()
+      bindField();if(mountain.hard)startChiChaos()
       assist=()=>{const i=words.findIndex(w=>w.id!==undefined&&!collected.has(w.id));if(i<0)return false;showHint(false);return true}
     }else{
       const puzzles={yi:bridge,tan:market,chen:testimony,man:perspective}
@@ -125,14 +123,38 @@ function render() {
       }
       ;(host??game.querySelector('.guidance')!).append(help)
     }
-    if(!mountain.knotsCleared&&active==='chi')teachFirstTrial(game,active)
     if(labMode&&mountain.current?.stop!=='boss'&&active!=='yi')(host??game.querySelector('.guidance')!).insertAdjacentHTML('beforeend',labLogic(active))
   }
 }
+function startChiChaos(){
+  const relocate=()=>{
+    if(phase!=='inner'||active!=='chi'||collected.size===3)return
+    words.forEach((w,i)=>{
+      if(collected.has(w.id))return
+      const occupied=new Set(words.filter((_,j)=>j!==i).map(v=>v.x+','+v.y))
+      const options=chiSpots.filter(([x,y])=>!occupied.has(x+','+y))
+      const spot=options[Math.floor(mountain.random()*options.length)]
+      w.x=spot[0];w.y=spot[1]
+      const glyph=document.querySelector<HTMLElement>('[data-glyph="'+i+'"]')!
+      glyph.style.left=w.x+'%';glyph.style.top=w.y+'%'
+      glyph.animate([{opacity:.15},{opacity:1}],{duration:420})
+    })
+    focusAt(focus.x,focus.y)
+    setGuide('灯影刚刚换了位置。','已经找到的不会离开。移动光圈，重新看清剩下的字。')
+  }
+  const runCat=()=>{
+    const cat=document.querySelector<HTMLElement>('.chi-redcat');if(!cat)return
+    cat.classList.remove('running');void cat.offsetWidth;cat.classList.add('running')
+  }
+  chiMoveTimer=window.setInterval(relocate,3600)
+  chiCatTimer=window.setInterval(runCat,5400)
+  window.setTimeout(runCat,900)
+}
 function beginInner(){
   phase='inner';collected.clear();hintActive=false
-  const mirror=mountain.random()<.5
-  words=positions.map(w=>({...w,x:mirror?100-w.x:w.x,y:w.y+Math.round(mountain.random()*6)-3}))
+  const spots=chiSpots.slice()
+  for(let i=spots.length-1;i>0;i--){const j=Math.floor(mountain.random()*(i+1));[spots[i],spots[j]]=[spots[j],spots[i]]}
+  words=positions.map((w,i)=>({...w,x:spots[i][0],y:spots[i][1]}))
   focus={x:words[0].x,y:words[0].y}
 }
 function jumpLab(key:string){
@@ -152,6 +174,7 @@ function jumpLab(key:string){
   active=key as Trial;beginInner();render()
 }
 function advance(key: string) {
+  if(key==='chi-toggle'&&phase==='inner'&&active==='chi'&&mountain.current){mountain.current.hard=!mountain.hard;playCue('turn')}
   if(key==='meet'||key==='join'||key.startsWith('path-'))playCue('jade')
   else if(key==='cross')playCue('step')
   if (phase === 'comic' && (key === 'next' || key === 'previous')) {
@@ -241,7 +264,7 @@ function remind() {
   window.clearTimeout(hintTimer)
   if (collected.size < 3) hintTimer = window.setTimeout(()=>{
     if (phase !== 'inner' || hintActive) return
-    setGuide('听一听玉玦。','可以点“听玉寻字”，让它领你到一道真声附近。')
+    setGuide('需要一处方向。','点“照向一处”，光圈会移到尚未找到的痴字附近。')
   }, 17000)
 }
 function pick(i: number) {
@@ -276,10 +299,10 @@ function pick(i: number) {
   if (n===3) {
     window.clearTimeout(hintTimer);  s.classList.remove('fen')
     echo.textContent='“回来，我在山上。”'; s.classList.add('complete')
-    setGuide('是门那边的声音。','玉玦重新温了起来。带着这个声音，看看山那边。')
-    document.querySelector('.hint')!.outerHTML=action('循声望去','finish'); return
+    setGuide('三种书形都找到了。','回到同一座佛龛，看颜色慢慢回来。')
+    document.querySelector('.hint')!.outerHTML=action('回到佛龛','finish'); return
   }
-  setGuide('这个声音接上了。','“回来，我在……”声音从哪里来？还有最后一个字，拖灯去照照别处。')
+  setGuide('这个书形接上了。','还剩 '+(3-n)+' 处。继续移动光圈，别急着点。')
   remind()
 }
 function bindField() {
@@ -378,12 +401,12 @@ game.addEventListener('keydown', e => {
   advance(e.key === 'ArrowRight' ? 'next' : 'previous')
 })
 const reviewedTrial=new URLSearchParams(location.search).get('scene')
-if(reviewedTrial==='chen'){
-  const layer=mountain.layers.findIndex(nodes=>nodes.some(node=>node.stop==='chen'))
+if(reviewedTrial&&(['chi','chen','man','yi','tan'] as string[]).includes(reviewedTrial)){
+  const layer=mountain.layers.findIndex(nodes=>nodes.some(node=>node.stop===reviewedTrial))
   if(layer>=0){
     for(let i=0;i<layer;i++)mountain.visited.push(mountain.layers[i][0])
-    mountain.current=mountain.layers[layer].find(node=>node.stop==='chen')!
-    active='chen';phase='outer'
+    mountain.current=mountain.layers[layer].find(node=>node.stop===reviewedTrial)!
+    active=reviewedTrial as Trial;phase='outer'
   }
 }
 render()

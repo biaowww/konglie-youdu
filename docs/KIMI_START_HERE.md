@@ -1,6 +1,6 @@
 # 给 Kimi Code 的接手提示词
 
-**当前入口（2026-12-09）**　以 `docs/PROJECT_SSOT.md` 和 `docs/FUSION.md` 最新一节为准。源码主线为 `develop`；玩家版是 https://biaowww.github.io/konglie-youdu/fusion/ ，同源码测试版为 `?lab=1`。五关恢复完整场景，纪事恢复具体原画，红猫统一水彩长毛形象；已筛选的中段 GPT 动效接回。测试版另有接物与滑动消除独立原型，未替换正式五关。叙事与玩法评审原稿分别为 `docs/NARRATIVE_REVIEW.md`、`docs/GAMEPLAY_REVIEW.md`。下方 11 月内容只作历史交接，不再描述当前玩法或资产状态。
+**当前入口（2026-12-09）**　以 `docs/PROJECT_SSOT.md` 和 `docs/FUSION.md` 最新一节为准。源码主线为 `develop`；玩家版是 https://biaowww.github.io/konglie-youdu/fusion/ ，同源码测试版为 `?lab=1`。痴关按三张原画重做为追赶、佛龛、灯海与同机位复色，可用 `?scene=chi` 直达；其他四关保留完整场景但标为 `Teaser · to be finished`，纪事恢复具体原画，红猫统一水彩长毛形象；已筛选的中段 GPT 动效接回。测试版另有接物与滑动消除独立原型，未替换正式五关。叙事与玩法评审原稿分别为 `docs/NARRATIVE_REVIEW.md`、`docs/GAMEPLAY_REVIEW.md`。下方 11 月内容只作历史交接，不再描述当前玩法或资产状态。
 
 **11 月 29 日接手入口**　请取 feature/mountain-pass，先阅读 docs/MOUNTAIN_PASS.md，再读下方 11 月 28 日以前的开发要求和资产路径。新试玩 https://biaowww.github.io/youdu-ink-preview/mountain-pass/?v=60507bc 。源码包《空裂游渡-横屏山径-源码与验收.zip》。请优先评审忿阻路的实际后果，用落瓦巷试跑「引子 → 选择 → 解谜 → 结果」。这两项目前是融合规划。
 

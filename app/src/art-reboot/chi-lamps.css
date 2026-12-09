@@ -1,9 +1,0 @@
-.inner .plate.chi-scene{object-fit:contain;background:#e8e5da}
-.oil-lamps{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.oil-lamps i{position:absolute;width:26px;height:29px;border:0;background:none;box-shadow:none;opacity:.5;animation:oil-drift 8s ease-in-out infinite alternate}
-.oil-lamps i:before{content:'';position:absolute;left:1px;right:1px;top:4px;height:9px;border:0;border-top:2px solid #465247;border-bottom:2px solid #465247;border-radius:42%;box-shadow:0 4px 0 #465247;transform:rotate(-2deg)}
-.oil-lamps i:after{content:'';position:absolute;left:4px;top:24px;width:2.5px;height:2.5px;background:#465247;border-radius:50%;box-shadow:7px 1px #465247,14px -1px #465247}
-.oil-lamps i:nth-child(1){left:9%;top:17%;animation-delay:-2s}.oil-lamps i:nth-child(2){left:34%;top:13%;animation-delay:-5s}.oil-lamps i:nth-child(3){left:61%;top:15%;animation-delay:-3s}.oil-lamps i:nth-child(4){left:84%;top:24%;animation-delay:-7s}.oil-lamps i:nth-child(5){left:18%;top:39%;animation-delay:-1s}.oil-lamps i:nth-child(6){left:47%;top:36%;animation-delay:-4s}.oil-lamps i:nth-child(7){left:74%;top:45%;animation-delay:-6s}.oil-lamps i:nth-child(8){left:11%;top:65%;animation-delay:-2.5s}.oil-lamps i:nth-child(9){left:34%;top:72%;animation-delay:-5.5s}.oil-lamps i:nth-child(10){left:59%;top:68%;animation-delay:-3.5s}.oil-lamps i:nth-child(11){left:84%;top:75%;animation-delay:-6.5s}.oil-lamps i:nth-child(12){left:48%;top:86%;animation-delay:-1.5s}
-.oil-lamps i:nth-child(3n){opacity:.34}.oil-lamps i:nth-child(2n){transform:scale(.85)}
-@keyframes oil-drift{from{translate:-3px -5px}to{translate:4px 6px}}
-@media(prefers-reduced-motion:reduce){.oil-lamps i{animation:none}}

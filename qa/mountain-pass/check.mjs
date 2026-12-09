@@ -212,17 +212,27 @@ async function play(mobile,seed,mode) {
       continue
     }
     const bossRoute=await exists('[data-boss-intro]')
-    const outer=await ev('document.querySelector(".crossing .grey")?.src')
-    if(!stage){check('可触碰画中的神像',await exists('.shrine-insert'));await tap('.shrine-insert')}
-    else await go('meet')
-    await ev('document.querySelector(".clue-cut img").decode()')
-    const inside=await ev('document.querySelector(".clue-cut img").src')
-    check('表里采用完整场景',bossRoute?inside.endsWith("story-affidavit-v1.webp"):inside!==outer&&inside.includes('/inside-'))
-    const kind=bossRoute?'boss':inside.match(/inside-([a-z]+)\.webp/)[1]
+    const chiRoute=await exists('.chi-approach')
+    let kind='',inside=''
+    if(chiRoute){
+      check('痴先展示红黑猫追赶CG',await ev('document.querySelector(".chi-chase-frame img").src.endsWith("inside-chi.webp")'))
+      await go('meet')
+      check('触碰神像前为灰白原画佛龛',await ev('document.querySelector(".grey-scene img").src.endsWith("chi-shrine-original.webp")'))
+      inside=await ev('document.querySelector(".grey-scene img").src');kind='chi'
+      await tap('.chi-station')
+    }else{
+      const outer=await ev('document.querySelector(".crossing .grey")?.src')
+      if(!stage){check('可触碰画中的神像',await exists('.shrine-insert'));await tap('.shrine-insert')}
+      else await go('meet')
+      await ev('document.querySelector(".clue-cut img").decode()')
+      inside=await ev('document.querySelector(".clue-cut img").src')
+      check('表里采用完整场景',bossRoute?inside.endsWith("story-affidavit-v1.webp"):inside!==outer&&inside.includes('/inside-'))
+      kind=bossRoute?'boss':inside.match(/inside-([a-z]+)\.webp/)[1]
+      check('未解线索保持灰阶',await ev('getComputedStyle(document.querySelector(".clue-cut img")).filter.includes("grayscale(1)")'))
+      if(!stage){await filmPlayed('.shrine-response');await take('shrine')}
+      await go('enter')
+    }
     device['kind-'+stage]=kind
-    check('未解线索保持灰阶',await ev('getComputedStyle(document.querySelector(".clue-cut img")).filter.includes("grayscale(1)")'))
-    if(!stage){await filmPlayed('.shrine-response');await take('shrine')}
-    await go('enter')
     for(let i=0;i<100;i++){
       if(await ev('document.querySelector("#climb-theme").dataset.score==="puzzle"&&Math.abs(document.querySelector("#climb-theme").volume-'+referenceVolume*Math.pow(10,-10/20)+')<.012'))break
       await pause(100)
@@ -231,12 +241,7 @@ async function play(mobile,seed,mode) {
     check('使用解谜专属变奏 '+stage,await ev('document.querySelector("#climb-theme").dataset.score==="puzzle"&&document.querySelector("#climb-theme").currentSrc.endsWith("/puzzle-theme-seedance.flac")'))
     check('解谜音乐比地图低约十分贝 '+stage,await ev('Math.abs(document.querySelector("#climb-theme").volume-'+referenceVolume*Math.pow(10,-10/20)+')<.012'))
     if(!stage){
-      check(kind==='chi'?'首关痴由隐示范':'非古寺首关不凭空出现隐',kind==='chi'?await exists('.first-gesture'):!await exists('.first-gesture'))
-      if(kind==='chi'){
-        await ev('document.querySelector(".first-gesture img").decode()')
-        check('关内隐头像使用透明派生图',await ev('document.querySelector(".first-gesture img").src.endsWith("/yin-cut.png") && document.querySelector(".first-gesture img").naturalWidth>0'))
-      }
-      if(kind==='chi')check('关内常驻隐头像格式正确',await ev('document.querySelector(".idol-print").style.backgroundImage.includes("yin-cut.png")'))
+      check(kind==='chi'?'痴使用三种书形而非旧教学':'非古寺首关不凭空出现隐',kind==='chi'?await ev('document.querySelectorAll(".chi-glyph").length===3&&document.querySelectorAll(".chi-glyph span").length===2&&document.querySelector(".chi-variant-2 img")!==null'):!await exists('.first-gesture'))
       await take('inner-'+kind)
     }
     if(kind==='chen'||kind==='man')await take(kind+'-puzzle')
@@ -248,7 +253,7 @@ async function play(mobile,seed,mode) {
       })`)}
       check('终关只有一扇门且统一红猫',await ev('document.querySelector("#game").dataset.place==="守闩终关"&&!document.querySelector(".world-pair")&&document.querySelector(".boss-art").src.endsWith("story-affidavit-v1.webp")'))
     }
-    check('进入对应关卡绘景',await ev('Array.from(document.querySelectorAll("#field img,.trial-portrait img"),x=>x.src)').then(list=>kind==='boss'?list.some(src=>src.endsWith("/story-affidavit-v1.webp")):kind==='chen'?list.some(src=>src.endsWith("/chen-scene-v1.webp")):kind==='yi'?list.some(src=>src.endsWith("/yi-bridge-v1.webp")):kind==='man'?list.some(src=>src.endsWith("/man-cooperation-v1.webp")):kind==='tan'?list.some(src=>src.endsWith("/tan-market-v1.webp")):kind==='chi'?list.some(src=>src.endsWith("/chi-temple-v1.webp")):list.includes(inside)))
+    check('进入对应关卡绘景',await ev('Array.from(document.querySelectorAll("#field img,.trial-portrait img"),x=>x.src)').then(list=>kind==='boss'?list.some(src=>src.endsWith("/story-affidavit-v1.webp")):kind==='chen'?list.some(src=>src.endsWith("/chen-scene-v1.webp")):kind==='yi'?list.some(src=>src.endsWith("/yi-bridge-v1.webp")):kind==='man'?list.some(src=>src.endsWith("/man-cooperation-v1.webp")):kind==='tan'?list.some(src=>src.endsWith("/tan-market-v1.webp")):kind==='chi'?list.some(src=>src.endsWith("/chi-lamp-field-original.webp")):list.includes(inside)))
     check('探灯只作为通用观察辅助',pathKind==='flame'?await exists('[data-ask-slip]')&&!await exists('[data-relic]'):!await exists('[data-ask-slip]'))
     if(stage===0){
       const field=await content('#mini').catch(()=>content('#count'))
@@ -266,13 +271,14 @@ async function play(mobile,seed,mode) {
       check('提示不消耗货币',await ev('!document.querySelector("[data-ask-slip]").disabled'))
     }
     if(await exists('#field')){
-      check('痴有十二盏三横线简笔灯',await ev('document.querySelectorAll(".oil-lamps i").length===12&&!document.querySelector(".fen-plate")&&document.querySelector(".chi-scene").naturalWidth===1536&&document.querySelector(".chi-scene").naturalHeight===864'))
+      check('痴使用原画灯海与三种书形',await ev('document.querySelector(".chi-lamp-field").naturalWidth>0&&document.querySelectorAll(".chi-glyph").length===3&&document.querySelector(".chi-variant-0 span")!==null&&document.querySelector(".chi-variant-1 span")!==null&&document.querySelector(".chi-variant-2 img")!==null'))
       solved.push('痴')
-      for(let i=0;i<3;i++){
-        if(await ev('document.querySelector("[data-glyph=\\"'+i+'\\"]").disabled'))continue
-        const from=await point('[data-glyph="0"]'),to=await point('[data-glyph="'+i+'"]')
-        if(i)await drag(from,to)
-        await tap('[data-glyph="'+i+'"]')
+      for(let n=0;n<3;n++){
+        await tap('[data-do=hint]')
+        const lit=await ev('Array.from(document.querySelectorAll(".chi-glyph.lit:not(.taken)"),el=>el.dataset.glyph)')
+        if(!lit.length)throw Error('no currently lit chi glyph')
+        await tap('[data-glyph="'+lit[0]+'"]')
+        check('当前灯影可收回 '+(n+1),await ev('document.querySelector("#count").textContent.trim()==="'+(n+1)+' / 3"'))
       }
       await go('finish')
     }else if(await exists('[data-boss-stage]')){
@@ -371,12 +377,16 @@ async function play(mobile,seed,mode) {
       await tap('[data-confirm]')
     }
     check('顺利解结 '+solved.at(-1),await phase()==='clear')
-    await ev('document.querySelector(".outcome .story-art").decode()')
-    if(kind==='boss')check('终关统一红猫形象',await ev('document.querySelector(".outcome .story-art").src.endsWith("story-affidavit-v1.webp")'))
-    else if(kind==='yi')check('疑使用独立过关图',await ev('document.querySelector(".outcome .story-art").src.endsWith("after-yi-v1.webp")'))
-    else check('关卡专属结果画',await ev('document.querySelector(".outcome .story-art").src.endsWith("after-'+kind+'.webp")'))
-    if(kind==='boss'||kind==='yi')check('终关与疑不强制播放视频',await ev('!document.querySelector(".outcome video")'))
-    else await filmPlayed('.outcome')
+    if(kind==='chi'){
+      check('痴回到同机位佛龛并复色',await ev('document.querySelector(".restored-scene img").src==='+JSON.stringify(inside)+'&&document.querySelector(".colour-return")!==null&&!document.querySelector(".outcome video")'))
+    }else{
+      await ev('document.querySelector(".outcome .story-art").decode()')
+      if(kind==='boss')check('终关统一红猫形象',await ev('document.querySelector(".outcome .story-art").src.endsWith("story-affidavit-v1.webp")'))
+      else if(kind==='yi')check('疑使用独立过关图',await ev('document.querySelector(".outcome .story-art").src.endsWith("after-yi-v1.webp")'))
+      else check('关卡专属结果画',await ev('document.querySelector(".outcome .story-art").src.endsWith("after-'+kind+'.webp")'))
+      if(kind==='boss'||kind==='yi')check('终关与疑不强制播放视频',await ev('!document.querySelector(".outcome video")'))
+      else await filmPlayed('.outcome')
+    }
     await take('outcome-'+kind)
     check('每结都有完整过场回声',kind==='boss'||await ev('document.querySelector(".story-copy>p").textContent.length>10&&!document.querySelector(".story-copy>p").textContent.includes("undefined")'))
     pigment+=hard?2:1

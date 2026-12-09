@@ -1,0 +1,29 @@
+.chi-chase-frame,.chi-shrine-scene{position:absolute;inset:0;overflow:hidden;background:#eee9dc}
+.chi-chase-frame img{display:block;width:100%;height:100%;object-fit:contain;animation:chi-chase 3.8s ease-in-out infinite alternate}
+.chi-chase-frame:after{content:'';position:absolute;left:18%;right:14%;bottom:12%;height:2px;background:#695d4930;filter:blur(2px);animation:chi-path 1.8s ease-in-out infinite}
+@keyframes chi-chase{from{transform:translateX(-.5%) scale(1.01)}to{transform:translateX(.7%) scale(1.025)}}
+@keyframes chi-path{50%{opacity:.2;transform:translateX(3%)}}
+.chi-shrine-scene>img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.grey-scene>img{filter:grayscale(1) contrast(.92)}
+.chi-lamp-flicker{position:absolute;left:32.5%;top:66%;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#c69a4b99 0 8%,#b87c3538 20%,transparent 68%);mix-blend-mode:multiply;animation:chi-flicker 1.9s ease-in-out infinite;pointer-events:none}
+@keyframes chi-flicker{0%,100%{opacity:.35;transform:scale(.82)}45%{opacity:.9;transform:scale(1.12)}65%{opacity:.5;transform:scale(.96)}}
+.chi-station{position:absolute;z-index:4;right:28%;top:5%;width:120px;min-height:150px;border:0;background:transparent;color:#3c493e;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;cursor:pointer}
+.chi-station img{width:100px;height:100px;object-fit:contain;mix-blend-mode:multiply}.chi-station span{border-bottom:1px solid #8a7654;padding:5px 8px}
+.restored-scene>img{animation:chi-colour-return 2.4s ease-out both}
+.colour-return{position:absolute;inset:0;background:radial-gradient(circle at 34% 64%,#c49a5166,transparent 13%),radial-gradient(circle at 25% 37%,#7d917052,transparent 29%),radial-gradient(circle at 80% 40%,#7a8c7750,transparent 34%);mix-blend-mode:multiply;pointer-events:none;animation:chi-wash-return 2.4s ease-out both}
+@keyframes chi-colour-return{from{filter:grayscale(1) contrast(.9)}to{filter:grayscale(0) saturate(1.35) contrast(1.02)}}
+@keyframes chi-wash-return{from{opacity:0}to{opacity:1}}
+.chi-restored .after-scene{min-height:360px}.chi-restored .chi-shrine-scene{position:absolute;inset:0}
+.chi-lamp-sea .chi-lamp-field{object-fit:cover;object-position:center}
+.chi-lamp-sea .fog{background:radial-gradient(circle at var(--fx) var(--fy),transparent 0 calc(var(--radius)*.72),#34433c18 var(--radius),#26383288 calc(var(--radius)*1.45),#26383299);backdrop-filter:blur(4px)}
+.chi-glyph{background:none;text-shadow:none;mix-blend-mode:multiply;opacity:.7;cursor:pointer}
+.chi-glyph span{display:block;font-size:1.35em;font-weight:400}.chi-variant-0 span{font-family:归山题字,serif;transform:rotate(-8deg) scaleX(.88)}.chi-variant-1 span{font-family:山中字,serif;transform:rotate(7deg) scaleY(1.12)}
+.chi-glyph img{display:block;width:100px;max-width:none;height:110px;object-fit:contain;filter:contrast(1.5) brightness(.82);mix-blend-mode:multiply}
+.chi-glyph.lit{background:radial-gradient(ellipse,#f0e4c969,transparent 72%);text-shadow:none;opacity:1}
+.chi-guide-actions{display:flex;gap:8px;flex-wrap:wrap}.chi-guide-actions button[aria-pressed="true"]{color:#8c4d36;border-color:#8c4d36}
+.chi-redcat{position:absolute;z-index:5;left:-25%;bottom:13%;width:150px;height:125px;pointer-events:none;opacity:0;background:#a05243;-webkit-mask:url('../../public/assets/you-icon.webp') center/contain no-repeat;mask:url('../../public/assets/you-icon.webp') center/contain no-repeat;filter:drop-shadow(0 2px 2px #eee5d0)}
+.chi-redcat.running{animation:chi-cat-run 1.65s cubic-bezier(.3,.05,.7,.95) both}
+@keyframes chi-cat-run{0%{left:-24%;opacity:0;transform:translateY(0) scale(.72)}12%{opacity:.72}35%{transform:translateY(-34px) scale(.82)}60%{transform:translateY(4px) scale(.9)}85%{opacity:.65}100%{left:108%;opacity:0;transform:translateY(-18px) scale(.96)}}
+.teaser-label{position:absolute;left:20px;top:50px;z-index:4;padding:3px 7px;border:1px solid #9c8a6b;background:#eee5d2d9;color:#7b5c43;font-size:10px;font-style:normal;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){.chi-station{right:3%;top:26%;width:88px;min-height:115px}.chi-station img{width:72px;height:72px}.chi-station span{font-size:11px}.chi-glyph img{width:76px;height:84px}.chi-redcat{width:100px;height:88px}.chi-lamp-flicker{left:31%;top:64%}.teaser-label{left:10px;top:42px}.chi-guide-actions{gap:4px}}
+@media(prefers-reduced-motion:reduce){.chi-chase-frame img,.chi-chase-frame:after,.chi-lamp-flicker,.restored-scene>img,.colour-return{animation:none}.chi-redcat.running{animation:none;opacity:0}}
