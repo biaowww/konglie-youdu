@@ -24,22 +24,24 @@ try{
   async function tap(selector){const p=await point(selector);await press(p);await release(p);await pause(100)}
   async function shot(name){await pause(180);const r=await call('Page.captureScreenshot',{format:'jpeg',quality:84});fs.writeFileSync(path.join(output,'1209-chi-'+name+(mobile?'-touch':'')+'.jpg'),Buffer.from(r.data,'base64'))}
   const url=new URL(base);url.searchParams.set('scene','chi');await call('Page.navigate',{url:url.href});for(let i=0;i<60&&!await ev('document.querySelector(".chi-approach")');i++)await pause(100)
-  check('追赶CG红猫在前黑猫在后',await ev('document.querySelector(".chi-chase-frame img").src.endsWith("inside-chi.webp")'));await shot('chase')
-  await tap('[data-do=meet]');check('灰白佛龛只有进入操作',await ev('document.querySelector(".grey-scene")!==null&&document.querySelectorAll(".chi-station").length===1&&!document.querySelector(".shrine-response video")'))
-  const shrine=await ev('document.querySelector(".grey-scene img").src');await shot('shrine');await tap('.chi-station')
+  check('追赶CG有前后角色与真实步行帧',await ev('document.querySelector(".chase-background").src.endsWith("inside-chi.webp")&&document.querySelector(".chase-red").src.endsWith("fen-red.webp")&&document.querySelector(".chase-black").src.endsWith("you-walk-alpha.webp")'));await shot('chase')
+  await tap('[data-do=meet]');check('沿用触像CG且无独立神像',await ev('document.querySelector(".chi-contact-scene>img").src.endsWith("shrine-contact.webp")&&document.querySelectorAll(".chi-station").length===1&&document.querySelectorAll(".chi-station img").length===0&&!document.querySelector(".shrine-response video")'))
+  await shot('shrine');await tap('.chi-station');await pause(1000)
   check('触碰神像进入原画灯海',await ev('document.querySelector(".chi-lamp-field").src.endsWith("chi-lamp-field-original.webp")&&document.querySelectorAll(".chi-glyph").length===3'))
-  check('三种书形含两种打包字体与原画字',await ev('document.querySelectorAll(".chi-glyph span").length===2&&document.querySelector(".chi-variant-2 img").src.endsWith("chi-glyph-2.png")'))
+  check('三种可辨认书形有不同大小与墨色',await ev('document.querySelectorAll(".chi-glyph span").length===3&&new Set(Array.from(document.querySelectorAll(".chi-glyph"),el=>getComputedStyle(el).width)).size===3&&new Set(Array.from(document.querySelectorAll(".chi-glyph"),el=>getComputedStyle(el).color)).size===3'))
+  await pause(1000);check('普通难度也有红猫干扰',await ev('document.querySelector(".chi-redcat").classList.contains("running")'))
   const fx=await ev('document.querySelector("#field").style.getPropertyValue("--fx")');const from=await point('#field'),to={x:from.x+100,y:from.y+60};await press(from);for(let i=1;i<=4;i++){const p={x:from.x+(to.x-from.x)*i/4,y:from.y+(to.y-from.y)*i/4};if(mobile)await call('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...p,id:1}]});else await call('Input.dispatchMouseEvent',{type:'mouseMoved',...p,button:'left',buttons:1})}await release(to);await pause(100)
   check('拖动真实移动探灯',fx!==await ev('document.querySelector("#field").style.getPropertyValue("--fx")'));await shot('lamp-sea')
   const before=await ev('Array.from(document.querySelectorAll(".chi-glyph"),el=>el.style.left+","+el.style.top)');await tap('[data-do=chi-toggle]');check('可切换高难度',await ev('document.querySelector("#game").dataset.difficulty==="hard"&&document.querySelector("[data-do=chi-toggle]").getAttribute("aria-pressed")==="true"'))
-  await pause(3900);const after=await ev('Array.from(document.querySelectorAll(".chi-glyph"),el=>el.style.left+","+el.style.top)');check('高难度让未找到的字移位',JSON.stringify(before)!==JSON.stringify(after))
-  check('同轮廓红猫短暂跑场',await ev('document.querySelector(".chi-redcat").classList.contains("running")&&getComputedStyle(document.querySelector(".chi-redcat")).maskImage.includes("you-icon")'))
+  await pause(5600);const after=await ev('Array.from(document.querySelectorAll(".chi-glyph"),el=>el.style.left+","+el.style.top)');check('高难度让未找到的字移位',JSON.stringify(before)!==JSON.stringify(after))
+  for(let i=0;i<25&&!await ev('document.querySelector(".chi-redcat").classList.contains("running")');i++)await pause(100)
+  check('两档均为真实红猫跑场',await ev('document.querySelector(".chi-redcat").src.endsWith("fen-red.webp")&&document.querySelector(".chi-redcat").classList.contains("running")&&getComputedStyle(document.querySelector(".chi-redcat")).maskImage==="none"'))
   await tap('[data-do=hint]');let lit=await ev('Array.from(document.querySelectorAll(".chi-glyph.lit:not(.taken)"),el=>el.dataset.glyph)');check('提示只照向未找到区域',lit.length>0);const first=lit[0];await tap('[data-glyph="'+first+'"]');check('找到一字后计数更新',await ev('document.querySelector("#count").textContent.trim()==="1 / 3"'))
   const fixedSelector='[data-glyph="'+first+'"]'
   const fixed=await ev(`document.querySelector(${JSON.stringify(fixedSelector)}).style.left+","+document.querySelector(${JSON.stringify(fixedSelector)}).style.top`);await pause(3900);check('已找到的字不移动',fixed===await ev(`document.querySelector(${JSON.stringify(fixedSelector)}).style.left+","+document.querySelector(${JSON.stringify(fixedSelector)}).style.top`))
   await tap('[data-do=chi-toggle]');for(let n=1;n<3;n++){await tap('[data-do=hint]');lit=await ev('Array.from(document.querySelectorAll(".chi-glyph.lit:not(.taken)"),el=>el.dataset.glyph)');if(!lit.length)throw Error('no lit glyph');await tap('[data-glyph="'+lit[0]+'"]')}
   check('三种痴字均可找到',await ev('document.querySelector("#count").textContent.trim()==="3 / 3"&&document.querySelector("[data-do=finish]")!==null'));await tap('[data-do=finish]')
-  check('回到同机位佛龛并复色',await ev('document.querySelector("#game").dataset.phase==="clear"&&document.querySelector(".restored-scene img").src==='+JSON.stringify(shrine)+'&&document.querySelector(".colour-return")!==null&&!document.querySelector(".outcome video")'))
+  check('回到同机位佛龛并复色',await ev('document.querySelector("#game").dataset.phase==="clear"&&document.querySelector(".restored-under").src.endsWith("chi-shrine-original.webp")&&document.querySelector(".restored-colour").src.endsWith("chi-scene.webp")&&document.querySelector(".colour-return")!==null&&!document.querySelector(".chi-lamp-flicker")&&!document.querySelector(".outcome video")'))
   await pause(2500);await shot('restored');check('桌面或触屏无浏览器资源错误',problems.length===0)
   await send('Target.closeTarget',{targetId})
 }catch(error){problems.push(String(error));process.exitCode=1}

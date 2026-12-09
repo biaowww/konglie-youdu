@@ -4,15 +4,26 @@
 测试版：https://biaowww.github.io/konglie-youdu/fusion/?lab=1
 分场景试听：https://biaowww.github.io/konglie-youdu/fusion/listening.html
 
-## 1209 · 痴关三幕原画流程重做
+## 1210 · 最小可玩单元、横向卷轴与参考图生图
 
-- 本轮只重做痴，其他四关在地图与场景中标记 `Teaser · to be finished`，不把可通关等同于设计完成。`?scene=chi` 可直接评审，不必每次走完整地图。
-- 三幕为：现有 `inside-chi.webp` 红黑猫追赶 CG → `chi-shrine-original.webp` 灰白佛龛与灯芯闪烁 → 触碰神像进入 `chi-lamp-field-original.webp` 原画灯海。找到三字后回到与佛龛完全相同的图像和机位，以青绿、暖色与灯芯闪烁完成复色，不切换另一张结算 CG。
-- 三个目标采用两套随游戏打包的书法字和一处原画痴字；普通难度固定，高难度每约 3.6 秒移动尚未找到的字，已找到的不移动。红猫使用黑猫同一原画轮廓的红色遮罩，短暂跑场，不引入另一套角色画风。
-- 三张原画及原画字形均由 `tools/prepare_assets.py` 从 Drive 只读原稿派生；神像按钮背景已透明化。其他历史缺失素材仍按 manifest 如实记录，未伪造补齐。
-- 本地模型目录当前只安装 Flux.1 dev Q8，没有第二套 SDXL／Checkpoint。实际 Flux 小样 seed 71431、20 steps、1024²、36.1 秒；结果偏写实古街且出现人物与伪文字，不符合原画风格，未采用。它只证明本地可运行与速度，不证明风格适合。
-- AutoDL 的模型应下载到云端实例而不是 Mac；当前未完成的是软件包依赖，不是 GPU 硬件故障。按主创要求本轮先测本地，未继续安装云端或下载模型。
-- Claude 评审 Markdown 与用量 JSON 已复制到 `ai-playground`，不再只提供本地相对链接。叙事 Word 与玩法 Word 内容不同；Drive 版用于批注，`release/` 版仅作备份。
+- 当前只把痴作为完整示范，其他四关继续标记 `Teaser · to be finished`。追赶场景同时使用 `inside-chi.webp`、透明红猫和带实际步行帧的 `you-walk-alpha.webp`，不再只是镜头缩放。
+- 触像直接沿用 `shrine-contact.webp`，没有另贴独立神像。点击后以原画灯海从半玉位置扩散溶解进入玩法，不再硬切场景；移除位置错误的灯芯光点。
+- 三个目标使用三套可辨认书形，大小、墨色、透明度不同，未照亮时压淡，找到后模糊消散。无法辨认的原画裁切字不再进入界面。普通和高难度均使用 `fen-red.webp` 透明红猫跑场；普通约 11 秒一次、高难度约 5.4 秒一次。高难度约 5.2 秒移动未找到的字，已找到的不移动。
+- 结算使用 `chi-shrine-original.webp` 与 `chi-scene.webp` 的同机位复色淡入，不用错位光点或另一张叙事 CG 代替。
+- 地图保持原路网模型与 19 节点，只把视图改成左到右的宣纸卷轴。桌面展开，375px 竖屏和 812px 横屏均可横向滑动；选路后滚动到下一层。修复了过宽内容被居中裁掉、内层隐藏滚动导致点击落空的问题。节点带短字，点击区唯一，其余四关明确标 teaser。
+- 非技术地图说明见 `docs/MAP_REVIEW.md`，Drive 副本为 `ai-playground/游渡-横向卷轴地图设计说明.md`。
+
+### 同原图、同提示词的模型对比
+
+| 方式 | 实测 | 本次结果 |
+|---|---|---|
+| 本地 Flux t2i，纯提示词 | 1024²、20 steps、36.1 秒 | 偏写实古街并出现人物与伪文字，不采用 |
+| 本地 Flux img2img，参考佛龛、denoise 0.38 | 1872×1360、20 steps、253.7 秒 | 构图与笔触位置最接近原图，适合慢速打磨一致性关键帧 |
+| OpenRouter GPT Image Sunburst medium，参考同一佛龛 | 1536×1152、43.4 秒、3123 tokens、$0.053745 | 水粉晕染自然，但会重组部分笔触，适合允许再创作的关键 CG |
+
+- 本地新工作流为 `kl_chi_shrine_img2img_flux_mac_v002.json`，提示词由实际调用的 `anthropic/claude-sonnet-5.5` 生成；没有使用 Sonnet 4.6。候选图分别为 `20261210_test_chi_shrine_img2img_71431.png` 与 `20261210_test_chi_shrine_gpt_ref.png`，均留在既有分类目录，未直接当成定稿接入。
+- 本地 ComfyUI 已由 LaunchAgent 保持运行，`https://offcircle-studios.local:9444` 与 8188 实测可用；模型仍只在 MacSSD，没有下载到 Mac 原机硬盘。
+- AutoDL 使用 RTX 5090，模型应下载到云端实例。默认 PyPI 是连接超时，阿里镜像则缺少指定新版前端包，二者不是同一问题；云端生图是否可用必须以实际依赖完成和出图为准，不能只看 CUDA 正常。
 
 ## 1209 · 具体美术回调与双玩法原型
 
