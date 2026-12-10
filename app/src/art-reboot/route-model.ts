@@ -13,31 +13,33 @@ export function generateRoute(seed:number){
   const random=seeded(seed)
   const themes:Trial[]=['chi','chen','man','yi','tan']
   for(let i=themes.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[themes[i],themes[j]]=[themes[j],themes[i]]}
-  const specs:{id:string,xs:number[],y:number,stop?:RouteStop}[]=[
+  const specs:{id:string,xs:number[],y:number,stop?:RouteStop,stops?:RouteStop[]}[]=[
     {id:'foothill',xs:[28,50,72],y:82},
     {id:'switchback',xs:[22,42,58,78],y:70},
     {id:'whisper',xs:[35,65],y:59,stop:'memory'},
     {id:'hollow',xs:[30,70],y:48},
     {id:'saddle',xs:[30,70],y:37},
     {id:'ridge',xs:[30,70],y:27},
+    {id:'afterglow',xs:[30,70],y:21,stops:['memory','tea']},
+    {id:'omen',xs:[30,70],y:15,stops:['tea','memory']},
   ]
   let trial=0
   const tiers:RouteNode[][]=specs.map(spec=>{
-    const stop=spec.stop??themes[trial++]
+    const theme=spec.stop??themes[trial++]
     return spec.xs.map((x,index)=>({
       id:spec.id+'-'+index,
-      stop,
+      stop:spec.stops?.[index]??theme,
       pos:[x,spec.y] as Point,
-      hard:stop!=='memory'&&index===1,
-      ...(!spec.stop?{theme:stop as Trial}:{})
+      hard:!spec.stop&&!spec.stops&&index===1,
+      ...(!spec.stop&&!spec.stops?{theme:theme as Trial}:{})
     }))
   })
   const layers:RouteNode[][]=[
     [{id:'start',stop:'start',pos:start,hard:false}],
     ...tiers,
-    [{id:'mountain-echo',stop:'eaves',pos:[50,21],hard:false}],
-    [{id:'summit-boss',stop:'boss',pos:[50,14],hard:true}],
-    [{id:'summit',stop:'top',pos:[50,7],hard:false}],
+    [{id:'mountain-echo',stop:'eaves',pos:[50,9],hard:false}],
+    [{id:'summit-boss',stop:'boss',pos:[40,5],hard:true}],
+    [{id:'summit',stop:'top',pos:[60,1],hard:false}],
   ]
   const edges:RouteEdge[]=[]
   const join=(a:RouteNode,b:RouteNode)=>{

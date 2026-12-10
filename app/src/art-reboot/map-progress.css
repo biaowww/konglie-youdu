@@ -110,3 +110,8 @@
 
 .five-map .landmark{height:58px}.five-map .landmark small{display:block;margin-top:2px;font-family:归山题字,"Kaiti SC",serif;font-size:16px;font-weight:400;line-height:1;color:currentColor;text-shadow:0 1px 3px #fffae8;background:none;letter-spacing:0}
 .five-map .landmark.stop-top small,.five-map .landmark.stop-boss small{font-size:18px}
+
+.atlas.five-map .map-paint{border-inline:0;background-image:repeating-linear-gradient(7deg,transparent 0 17px,#796b4609 18px,transparent 19px 37px),repeating-linear-gradient(93deg,transparent 0 31px,#fff8e318 32px,transparent 33px 61px),linear-gradient(90deg,#6b4b2b12,transparent 5%,transparent 95%,#6b4b2b12),url('./grain.png');box-shadow:inset 18px 0 22px -20px #563a22,inset -18px 0 22px -20px #563a22,0 5px 12px #594d3230}
+.five-map .map-paint:before,.five-map .map-paint:after{top:-8px;bottom:-8px;width:17px;border:1px solid #5b432e;border-radius:45%;background:linear-gradient(90deg,#3e2e20,#9c7b4f 22%,#d9c08a 46%,#80613b 72%,#33251a);box-shadow:3px 3px 7px #3f2d2059,inset 1px 0 2px #ead7a966;z-index:6}
+.five-map .map-paint:before{left:-7px}.five-map .map-paint:after{right:-7px}
+.five-map .map-paint>.map-legend:after{content:'卷';display:grid;place-items:center;position:absolute;right:5px;bottom:3px;width:21px;height:21px;border:1px solid #9b5139;color:#9b5139;font-family:归山题字,serif;font-size:14px;transform:rotate(-7deg);opacity:.72}

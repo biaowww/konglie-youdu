@@ -105,6 +105,7 @@ export class Mountain{
   kind(n:Node){
     if(n.stop==='top')return '交界'
     if(n.stop==='memory')return '未知'
+    if(n.stop==='tea')return '歇脚'
     if(n.stop==='eaves')return '回声'
     if(n.stop==='boss')return '最终揭示'
     return (this.difficulty(n)?'险关':'普通关')+'·'+sites[n.stop].poison
@@ -137,6 +138,7 @@ export class Mountain{
     }).join('')
     const routeNote=(n:Node)=>{
       if(n.stop==='memory')return '一件小事 · 不消耗墨色'
+      if(n.stop==='tea')return '歇脚 · 不消耗墨色'
       if(n.stop==='eaves')return '听半山旧事'
       if(n.stop==='boss')return '最终揭示 · 山色二墨'
       if(n.stop==='top')return '回应那个人的暗号'

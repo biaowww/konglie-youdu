@@ -3,7 +3,11 @@
   "mobile": true,
   "checks": [
     {
-      "label": "追赶CG有前后角色与真实步行帧",
+      "label": "追赶只使用原画衍生整幅视频",
+      "pass": true
+    },
+    {
+      "label": "追赶视频实际解码",
       "pass": true
     },
     {
@@ -16,6 +20,10 @@
     },
     {
       "label": "三种可辨认书形有不同大小与墨色",
+      "pass": true
+    },
+    {
+      "label": "原灯影位于文字前方形成遮挡",
       "pass": true
     },
     {
@@ -52,6 +60,14 @@
     },
     {
       "label": "三种痴字均可找到",
+      "pass": true
+    },
+    {
+      "label": "收齐后难度锁定且保留返回操作",
+      "pass": true
+    },
+    {
+      "label": "切换不会卡死或覆盖完成态",
       "pass": true
     },
     {

@@ -66,11 +66,11 @@ function titlePage() {
   return '<section class="door-cover title-cover"><img src="'+art('home-ink-v1')+'" alt="墨点聚成的黑猫坐在门缝旁"><div class="cover-copy"><h1>空裂：游渡</h1><p>门那边，还有回应。</p>'+action('开始','start')+'</div></section>'
 }
 function inner() {
-  return '<section class="play-layout chi-inner-layout"><div class="scene inner chi-lamp-sea" id="field" aria-label="在原画灯海中拖动探灯寻找痴字"><img draggable="false" class="plate chi-lamp-field" src="'+originalArt('chi-lamp-field-original.webp')+'" alt="原画灯海，由无数三横线煤油灯和墨点构成"><img class="chi-redcat" src="'+originalArt('fen-red.webp')+'" alt="" aria-hidden="true" draggable="false">' +
+  return '<section class="play-layout chi-inner-layout"><div class="scene inner chi-lamp-sea" id="field" aria-label="在原画灯海中拖动探灯寻找痴字"><img draggable="false" class="plate chi-lamp-field" src="'+originalArt('chi-lamp-field-original.webp')+'" alt="原画灯海，由无数三横线煤油灯和墨点构成">' +
   '<div class="scene-label">山腰古寺　／　灯海寻痴</div><div class="progress" aria-label="收回的声音"><span>玉玦</span> <strong id="count">0 / 3</strong></div>' +
   '<div class="glyphs">' + words.map((w,i)=>'<button class="glyph chi-glyph chi-variant-'+w.id+'" data-glyph="'+i+'" aria-label="辨认第'+(i+1)+'种痴字" style="left:'+w.x+'%;top:'+w.y+'%">'+'<span>痴</span>'+'</button>').join('') +
-  '</div><div class="fog"></div><div class="lens"></div><div class="wisp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="echo" aria-live="polite"></div></div>' +
-  '<div class="guidance"><div class="guide-text"><h2 id="guide-title">在灯海里，找三种“痴”。</h2><p id="guide" aria-live="polite">拖动光圈，看清后轻点。三处书形都不一样。</p></div><div class="chi-guide-actions"><button class="hint" data-do="hint">照向一处</button><button class="hint" data-do="chi-toggle" aria-pressed="'+mountain.hard+'">'+(mountain.hard?'高难度 · 字会移位':'普通难度 · 字不移动')+'</button></div></div></section>'
+  '</div><img class="chi-lamp-ink-layer" src="'+originalArt('chi-lamp-ink-mask.webp')+'" alt="" aria-hidden="true" draggable="false"><img class="chi-redcat" src="'+originalArt('fen-run-derived.webp')+'" alt="" aria-hidden="true" draggable="false"><div class="fog"></div><div class="lens"></div><div class="wisp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="echo" aria-live="polite"></div></div>' +
+  '<div class="guidance"><div class="guide-text"><h2 id="guide-title">在灯海里，找三种“痴”。</h2><p id="guide" aria-live="polite">拖动光圈，看清后轻点。三处书形都不一样。</p></div><div class="chi-guide-actions"><button class="hint" data-do="hint">照向一处</button><button class="hint" data-do="chi-toggle" aria-pressed="'+mountain.hard+'" '+(collected.size===3?'disabled':'')+'>'+(mountain.hard?'高难度 · 字会移位':'普通难度 · 字不移动')+'</button></div></div></section>'
 }
 function render() {
   window.clearTimeout(replayTimer)
@@ -144,8 +144,10 @@ function startChiChaos(){
     setGuide('灯影刚刚换了位置。','已经找到的不会离开。移动光圈，重新看清剩下的字。')
   }
   const runCat=()=>{
-    const cat=document.querySelector<HTMLElement>('.chi-redcat');if(!cat)return
+    const cat=document.querySelector<HTMLElement>('.chi-redcat');if(!cat||collected.size===3)return
     cat.classList.remove('running');void cat.offsetWidth;cat.classList.add('running')
+    field().classList.add('cat-crossing')
+    cat.addEventListener('animationend',()=>field().classList.remove('cat-crossing'),{once:true})
   }
   if(mountain.hard)chiMoveTimer=window.setInterval(relocate,5200)
   chiCatTimer=window.setInterval(runCat,mountain.hard?5400:11000)
@@ -156,7 +158,7 @@ function beginInner(){
   const spots=chiSpots.slice()
   for(let i=spots.length-1;i>0;i--){const j=Math.floor(mountain.random()*(i+1));[spots[i],spots[j]]=[spots[j],spots[i]]}
   words=positions.map((w,i)=>({...w,x:spots[i][0],y:spots[i][1]}))
-  focus={x:words[0].x,y:words[0].y}
+  focus={x:50,y:52}
 }
 function jumpLab(key:string){
   if(key==='catch-proto'||key==='slide-proto'){openCasualPrototype(key==='catch-proto'?'catch':'slide');return}
@@ -175,6 +177,7 @@ function jumpLab(key:string){
   active=key as Trial;beginInner();render()
 }
 function advance(key: string) {
+  if(key==='chi-toggle'&&collected.size===3)return
   if(key==='chi-toggle'&&phase==='inner'&&active==='chi'&&mountain.current){mountain.current.hard=!mountain.hard;playCue('turn')}
   if(key==='meet'||key==='join'||key.startsWith('path-'))playCue('jade')
   else if(key==='cross')playCue('step')
@@ -312,6 +315,7 @@ function pick(i: number) {
     window.clearTimeout(hintTimer);  s.classList.remove('fen')
     echo.textContent='“回来，我在山上。”'; s.classList.add('complete')
     setGuide('三种书形都找到了。','回到同一座佛龛，看颜色慢慢回来。')
+    const toggle=document.querySelector<HTMLButtonElement>('[data-do="chi-toggle"]');if(toggle)toggle.disabled=true
     document.querySelector('.hint')!.outerHTML=action('回到佛龛','finish'); return
   }
   setGuide('这个书形接上了。','还剩 '+(3-n)+' 处。继续移动光圈，别急着点。')

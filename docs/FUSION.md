@@ -4,6 +4,15 @@
 测试版：https://biaowww.github.io/konglie-youdu/fusion/?lab=1
 分场景试听：https://biaowww.github.io/konglie-youdu/fusion/listening.html
 
+## 1211 · 痴关原画衍生、遮挡与卷轴后段分支
+
+- 主创指出上一版素材叠加与美术判断失误后，旧拟人 `you-walk-alpha.webp`、独立 `fen-red.webp` 均已退出痴关运行路径，不再把静图平移称为角色动画。
+- 追赶段只使用整张 `inside-chi.webp` 生成 4 秒图生视频，没有新增角色或另一套构图。网页接入 `chi-chase-derived.mp4`，输出裁回原 3:1 构图；减少动态效果时保留原画静帧。
+- 红猫干扰从忿的四足概念原稿 `CATCAT27.JPG` 生成连续动作，提取 8 帧并去除纸底，输出 `fen-run-derived.webp`。经过时探灯亮度短暂受扰，普通与高难度均有出现，不只是静图从左向右位移。大型测试和 MJ 黑猫抽象参考均存于 Mac SSD 的 `offcircle_dev(macSSD)/konglie-youdu /concept-tests`，原始美术未改动。
+- 两次 Seedance 图生视频任务合计返回 80,352 tokens（视频任务总用量，不据此拆分音频或图片单价）。帧图已逐段检查；接入仍属于待主创审美评审的 playable，不称人工清稿或美术定稿。
+- 新增 `chi-lamp-ink-mask.webp`，用原始灯影遮挡文字，而非只调整字的颜色。初始光圈不再直接落在答案上；收齐后难度按钮锁定并保留返回佛龛操作，修复切换难度导致完成态被重置的问题。
+- 地图增加两端木轴、纸边厚度与印章。路网保持五类主题不变，新增 `afterglow`、`omen` 两个“未知／歇脚”分支；含山脚共 23 节点，桌面和触屏均可横滑，后段节点间距已拉开。1000 个种子通过，完整路径仍为 6 条。
+
 ## 1210 · 最小可玩单元、横向卷轴与参考图生图
 
 - 当前只把痴作为完整示范，其他四关继续标记 `Teaser · to be finished`。追赶场景同时使用 `inside-chi.webp`、透明红猫和带实际步行帧的 `you-walk-alpha.webp`，不再只是镜头缩放。

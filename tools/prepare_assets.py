@@ -1,7 +1,9 @@
 from pathlib import Path
-from PIL import Image, ImageOps, ImageDraw, ImageSequence
+from PIL import Image, ImageOps, ImageDraw, ImageSequence, ImageFilter
 import json
 import os
+import subprocess
+import tempfile
 
 Image.MAX_IMAGE_PIXELS = None
 if 'YOUDU_DRIVE_ROOT' not in os.environ:
@@ -104,6 +106,34 @@ def ink_frame(image):
     return image
 
 
+def largest_ink_component(image):
+    small = image.convert('RGB')
+    small.thumbnail((320, 180), Image.Resampling.LANCZOS)
+    luminance = small.convert('L')
+    active = {index for index, value in enumerate(luminance.getdata()) if value < 185}
+    components = []
+    width, height = small.size
+    while active:
+        seed = active.pop()
+        component = {seed}
+        queue = [seed]
+        for index in queue:
+            x, y = index % width, index // width
+            for nx, ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1),(x-1,y-1),(x+1,y-1),(x-1,y+1),(x+1,y+1)):
+                if 0 <= nx < width and 0 <= ny < height:
+                    neighbour = ny * width + nx
+                    if neighbour in active:
+                        active.remove(neighbour)
+                        component.add(neighbour)
+                        queue.append(neighbour)
+        components.append(component)
+    mask = Image.new('L', small.size)
+    if components:
+        largest = max(components, key=len)
+        mask.putdata([255 if index in largest else 0 for index in range(width * height)])
+    return mask.resize(image.size, Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(1.1))
+
+
 manifest = {'sourceRoot': str(ART), 'assets': {}, 'missing': []}
 for name, (source, max_size) in ASSETS.items():
     if not source.exists():
@@ -166,6 +196,70 @@ if walk_source.exists():
         'originalSize': walk_frames[0].size, 'size': walk_frames[0].size,
         'bytes': walk_target.stat().st_size, 'frames': len(walk_frames),
         'status': 'AI-assisted test animation; background removed; not cleaned production art',
+    }
+
+lamp_source = OUT / 'chi-lamp-field-original.webp'
+if lamp_source.exists():
+    lamp = Image.open(lamp_source).convert('RGBA')
+    pixels = lamp.load()
+    for y in range(lamp.height):
+        for x in range(lamp.width):
+            red, green, blue, _ = pixels[x, y]
+            luminance = red * .2126 + green * .7152 + blue * .0722
+            pixels[x, y] = (red, green, blue, max(0, min(225, round((235 - luminance) * 3))))
+    mask_target = OUT / 'chi-lamp-ink-mask.webp'
+    lamp.save(mask_target, 'WEBP', quality=88, method=6)
+    manifest['assets']['chi-lamp-ink-mask'] = {
+        'source': str(lamp_source), 'file': mask_target.name,
+        'size': lamp.size, 'bytes': mask_target.stat().st_size,
+        'status': 'Transparent foreground from the original lamps; used to occlude glyphs',
+    }
+
+derived_root = os.environ.get('YOUDU_CHI_DERIVED_ROOT')
+if derived_root:
+    derived = Path(derived_root)
+    chase_source = derived / '20261211_chi_chase_original_i2v.mp4'
+    chase_target = OUT / 'art-reboot/chi-chase-derived.mp4'
+    subprocess.run([
+        'ffmpeg', '-y', '-i', str(chase_source), '-vf', 'crop=iw:iw/3',
+        '-an', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p',
+        '-movflags', '+faststart', str(chase_target), '-loglevel', 'error',
+    ], check=True)
+    manifest['assets']['chi-chase-derived'] = {
+        'source': str(chase_source), 'file': 'art-reboot/chi-chase-derived.mp4',
+        'bytes': chase_target.stat().st_size,
+        'status': 'Seedance original-image animation; cropped to the original 3:1 composition',
+    }
+    run_source = derived / '20261211_fen_concept_run_i2v.mp4'
+    with tempfile.TemporaryDirectory(prefix='youdu-fen-frames-') as frame_dir:
+        subprocess.run([
+            'ffmpeg', '-y', '-i', str(run_source), '-vf', 'fps=2,scale=640:-2',
+            '-vsync', '0', str(Path(frame_dir) / 'frame-%02d.png'), '-loglevel', 'error',
+        ], check=True)
+        frames = []
+        for frame_path in sorted(Path(frame_dir).glob('frame-*.png'))[:8]:
+            frame = Image.open(frame_path).convert('RGBA')
+            pixels = frame.load()
+            for y in range(frame.height):
+                for x in range(frame.width):
+                    red, green, blue, _ = pixels[x, y]
+                    luminance = red * .2126 + green * .7152 + blue * .0722
+                    pixels[x, y] = (red, green, blue, max(0, min(255, round((192 - luminance) * 4))))
+            component_mask = largest_ink_component(frame)
+            frame.putalpha(Image.composite(frame.getchannel('A'), Image.new('L', frame.size, 0), component_mask))
+            bbox = frame.getchannel('A').point(lambda value: 255 if value > 12 else 0).getbbox()
+            if bbox:
+                frame = frame.crop(bbox)
+            frame.thumbnail((480, 320), Image.Resampling.LANCZOS)
+            canvas = Image.new('RGBA', (480, 340))
+            canvas.alpha_composite(frame, ((480 - frame.width) // 2, (340 - frame.height) // 2))
+            frames.append(canvas)
+    run_target = OUT / 'fen-run-derived.webp'
+    frames[0].save(run_target, 'WEBP', save_all=True, append_images=frames[1:], duration=125, loop=0, quality=86, method=6)
+    manifest['assets']['fen-run-derived'] = {
+        'source': str(run_source), 'file': run_target.name,
+        'size': frames[0].size, 'bytes': run_target.stat().st_size, 'frames': len(frames),
+        'status': 'Seedance frames from the quadruped concept original; background removed; not hand-cleaned art',
     }
 
 candidate_root = os.environ.get('YOUDU_CHEN_CANDIDATE')

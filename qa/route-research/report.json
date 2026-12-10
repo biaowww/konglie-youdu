@@ -8,7 +8,8 @@
     "每个节点都能到达山顶",
     "至少四条完整路线",
     "五类主题均出现且顺序可变",
-    "每条路线恰有一个未知事件",
+    "每条路线有一至三个未知事件",
+    "后段有问号或歇脚分支",
     "半山回声位于终关之前",
     "不存在孤立岔口",
     "节点只连接同列或相邻列",
@@ -18,7 +19,7 @@
     "种子完全可复现"
   ],
   "distribution": {
-    "19 节点 / 6 条完整路线": 1000
+    "23 节点 / 6 条完整路线": 1000
   },
   "examples": [
     {
@@ -198,11 +199,51 @@
           ],
           [
             {
+              "id": "afterglow-0",
+              "stop": "memory",
+              "pos": [
+                30,
+                21
+              ],
+              "hard": false
+            },
+            {
+              "id": "afterglow-1",
+              "stop": "tea",
+              "pos": [
+                70,
+                21
+              ],
+              "hard": false
+            }
+          ],
+          [
+            {
+              "id": "omen-0",
+              "stop": "tea",
+              "pos": [
+                30,
+                15
+              ],
+              "hard": false
+            },
+            {
+              "id": "omen-1",
+              "stop": "memory",
+              "pos": [
+                70,
+                15
+              ],
+              "hard": false
+            }
+          ],
+          [
+            {
               "id": "mountain-echo",
               "stop": "eaves",
               "pos": [
                 50,
-                21
+                9
               ],
               "hard": false
             }
@@ -212,8 +253,8 @@
               "id": "summit-boss",
               "stop": "boss",
               "pos": [
-                50,
-                14
+                40,
+                5
               ],
               "hard": true
             }
@@ -223,8 +264,8 @@
               "id": "summit",
               "stop": "top",
               "pos": [
-                50,
-                7
+                60,
+                1
               ],
               "hard": false
             }
@@ -309,10 +350,26 @@
           ],
           [
             "ridge-0",
-            "mountain-echo"
+            "afterglow-0"
           ],
           [
             "ridge-1",
+            "afterglow-1"
+          ],
+          [
+            "afterglow-0",
+            "omen-0"
+          ],
+          [
+            "afterglow-1",
+            "omen-1"
+          ],
+          [
+            "omen-0",
+            "mountain-echo"
+          ],
+          [
+            "omen-1",
             "mountain-echo"
           ],
           [
@@ -438,23 +495,51 @@
             "theme": "chen"
           },
           {
+            "id": "afterglow-0",
+            "x": 30,
+            "y": 21,
+            "kind": "story",
+            "theme": "memory"
+          },
+          {
+            "id": "afterglow-1",
+            "x": 70,
+            "y": 21,
+            "kind": "story",
+            "theme": "tea"
+          },
+          {
+            "id": "omen-0",
+            "x": 30,
+            "y": 15,
+            "kind": "story",
+            "theme": "tea"
+          },
+          {
+            "id": "omen-1",
+            "x": 70,
+            "y": 15,
+            "kind": "story",
+            "theme": "memory"
+          },
+          {
             "id": "mountain-echo",
             "x": 50,
-            "y": 21,
+            "y": 9,
             "kind": "story",
             "theme": "eaves"
           },
           {
             "id": "summit-boss",
-            "x": 50,
-            "y": 14,
+            "x": 40,
+            "y": 5,
             "kind": "boss",
             "theme": "boss"
           },
           {
             "id": "summit",
-            "x": 50,
-            "y": 7,
+            "x": 60,
+            "y": 1,
             "kind": "summit",
             "theme": "top"
           }
@@ -469,6 +554,8 @@
           "hollow-0",
           "saddle-0",
           "ridge-0",
+          "afterglow-0",
+          "omen-0",
           "mountain-echo",
           "summit-boss",
           "summit"
@@ -481,6 +568,8 @@
           "hollow-0",
           "saddle-0",
           "ridge-0",
+          "afterglow-0",
+          "omen-0",
           "mountain-echo",
           "summit-boss",
           "summit"
@@ -493,6 +582,8 @@
           "hollow-0",
           "saddle-0",
           "ridge-0",
+          "afterglow-0",
+          "omen-0",
           "mountain-echo",
           "summit-boss",
           "summit"
@@ -505,6 +596,8 @@
           "hollow-1",
           "saddle-1",
           "ridge-1",
+          "afterglow-1",
+          "omen-1",
           "mountain-echo",
           "summit-boss",
           "summit"
@@ -517,6 +610,8 @@
           "hollow-1",
           "saddle-1",
           "ridge-1",
+          "afterglow-1",
+          "omen-1",
           "mountain-echo",
           "summit-boss",
           "summit"
@@ -529,6 +624,8 @@
           "hollow-1",
           "saddle-1",
           "ridge-1",
+          "afterglow-1",
+          "omen-1",
           "mountain-echo",
           "summit-boss",
           "summit"
@@ -712,11 +809,51 @@
           ],
           [
             {
+              "id": "afterglow-0",
+              "stop": "memory",
+              "pos": [
+                30,
+                21
+              ],
+              "hard": false
+            },
+            {
+              "id": "afterglow-1",
+              "stop": "tea",
+              "pos": [
+                70,
+                21
+              ],
+              "hard": false
+            }
+          ],
+          [
+            {
+              "id": "omen-0",
+              "stop": "tea",
+              "pos": [
+                30,
+                15
+              ],
+              "hard": false
+            },
+            {
+              "id": "omen-1",
+              "stop": "memory",
+              "pos": [
+                70,
+                15
+              ],
+              "hard": false
+            }
+          ],
+          [
+            {
               "id": "mountain-echo",
               "stop": "eaves",
               "pos": [
                 50,
-                21
+                9
               ],
               "hard": false
             }
@@ -726,8 +863,8 @@
               "id": "summit-boss",
               "stop": "boss",
               "pos": [
-                50,
-                14
+                40,
+                5
               ],
               "hard": true
             }
@@ -737,8 +874,8 @@
               "id": "summit",
               "stop": "top",
               "pos": [
-                50,
-                7
+                60,
+                1
               ],
               "hard": false
             }
@@ -823,10 +960,26 @@
           ],
           [
             "ridge-0",
-            "mountain-echo"
+            "afterglow-0"
           ],
           [
             "ridge-1",
+            "afterglow-1"
+          ],
+          [
+            "afterglow-0",
+            "omen-0"
+          ],
+          [
+            "afterglow-1",
+            "omen-1"
+          ],
+          [
+            "omen-0",
+            "mountain-echo"
+          ],
+          [
+            "omen-1",
             "mountain-echo"
           ],
           [
@@ -952,23 +1105,51 @@
             "theme": "chen"
           },
           {
+            "id": "afterglow-0",
+            "x": 30,
+            "y": 21,
+            "kind": "story",
+            "theme": "memory"
+          },
+          {
+            "id": "afterglow-1",
+            "x": 70,
+            "y": 21,
+            "kind": "story",
+            "theme": "tea"
+          },
+          {
+            "id": "omen-0",
+            "x": 30,
+            "y": 15,
+            "kind": "story",
+            "theme": "tea"
+          },
+          {
+            "id": "omen-1",
+            "x": 70,
+            "y": 15,
+            "kind": "story",
+            "theme": "memory"
+          },
+          {
             "id": "mountain-echo",
             "x": 50,
-            "y": 21,
+            "y": 9,
             "kind": "story",
             "theme": "eaves"
           },
           {
             "id": "summit-boss",
-            "x": 50,
-            "y": 14,
+            "x": 40,
+            "y": 5,
             "kind": "boss",
             "theme": "boss"
           },
           {
             "id": "summit",
-            "x": 50,
-            "y": 7,
+            "x": 60,
+            "y": 1,
             "kind": "summit",
             "theme": "top"
           }
@@ -983,6 +1164,8 @@
           "hollow-0",
           "saddle-0",
           "ridge-0",
+          "afterglow-0",
+          "omen-0",
           "mountain-echo",
           "summit-boss",
           "summit"
@@ -995,6 +1178,8 @@
           "hollow-0",
           "saddle-0",
           "ridge-0",
+          "afterglow-0",
+          "omen-0",
           "mountain-echo",
           "summit-boss",
           "summit"
@@ -1007,6 +1192,8 @@
           "hollow-0",
           "saddle-0",
           "ridge-0",
+          "afterglow-0",
+          "omen-0",
           "mountain-echo",
           "summit-boss",
           "summit"
@@ -1019,6 +1206,8 @@
           "hollow-1",
           "saddle-1",
           "ridge-1",
+          "afterglow-1",
+          "omen-1",
           "mountain-echo",
           "summit-boss",
           "summit"
@@ -1031,6 +1220,8 @@
           "hollow-1",
           "saddle-1",
           "ridge-1",
+          "afterglow-1",
+          "omen-1",
           "mountain-echo",
           "summit-boss",
           "summit"
@@ -1043,6 +1234,8 @@
           "hollow-1",
           "saddle-1",
           "ridge-1",
+          "afterglow-1",
+          "omen-1",
           "mountain-echo",
           "summit-boss",
           "summit"

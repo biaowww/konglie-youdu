@@ -172,26 +172,26 @@ async function play(mobile,seed,mode) {
     }
     await go('leave-replay')
   }
-  for(let stage=0;stage<9;stage++){
-    check('山图完整可读',await ev('document.querySelectorAll(".landmark").length===18 && document.documentElement.scrollWidth===innerWidth'))
+  for(let stage=0;stage<11;stage++){
+    check('山图完整可读',await ev('document.querySelectorAll(".landmark").length===22 && document.documentElement.scrollWidth===innerWidth'))
     check('复色按实得墨累加 · '+stage,await ev('Number(document.querySelector("[data-pigment]").dataset.pigment)')===pigment)
     check('山色只沿已解谜路线洇开',await ev('document.querySelectorAll(".map-paint mask").length')===solved.length)
     if(!stage){
       check('卷轴起点清晰且不叠猫头像',await ev('document.querySelector(".map-start svg")!==null&&getComputedStyle(document.querySelector(".traveller")).display==="none"&&document.querySelector(".traveller").getBoundingClientRect().width===0'))
       await ev('document.querySelector(".route-landscape").getBoundingClientRect().width>0')
       device.atlas=await ev('({terrain:document.querySelector(".route-landscape").dataset.terrain,paths:document.querySelector(".trail-bed").getAttribute("d").length,platforms:document.querySelectorAll(".path-terrace").length,scroll:{width:document.querySelector(".map-scroll").scrollWidth,client:document.querySelector(".map-scroll").clientWidth,paint:document.querySelector(".map-paint").getBoundingClientRect().width,css:getComputedStyle(document.querySelector(".map-paint")).width},unknown:document.querySelectorAll(".stop-memory").length,legends:document.querySelectorAll(".dot-legend svg").length})')
-      check('路径本身就是卷轴地形',await ev('document.querySelector(".route-landscape").dataset.terrain==="walkable-paths" && !document.querySelector(".map-paint>img.mountains") && document.querySelector(".trail-bed").getAttribute("d").length>0 && document.querySelectorAll(".path-terrace").length===0 && document.querySelectorAll(".stop-memory").length===2 && document.querySelectorAll(".dot-legend svg").length===6'))
+      check('路径本身就是卷轴地形',await ev('document.querySelector(".route-landscape").dataset.terrain==="walkable-paths" && !document.querySelector(".map-paint>img.mountains") && document.querySelector(".trail-bed").getAttribute("d").length>0 && document.querySelectorAll(".path-terrace").length===0 && document.querySelectorAll(".stop-memory").length===4 && document.querySelectorAll(".dot-legend svg").length===6'))
       check('横向卷轴从左侧起点可向右到达',await ev('document.querySelector(".map-scroll")!==null&&Array.from(document.querySelectorAll(".landmark.ready")).every(el=>el.dataset.node&&parseFloat(el.style.left)>parseFloat(document.querySelector(".map-start").style.left))'))
       if(mobile)check('手机卷轴确实可以横向滑动',await ev('document.querySelector(".map-scroll").scrollWidth>document.querySelector(".map-scroll").clientWidth+100'))
       check('可选节点有克制呼吸且终点更大',(mobile?await ev('getComputedStyle(document.querySelector(".landmark.ready .trail-mark")).animationName==="none"'):await ev('getComputedStyle(document.querySelector(".landmark.ready .trail-mark")).animationName==="node-breathe"'))&&await ev('document.querySelector(".stop-top .trail-mark").getBoundingClientRect().width>=40'))
       await take('map');device.layout=await ev('document.querySelector(".future-way").getAttribute("d")')
       for(let i=0;i<35;i++){referenceVolume=await ev('document.querySelector("#climb-theme").volume');if(Math.abs(referenceVolume-.33)<.008)break;await pause(100)}check('地图音乐音量基准',referenceVolume>.3)}
-    const restStage=6
+    const restStage=7
     const preferred=(stage===0?Number(mode==='wick'):stage===restStage?Number(mode==='slip'||mode==='late'):mode==='wind'||stage===3&&mode==='wick'?1:0)
     const key=await exists('.landmark.ready[data-do=route-'+preferred+']')?preferred:0
     if(stage===1)check('第一层后仍保留岔路',await ev('document.querySelectorAll(".landmark.ready").length')>=2)
     const landmark='.landmark.ready[data-do=route-'+key+']'
-    if(mobile&&stage===7){device.bossMap=await ev('(()=>{const el=document.querySelector(".landmark.ready");el.scrollIntoView({block:"nearest"});const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return{rect:{x:r.x,y:r.y,width:r.width,height:r.height},scrollY,hit:hit?.outerHTML.slice(0,300),viewport:{width:innerWidth,height:innerHeight},choices:document.querySelector(".map-key nav").textContent}})()');await take('boss-map')}
+    if(mobile&&stage===9){device.bossMap=await ev('(()=>{const el=document.querySelector(".landmark.ready");el.scrollIntoView({block:"nearest"});const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return{rect:{x:r.x,y:r.y,width:r.width,height:r.height},scrollY,hit:hit?.outerHTML.slice(0,300),viewport:{width:innerWidth,height:innerHeight},choices:document.querySelector(".map-key nav").textContent}})()');await take('boss-map')}
     actual.push((await ev('document.querySelector('+JSON.stringify(landmark)+').getAttribute("aria-label")')).slice(2))
     const forecast=(await content('.map-key nav [data-do=route-'+key+']')).includes('二墨')
     if(stage===0)device.firstRouteHit=await ev('(()=>{const el=document.querySelector('+JSON.stringify(landmark)+');el.scrollIntoView({block:"nearest"});const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return{rect:{x:r.x,y:r.y,width:r.width,height:r.height},hit:hit?.outerHTML.slice(0,240),scroll:document.querySelector(".map-scroll").scrollLeft}})()')
@@ -200,24 +200,25 @@ async function play(mobile,seed,mode) {
     for(let n=0;n<40&&await phase()==='map';n++)await pause(60)
     device['arrival-'+stage]=await ev('({phase:document.querySelector("#game").dataset.phase,hidden:document.hidden,walking:document.querySelector(".map-paint")?.hasAttribute("data-walking"),dialog:!!document.querySelector("dialog[open]")})')
     check('抵达选中路标',await phase()!=='map')
-    if(stage===8)break
-    if(stage===2){
-      check('未知节点是一段轻量收集叙事',await phase()==='rest'&&await ev('document.querySelector(".story-copy").textContent.includes("未知节点")&&document.querySelector(".story-art").src.endsWith("story-council-v1.webp")'))
-      await go('rested')
-      check('未知事件不消耗解谜进度',solved.length===2&&await phase()==='map')
-      continue
-    }
-    if(stage===restStage){
-      check('安全节点不掉藏品',await phase()==='rest'&&!await exists('[data-relic]'))
-      check('半山只留两盏灯的叙事',await ev('document.querySelector(".story-copy").textContent.includes("两盏灯")&&document.querySelector(".story-art").src.endsWith("owner-shadow.webp")'))
-      await take('echo');await go('rested')
+    if(stage===10)break
+    if(await phase()==='rest'){
+      const solvedBeforeRest=solved.length
+      if(await ev('document.querySelector(".story-copy").textContent.includes("未知节点")')){
+        check('未知节点是一段轻量收集叙事',await ev('document.querySelector(".story-art").src.endsWith("story-council-v1.webp")'))
+        await go('rested')
+        check('未知事件不消耗解谜进度',solved.length===solvedBeforeRest&&await phase()==='map')
+      }else{
+        check('安全节点不掉藏品',!await exists('[data-relic]'))
+        check('歇脚保留两盏灯叙事',await ev('document.querySelector(".story-copy").textContent.includes("两盏灯")&&document.querySelector(".story-art").src.endsWith("owner-shadow.webp")'))
+        await take('echo');await go('rested')
+      }
       continue
     }
     const bossRoute=await exists('[data-boss-intro]')
     const chiRoute=await exists('.chi-approach')
     let kind='',inside=''
     if(chiRoute){
-      check('痴先展示红黑猫追赶CG',await ev('document.querySelector(".chase-background").src.endsWith("inside-chi.webp")&&document.querySelector(".chase-black").src.endsWith("you-walk-alpha.webp")'))
+      check('痴先展示原画衍生追赶CG',await ev('document.querySelector(".chase-background").src.endsWith("inside-chi.webp")&&document.querySelector(".chase-video").src.endsWith("chi-chase-derived.mp4")&&!document.querySelector(".chase-red")&&!document.querySelector(".chase-black")'))
       await go('meet')
       check('触碰神像沿用触像CG',await ev('document.querySelector(".chi-contact-scene>img").src.endsWith("shrine-contact.webp")&&document.querySelectorAll(".chi-station img").length===0'))
       inside=await ev('document.querySelector(".chi-contact-scene>img").src');kind='chi'
@@ -266,7 +267,7 @@ async function play(mobile,seed,mode) {
     }
     const hard=(await ev('document.querySelector("#game").dataset.difficulty'))==='hard'
     check('难度与选路预告一致',hard===forecast)
-    if(mode==='wind'&&stage===7)check('终关不靠付费降低难度',hard)
+    if(mode==='wind'&&stage===9)check('终关不靠付费降低难度',hard)
     if((stage===0||((mode==='wind'||mode==='slip'||mode==='borrow')&&stage===3))&&pathKind==='flame'){
       await tap('[data-ask-slip]')
       if(kind==='chi')check('痴提示只指区域不报字',await ev('document.querySelector("#guide-title").textContent.includes("这一带")&&!document.querySelector("[data-glyph].signed-target")'))
