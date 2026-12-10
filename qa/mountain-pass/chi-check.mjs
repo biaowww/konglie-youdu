@@ -29,6 +29,7 @@ try{
   await shot('shrine');await tap('.chi-station');await pause(1000)
   check('触碰神像进入原画灯海',await ev('document.querySelector(".chi-lamp-field").src.endsWith("chi-lamp-field-original.webp")&&document.querySelectorAll(".chi-glyph").length===3'))
   check('三种可辨认书形有不同大小与墨色',await ev('document.querySelectorAll(".chi-glyph span").length===3&&new Set(Array.from(document.querySelectorAll(".chi-glyph"),el=>getComputedStyle(el).width)).size===3&&new Set(Array.from(document.querySelectorAll(".chi-glyph"),el=>getComputedStyle(el).color)).size===3'))
+  await ev('document.querySelector(".chi-lamp-ink-layer").decode()')
   check('原灯影位于文字前方形成遮挡',await ev('document.querySelector(".chi-lamp-ink-layer").naturalWidth>0&&Number(getComputedStyle(document.querySelector(".chi-lamp-ink-layer")).zIndex)>Number(getComputedStyle(document.querySelector(".chi-glyph")).zIndex)'))
   await pause(1000);check('普通难度也有红猫干扰',await ev('document.querySelector(".chi-redcat").classList.contains("running")&&document.querySelector(".chi-redcat").src.endsWith("fen-run-derived.webp")'))
   const fx=await ev('document.querySelector("#field").style.getPropertyValue("--fx")');const from=await point('#field'),to={x:from.x+100,y:from.y+60};await press(from);for(let i=1;i<=4;i++){const p={x:from.x+(to.x-from.x)*i/4,y:from.y+(to.y-from.y)*i/4};if(mobile)await call('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...p,id:1}]});else await call('Input.dispatchMouseEvent',{type:'mouseMoved',...p,button:'left',buttons:1})}await release(to);await pause(100)

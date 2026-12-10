@@ -7,7 +7,8 @@
 - 遮挡资源从约 3.3MB PNG 压为约 0.96MB WebP；追赶视频约 0.53MB，红猫动作约 0.65MB。
 - 地图含山脚共 23 节点，后段增加两个“未知／歇脚”分支；桌面与触屏卷轴有木轴、纸边厚度，后段节点间距已复查。`node tools/route-research.mjs` 为 1000／1000 个种子通过，完整路径仍为 6 条。
 - 本地完整五路线通过：wind 263、wick 262、slip 267、borrow 264、late 254，`problems: []`，报告为 `1211-local-report.json`。卷轴实图为 `1211-scroll-desktop.jpg`、`1211-scroll-touch.jpg`。
-- `npm run build`、`npm run lint`、两个验收脚本语法检查与 `git diff --check` 均通过。公开验收与发布信息另记 `PUBLISHING.md`。本记录不等于主创已通过新动画和卷轴的审美审核。
+- 公开痴关桌面与触屏各 19 项通过；公开完整五路线以相同数量通过，`problems: []`，报告为 `1211-public-chi-report.json`、`1211-public-chi-report-touch.json`、`1211-public-full-report.json`。线上 JS/CSS 与本地构建哈希一致，工作流 `48605045768` 成功。
+- `npm run build`、`npm run lint`、两个验收脚本语法检查与 `git diff --check` 均通过。发布信息另记 `PUBLISHING.md`。本记录不等于主创已通过新动画和卷轴的审美审核。
 
 ## 1210 · 最小可玩单元与横向卷轴
 

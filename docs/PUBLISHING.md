@@ -1,5 +1,18 @@
 # 公开发布记录
 
+## 1211 · 原画衍生痴关与扩展卷轴 playable
+
+**完整玩家版：https://biaowww.github.io/konglie-youdu/fusion/**
+
+**痴关直达：https://biaowww.github.io/konglie-youdu/fusion/?scene=chi**
+
+- 远端源码提交 `03750f9`，静态发布 `preview` 提交 `f2c497a`；Pages 工作流 `48605045768` 成功。Git 文件传输连续失败后，变更通过 GitHub 官方 Git Data API 完整上传并更新分支，未以静态文件代替源码提交。
+- 痴关使用整张原画衍生追赶视频、忿四足原稿连续动作、原灯影遮挡与通关难度锁定。地图含山脚共 23 节点，新增两个后段“未知／歇脚”分支与木轴纸边。其他四关仍标 `Teaser · to be finished`。
+- 线上与本地 `artReboot-C3BdNBkj.js` SHA-256 均为 `daf919d9d56a6cb9e80cfd576b2049349c707baf24c48503acce88d260ef31e1`，`artReboot-0tC_dr8C.css` 均为 `49fc29c4235627a882d3428280618f1a5a35760d625d12792953ce52d46f3f94`。
+- 公开痴关桌面与 375px 触屏各 19 项通过，`problems: []`，报告为 `1211-public-chi-report.json`、`1211-public-chi-report-touch.json`。
+- 公开完整五路线通过：wind 263、wick 262、slip 267、borrow 264、late 254，`problems: []`，报告为 `1211-public-full-report.json`。
+- 旧 V1 根入口未覆盖；新动画与卷轴仍待主创审美评审，不以技术验收代替美术定稿。
+
 ## 1210 · 最小可玩单元与横向卷轴 playable
 
 **完整玩家版：https://biaowww.github.io/konglie-youdu/fusion/**
