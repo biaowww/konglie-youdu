@@ -18,7 +18,7 @@ const watchdog=setTimeout(()=>{chrome.kill();process.exit(2)},120000)
 try{
   const {targetId}=await send('Target.createTarget',{url:'about:blank'});const {sessionId}=await send('Target.attachToTarget',{targetId,flatten:true});session=sessionId
   const call=(method,params={})=>send(method,params,sessionId);await call('Runtime.enable');await call('Page.enable');await call('Network.enable');await call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false})
-  const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);return r.result.value}
+  const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails){console.error(expression,JSON.stringify(r.exceptionDetails));throw Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text)}return r.result.value}
   const point=async selector=>ev('(()=>{const e=document.querySelector('+JSON.stringify(selector)+');if(!e)throw Error("missing");e.scrollIntoView({block:"nearest"});const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2,left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}})()')
   async function click(selector){const p=await point(selector);await call('Input.dispatchMouseEvent',{type:'mousePressed',x:p.x,y:p.y,button:'left',buttons:1,clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:p.x,y:p.y,button:'left',buttons:0,clickCount:1});await pause(90)}
   async function key(name){const code={ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40}[name];await call('Input.dispatchKeyEvent',{type:'keyDown',key:name,code:name,windowsVirtualKeyCode:code,nativeVirtualKeyCode:code});await call('Input.dispatchKeyEvent',{type:'keyUp',key:name,code:name,windowsVirtualKeyCode:code,nativeVirtualKeyCode:code});await pause(90)}
@@ -42,7 +42,21 @@ try{
     await click('[data-cell="'+best.cell+'"]');await key(best.key)
   }
   check('十八步内可完成六枚目标并自动接路',await ev('document.querySelector(".casual-body").classList.contains("slide-won")&&document.querySelector("[data-target]").textContent==="6"'));await shot('1209-slide-prototype')
+  await click('[data-close]');await click('[data-lab=match-proto]')
+  check('记忆配对原型有六枚墨牌',await ev('document.querySelectorAll(".memory-card").length===6'))
+  await click('[data-index="0"]');await click('[data-index="4"]');check('同源墨形会成对保留',await ev('document.querySelector("[data-pairs]").textContent==="1"&&document.querySelectorAll(".memory-card[data-state=matched]").length===2'))
+  await click('[data-index="1"]');await click('[data-index="2"]');await pause(720);check('不同墨形会重新盖上',await ev('document.querySelectorAll(".memory-card[data-state=closed]").length===4'))
+  await click('[data-index="1"]');await click('[data-index="3"]');await click('[data-index="2"]');await click('[data-index="5"]');check('三对墨形均可完成',await ev('document.querySelector("[data-pairs]").textContent==="3"'));await shot('1222-match-prototype')
+  await click('[data-close]');await click('[data-lab=echo-proto]');await click('[data-listen]');check('听声辨灯有真实声音任务',await ev('document.querySelector(".echo-layout")&&Number(document.querySelector(".casual-body").dataset.sound)===1'))
+  for(let round=0;round<3;round++){
+    const target=await ev('document.querySelector(".casual-body").dataset.sound')
+    await click('[data-lamp="'+target+'"]')
+    const score=await ev('Number(document.querySelector("[data-score]").textContent)')
+    check('第 '+(round+1)+' 轮方向判断可完成',score===round+1)
+    if(round<2)await click('[data-listen]')
+  }
+  await shot('1222-echo-prototype')
   check('原型无浏览器或资源错误',problems.length===0)
   await send('Target.closeTarget',{targetId})
-}catch(error){problems.push(String(error));process.exitCode=1}
+}catch(error){console.error(error);problems.push(String(error));process.exitCode=1}
 finally{clearTimeout(watchdog);fs.writeFileSync(path.join(output,'1209-casual-report.json'),JSON.stringify({url:base,checks,problems},null,2));console.log(JSON.stringify({checks:checks.length,problems:problems.length,last:checks.at(-1)}));chrome.kill()}

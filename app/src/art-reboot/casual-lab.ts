@@ -1,7 +1,7 @@
 import './casual-lab.css'
 import {playCue} from './soundscape'
 
-type Prototype='catch'|'slide'
+type Prototype='catch'|'slide'|'match'|'echo'
 const asset=(name:string)=>import.meta.env.BASE_URL+'assets/art-reboot/'+name
 
 function frame(kind:Prototype,title:string,subtitle:string){
@@ -132,4 +132,77 @@ function slidePrototype(){
   draw()
 }
 
-export function openCasualPrototype(kind:Prototype){if(kind==='catch')catchPrototype();else slidePrototype()}
+function matchPrototype(){
+  const {dialog,body}=frame('match','疑 · 同源虚影','翻开两枚，找出三种同源墨形。只看轮廓，不限时间，也不考剧情。')
+  body.innerHTML='<div class="memory-layout"><div class="memory-board" role="grid" aria-label="六枚记忆墨牌"></div><aside class="slide-side"><p>已找齐 <strong><b data-pairs>0</b> / 3 对</strong></p><p>翻了 <b data-moves>0</b> 次</p><button data-reset>重新开始</button><p class="casual-note" aria-live="polite">每次只能翻两枚。相同的墨形会留下。</p></aside></div>'
+  const board=body.querySelector<HTMLElement>('.memory-board')!,note=body.querySelector<HTMLElement>('.casual-note')!
+  const deck=[0,1,2,1,0,2],matched=new Set<number>()
+  let opened:number[]=[],moves=0,locked=false
+  function draw(){
+    board.innerHTML=deck.map((symbol,index)=>{
+      const shown=matched.has(index)||opened.includes(index)
+      return '<button class="memory-card" role="gridcell" data-index="'+index+'" data-state="'+(matched.has(index)?'matched':shown?'open':'closed')+'" aria-label="第'+(index+1)+'枚墨牌，'+(shown?'已翻开':'未翻开')+'">'+(shown?patterns[symbol]:'<span class="card-back">·</span>')+'</button>'
+    }).join('')
+    body.querySelector('[data-pairs]')!.textContent=String(matched.size/2)
+    body.querySelector('[data-moves]')!.textContent=String(moves)
+  }
+  board.onclick=e=>{
+    const card=(e.target as Element).closest<HTMLButtonElement>('[data-index]')
+    if(!card||locked)return
+    const index=Number(card.dataset.index)
+    if(matched.has(index)||opened.includes(index))return
+    opened.push(index);moves++
+    if(opened.length===2){
+      locked=true
+      if(deck[opened[0]]===deck[opened[1]]){
+        opened.forEach(i=>matched.add(i));opened=[];locked=false
+        note.textContent='这一对同源墨形留下了。';playCue('ink')
+        if(matched.size===6){note.textContent='三对都找齐了。机制测试完成。';playCue('jade')}
+      }else{
+        note.textContent='轮廓不同。记住它们的位置，再看下一枚。'
+        window.setTimeout(()=>{opened=[];locked=false;draw()},650)
+      }
+    }
+    draw()
+  }
+  body.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{dialog.close();openCasualPrototype('match')}
+  draw()
+}
+
+function echoPrototype(){
+  const {dialog,body}=frame('echo','痴 · 听声辨灯','先听声音来自左、中、右哪一盏灯，再点对应位置。三轮即可，不要求戴耳机。')
+  body.innerHTML='<div class="echo-layout"><div class="echo-lamps" aria-label="左中右三盏灯">'+[0,1,2].map(i=>'<button class="echo-lamp" data-lamp="'+i+'" aria-label="'+['左侧灯','中间灯','右侧灯'][i]+'">'+patterns[0]+'<span>'+['左','中','右'][i]+'</span></button>').join('')+'</div><aside class="slide-side"><button data-listen>听一遍</button><p>答对 <strong><b data-score>0</b> / 3</strong></p><p class="casual-note" aria-live="polite">声音只来自其中一盏。听不清可以再听。</p></aside></div>'
+  const note=body.querySelector<HTMLElement>('.casual-note')!
+  let round=0,context:AudioContext|undefined
+  const targets=[1,2,0],frequencies=[330,440,550]
+  function listen(){
+    context??=new AudioContext();void context.resume()
+    const target=targets[round]
+    body.dataset.sound=String(target)
+    for(let i=0;i<3;i++){
+      const oscillator=context.createOscillator(),gain=context.createGain(),pan=context.createStereoPanner()
+      oscillator.type='sine';oscillator.frequency.value=frequencies[target];pan.pan.value=(target-1)*.85
+      const start=context.currentTime+[0,.24,.7][i]
+      gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.16,start+.035);gain.gain.exponentialRampToValueAtTime(.0001,start+.18)
+      oscillator.connect(gain).connect(pan).connect(context.destination);oscillator.start(start);oscillator.stop(start+.2)
+    }
+    note.textContent='两短、一长。声音来自哪一盏？'
+  }
+  body.querySelector<HTMLButtonElement>('[data-listen]')!.onclick=listen
+  body.querySelectorAll<HTMLButtonElement>('[data-lamp]').forEach(button=>button.onclick=()=>{
+    if(round>=3)return
+    if(Number(button.dataset.lamp)===targets[round]){
+      round++;body.querySelector('[data-score]')!.textContent=String(round);playCue('ink')
+      note.textContent=round===3?'三次都听清了。机制测试完成。':'就是这一盏。再听下一种方向。'
+      if(round===3)playCue('jade')
+    }else{note.textContent='这一声不在这里。可以再听一次，不扣进度。';playCue('incorrect')}
+  })
+  dialog.addEventListener('close',()=>{if(context)void context.close()})
+}
+
+export function openCasualPrototype(kind:Prototype){
+  if(kind==='catch')catchPrototype()
+  else if(kind==='slide')slidePrototype()
+  else if(kind==='match')matchPrototype()
+  else echoPrototype()
+}

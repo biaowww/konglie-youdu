@@ -39,7 +39,7 @@ function meetFen(where:typeof meeting){meeting=where;fenStep=0;phase='fen'}
 const game = document.querySelector<HTMLElement>('#game')!
 const art = (name: string) => import.meta.env.BASE_URL + 'assets/art-reboot/' + name + '.webp'
 const originalArt = (name:string) => import.meta.env.BASE_URL + 'assets/' + name
-let chiMoveTimer=0,chiCatTimer=0
+let chiMoveTimer=0,chiCatTimer=0,chiCatAnimation=0
 let phase: Phase = 'title'
 let frame = 0
 let furthestFrame = 0
@@ -60,7 +60,7 @@ const stamp = '<img class="brand-cat" src="'+art('artist-logo')+'" alt="">'
 function header() {
   const tools='<header><div class="brand">' + stamp + '<strong>空裂：游渡</strong></div><div class="tools"><button data-settings aria-label="设定" title="设定"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/menu-settings.png" alt=""></button><button data-break aria-label="暂停与退出" title="暂停与退出"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/menu-pause.png" alt=""></button></div></header>'
   if(!labMode)return tools
-  return tools+'<nav class="lab-strip" aria-label="测试版关卡导航"><strong>测试版 · 固定种子 0</strong><button data-lab="back">← 回退</button><button data-lab="map">地图</button>'+(['chi','chen','man','yi','tan'] as Trial[]).map(id=>'<button data-lab="'+id+'">'+({chi:'痴',chen:'嗔',man:'慢',yi:'疑',tan:'贪'}[id])+'</button>').join('')+'<span>新玩法</span><button data-lab="catch-proto">接物原型</button><button data-lab="slide-proto">滑动原型</button></nav>'
+  return tools+'<nav class="lab-strip" aria-label="测试版关卡导航"><strong>测试版 · 固定种子 0</strong><button data-lab="back">← 回退</button><button data-lab="map">地图</button>'+(['chi','chen','man','yi','tan'] as Trial[]).map(id=>'<button data-lab="'+id+'">'+({chi:'痴',chen:'嗔',man:'慢',yi:'疑',tan:'贪'}[id])+'</button>').join('')+'<span>新玩法</span><button data-lab="catch-proto">接物原型</button><button data-lab="slide-proto">滑动原型</button><button data-lab="match-proto">记忆配对</button><button data-lab="echo-proto">听声辨灯</button></nav>'
 }
 function titlePage() {
   return '<section class="door-cover title-cover"><img src="'+art('home-ink-v1')+'" alt="墨点聚成的黑猫坐在门缝旁"><div class="cover-copy"><h1>空裂：游渡</h1><p>门那边，还有回应。</p>'+action('开始','start')+'</div></section>'
@@ -75,7 +75,7 @@ function inner() {
 function render() {
   window.clearTimeout(replayTimer)
   window.clearTimeout(hintTimer);  pointer = null
-  window.clearInterval(chiMoveTimer);window.clearInterval(chiCatTimer)
+  window.clearInterval(chiMoveTimer);window.clearInterval(chiCatTimer);cancelAnimationFrame(chiCatAnimation);chiCatAnimation=0
   const views:Record<Phase,()=>string>={
     comic:()=>comicSpread(art), title:titlePage, path:()=>originChoices(art), map:()=>mountain.draw(art),
     outer:()=>mountain.current?.stop==='boss'?bossEncounter(art,false):encounter(active,false,art,mountain.knotsCleared===0),guide:()=>mountain.current?.stop==='boss'?bossEncounter(art,true):encounter(active,true,art,mountain.knotsCleared===0),
@@ -144,13 +144,39 @@ function startChiChaos(){
     setGuide('灯影刚刚换了位置。','已经找到的不会离开。移动光圈，重新看清剩下的字。')
   }
   const runCat=()=>{
-    const cat=document.querySelector<HTMLElement>('.chi-redcat');if(!cat||collected.size===3)return
-    cat.classList.remove('running');void cat.offsetWidth;cat.classList.add('running')
-    field().classList.add('cat-crossing')
-    cat.addEventListener('animationend',()=>field().classList.remove('cat-crossing'),{once:true})
+    const cat=document.querySelector<HTMLElement>('.chi-redcat');if(!cat||collected.size===3||chiCatAnimation)return
+    const s=field(),rect=s.getBoundingClientRect(),width=cat.offsetWidth,height=cat.offsetHeight
+    const fromLeft=focus.x<50,startX=fromLeft?-width:rect.width+width,endX=fromLeft?rect.width+width:-width
+    const startY=Math.min(rect.height*.72,focus.y/100*rect.height+80)
+    const started=performance.now(),duration=3000
+    let exit:{x:number,y:number}|null=null
+    cat.classList.add('running');s.classList.add('cat-crossing')
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    const tick=(now:number)=>{
+      const t=Math.min(1,(now-started)/duration)
+      const targetX=Math.max(-width*.15,Math.min(rect.width-width*.85,focus.x/100*rect.width-width/2))
+      const targetY=Math.max(0,Math.min(rect.height-height,focus.y/100*rect.height-height*.55))
+      let x=targetX,y=targetY
+      if(t<.58){
+        const p=1-Math.pow(1-t/.58,3)
+        x=startX+(targetX-startX)*p;y=startY+(targetY-startY)*p
+      }else if(t>=.72){
+        if(!exit)exit={x:targetX,y:targetY}
+        const p=Math.pow((t-.72)/.28,2)
+        x=exit.x+(endX-exit.x)*p;y=exit.y+(startY-exit.y)*p
+      }
+      cat.style.left=x+'px';cat.style.top=y+'px';cat.style.opacity=t<.08?String(t/.08):t>.9?String((1-t)/.1):'.88'
+      cat.dataset.targetX=String(Math.round(targetX));cat.dataset.phase=t<.58?'approach':t<.72?'dwell':'leave'
+      s.classList.toggle('cat-dwell',t>=.5&&t<.76)
+      if(t<1)chiCatAnimation=requestAnimationFrame(tick)
+      else{
+        chiCatAnimation=0;cat.classList.remove('running');s.classList.remove('cat-crossing','cat-dwell');cat.style.opacity='0'
+      }
+    }
+    chiCatAnimation=requestAnimationFrame(tick)
   }
   if(mountain.hard)chiMoveTimer=window.setInterval(relocate,5200)
-  chiCatTimer=window.setInterval(runCat,mountain.hard?5400:11000)
+  chiCatTimer=window.setInterval(runCat,mountain.hard?6800:12000)
   window.setTimeout(runCat,900)
 }
 function beginInner(){
@@ -161,7 +187,10 @@ function beginInner(){
   focus={x:50,y:52}
 }
 function jumpLab(key:string){
-  if(key==='catch-proto'||key==='slide-proto'){openCasualPrototype(key==='catch-proto'?'catch':'slide');return}
+  if(key==='catch-proto'||key==='slide-proto'||key==='match-proto'||key==='echo-proto'){
+    const prototypes={ 'catch-proto':'catch', 'slide-proto':'slide', 'match-proto':'match', 'echo-proto':'echo' } as const
+    openCasualPrototype(prototypes[key]);return
+  }
   if(key==='back'){
     mountain.current=null
     mountain.visited.pop()

@@ -35,6 +35,10 @@
       "pass": true
     },
     {
+      "label": "红猫追踪新的探照灯位置",
+      "pass": true
+    },
+    {
       "label": "可切换高难度",
       "pass": true
     },
@@ -44,6 +48,10 @@
     },
     {
       "label": "两档均为真实红猫跑场",
+      "pass": true
+    },
+    {
+      "label": "红猫干扰后自动离开",
       "pass": true
     },
     {

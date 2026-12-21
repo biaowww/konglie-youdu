@@ -32,12 +32,20 @@ try{
   await ev('document.querySelector(".chi-lamp-ink-layer").decode()')
   check('原灯影位于文字前方形成遮挡',await ev('document.querySelector(".chi-lamp-ink-layer").naturalWidth>0&&Number(getComputedStyle(document.querySelector(".chi-lamp-ink-layer")).zIndex)>Number(getComputedStyle(document.querySelector(".chi-glyph")).zIndex)'))
   await pause(1000);check('普通难度也有红猫干扰',await ev('document.querySelector(".chi-redcat").classList.contains("running")&&document.querySelector(".chi-redcat").src.endsWith("fen-run-derived.webp")'))
+  const oldTarget=await ev('document.querySelector(".chi-redcat").dataset.targetX')
   const fx=await ev('document.querySelector("#field").style.getPropertyValue("--fx")');const from=await point('#field'),to={x:from.x+100,y:from.y+60};await press(from);for(let i=1;i<=4;i++){const p={x:from.x+(to.x-from.x)*i/4,y:from.y+(to.y-from.y)*i/4};if(mobile)await call('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...p,id:1}]});else await call('Input.dispatchMouseEvent',{type:'mouseMoved',...p,button:'left',buttons:1})}await release(to);await pause(100)
-  check('拖动真实移动探灯',fx!==await ev('document.querySelector("#field").style.getPropertyValue("--fx")'));await shot('lamp-sea')
+  check('拖动真实移动探灯',fx!==await ev('document.querySelector("#field").style.getPropertyValue("--fx")'))
+  if(!mobile)check('红猫追踪新的探照灯位置',oldTarget!==await ev('document.querySelector(".chi-redcat").dataset.targetX'))
+  await shot('lamp-sea')
   const before=await ev('Array.from(document.querySelectorAll(".chi-glyph"),el=>el.style.left+","+el.style.top)');await tap('[data-do=chi-toggle]');check('可切换高难度',await ev('document.querySelector("#game").dataset.difficulty==="hard"&&document.querySelector("[data-do=chi-toggle]").getAttribute("aria-pressed")==="true"'))
   await pause(5600);const after=await ev('Array.from(document.querySelectorAll(".chi-glyph"),el=>el.style.left+","+el.style.top)');check('高难度让未找到的字移位',JSON.stringify(before)!==JSON.stringify(after))
   for(let i=0;i<25&&!await ev('document.querySelector(".chi-redcat").classList.contains("running")');i++)await pause(100)
   check('两档均为真实红猫跑场',await ev('document.querySelector(".chi-redcat").src.endsWith("fen-run-derived.webp")&&document.querySelector(".chi-redcat").classList.contains("running")&&document.querySelector("#field").classList.contains("cat-crossing")'))
+  if(!mobile){
+    await pause(3200)
+    const departed=await ev('!document.querySelector("#field").classList.contains("cat-crossing") && getComputedStyle(document.querySelector(".chi-redcat")).opacity==="0"')
+    check('红猫干扰后自动离开',departed)
+  }
   await tap('[data-do=hint]');let lit=await ev('Array.from(document.querySelectorAll(".chi-glyph.lit:not(.taken)"),el=>el.dataset.glyph)');check('提示只照向未找到区域',lit.length>0);const first=lit[0];await tap('[data-glyph="'+first+'"]');check('找到一字后计数更新',await ev('document.querySelector("#count").textContent.trim()==="1 / 3"'))
   const fixedSelector='[data-glyph="'+first+'"]'
   const fixed=await ev(`document.querySelector(${JSON.stringify(fixedSelector)}).style.left+","+document.querySelector(${JSON.stringify(fixedSelector)}).style.top`);await pause(3900);check('已找到的字不移动',fixed===await ev(`document.querySelector(${JSON.stringify(fixedSelector)}).style.left+","+document.querySelector(${JSON.stringify(fixedSelector)}).style.top`))

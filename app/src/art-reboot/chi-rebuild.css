@@ -33,12 +33,11 @@
 @keyframes chi-glyph-dissolve{35%{opacity:.72;filter:blur(1px)}100%{opacity:0;filter:blur(7px);letter-spacing:.2em;transform:translate(-50%,-25%) scale(.75)}}
 .chi-inner-layout .guidance{display:block}.chi-inner-layout .guide-text{width:auto}.chi-inner-layout .chi-guide-actions{margin-top:12px}
 .chi-guide-actions{display:flex;gap:8px;flex-wrap:wrap}.chi-guide-actions button[aria-pressed="true"]{color:#8c4d36;border-color:#8c4d36}
-.chi-redcat{position:absolute;z-index:5;left:-38%;bottom:4%;width:38%;height:auto;object-fit:contain;pointer-events:none;opacity:0;mix-blend-mode:multiply}
-.chi-redcat.running{animation:chi-cat-run 2.4s cubic-bezier(.3,.04,.7,.96) both}
-.cat-crossing .fog{backdrop-filter:blur(7px)}
-.cat-crossing .lens{animation:chi-lens-obscured 2.4s ease-in-out both}
-@keyframes chi-cat-run{0%{left:-38%;opacity:0}12%{opacity:.84}48%{left:30%;bottom:16%;opacity:.9}72%{left:55%;bottom:24%;opacity:.86}100%{left:108%;bottom:35%;opacity:0}}
-@keyframes chi-lens-obscured{0%,100%{opacity:1}35%,70%{opacity:.28}}
+.chi-redcat{position:absolute;z-index:5;left:0;top:0;width:38%;height:auto;object-fit:contain;pointer-events:none;opacity:0;mix-blend-mode:multiply;will-change:left,top,opacity}
+.cat-crossing .fog{backdrop-filter:blur(5px)}
+.cat-dwell .fog{backdrop-filter:blur(7px)}
+.cat-crossing .lens{animation:chi-lens-obscured 3s ease-in-out both}
+@keyframes chi-lens-obscured{0%,100%{opacity:1}48%,68%{opacity:.36}}
 .teaser-label{position:absolute;left:20px;top:50px;z-index:4;padding:3px 7px;border:1px solid #9c8a6b;background:#eee5d2d9;color:#7b5c43;font-size:10px;font-style:normal;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:760px){.chi-station{left:52%;top:53%;width:26%;height:31%}.chi-station span{font-size:11px;padding:4px 6px}.chi-variant-0{width:45px;height:53px}.chi-variant-0 span{font-size:34px}.chi-variant-1{width:37px;height:45px}.chi-variant-1 span{font-size:25px}.chi-variant-2{width:52px;height:58px}.chi-variant-2 span{font-size:38px}.chi-redcat{width:52%;height:auto}.teaser-label{left:10px;top:42px}.chi-guide-actions{gap:4px}}
 @media(prefers-reduced-motion:reduce){.chi-chase-frame img,.restored-colour,.colour-return,.chi-contact-dissolve{animation:none}.restored-scene .restored-colour{clip-path:none}.chi-redcat.running{animation:none;opacity:0}.chi-glyph.taken{animation:none;opacity:0}}
