@@ -6,6 +6,7 @@
 - GPT 双猫新构图进入主创评审；AutoDL 拼版与写实线稿变体均不采用，弃图、提示词与实测记录均保留。详见 `ART_REVIEW_1222.md`。
 - 新增同源虚影记忆配对、听声辨灯，与接物、滑动组成四个独立原型；合计 16 项实际浏览器检查通过，`problems: []`。实图为 `1222-match-prototype.jpg`、`1222-echo-prototype.jpg`。
 - 本地完整五路线通过：wind 263、wick 262、slip 267、borrow 264、late 254，`problems: []`，报告为 `1222-local-full-report.json`。1000 个种子未改变，仍为 23 节点、6 条完整路线。
+- 公开痴关桌面与触屏各 21／19 项通过，四个原型合计 16 项通过，`problems: []`，报告为 `1222-public-chi-report.json`、`1222-public-chi-report-touch.json`、`1222-public-casual-report.json`。公开完整五路线以相同数量通过，报告为 `1222-public-full-report.json`。线上 JS/CSS 与本地构建哈希一致，工作流 `50876286473` 成功。
 - `npm run build`、`npm run lint`、验收脚本语法检查与 `git diff --check` 通过。公开验收与发布信息另记 `PUBLISHING.md`。美术与机制是否进入正式关卡仍由主创决定。
 
 ## 1211 · 痴关原画衍生与卷轴后段分支

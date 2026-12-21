@@ -1,5 +1,20 @@
 # 公开发布记录
 
+## 1222 · 追踪式红猫与独立玩法原型 playable
+
+**完整玩家版：https://biaowww.github.io/konglie-youdu/fusion/**
+
+**机制测试版：https://biaowww.github.io/konglie-youdu/fusion/?lab=1**
+
+**痴关直达：https://biaowww.github.io/konglie-youdu/fusion/?scene=chi**
+
+- 远端源码提交 `76bdc0d`，静态发布 `preview` 提交 `67f8333`；Pages 工作流 `50876286473` 成功。
+- 红猫从较近一侧追随当前探照灯，短暂停留后自动离开。测试版新增同源虚影、听声辨灯，与接物、滑动并列；不替换正式四关。
+- 线上与本地 `artReboot-oZ_eUQcO.js` SHA-256 均为 `113b5b5ecdf34893d8257ec40fe4f5c9b9a976f16b650222ecdbf745d5bf00f9`，`artReboot-CbrOE3PI.css` 均为 `f1601adfa56114fbdb767a00d0fc973de93ee8801c6b8cb42b3a859bc86d36eb`。
+- 公开痴关桌面与触屏各 21／19 项通过，四个原型合计 16 项通过，`problems: []`。报告为 `1222-public-chi-report.json`、`1222-public-chi-report-touch.json`、`1222-public-casual-report.json`。
+- 公开完整五路线通过：wind 263、wick 262、slip 267、borrow 264、late 254，`problems: []`，报告为 `1222-public-full-report.json`。
+- 双猫评审图集与四种机制说明已放 `ai-playground`；GPT 候选不视为定稿，AutoDL 弃图同样保留。旧 V1 根入口未覆盖。
+
 ## 1211 · 原画衍生痴关与扩展卷轴 playable
 
 **完整玩家版：https://biaowww.github.io/konglie-youdu/fusion/**

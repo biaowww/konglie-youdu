@@ -1,0 +1,83 @@
+{
+  "url": "https://biaowww.github.io/konglie-youdu/fusion/",
+  "mobile": true,
+  "checks": [
+    {
+      "label": "追赶只使用原画衍生整幅视频",
+      "pass": true
+    },
+    {
+      "label": "追赶视频实际解码",
+      "pass": true
+    },
+    {
+      "label": "沿用触像CG且无独立神像",
+      "pass": true
+    },
+    {
+      "label": "触碰神像进入原画灯海",
+      "pass": true
+    },
+    {
+      "label": "三种可辨认书形有不同大小与墨色",
+      "pass": true
+    },
+    {
+      "label": "原灯影位于文字前方形成遮挡",
+      "pass": true
+    },
+    {
+      "label": "普通难度也有红猫干扰",
+      "pass": true
+    },
+    {
+      "label": "拖动真实移动探灯",
+      "pass": true
+    },
+    {
+      "label": "可切换高难度",
+      "pass": true
+    },
+    {
+      "label": "高难度让未找到的字移位",
+      "pass": true
+    },
+    {
+      "label": "两档均为真实红猫跑场",
+      "pass": true
+    },
+    {
+      "label": "提示只照向未找到区域",
+      "pass": true
+    },
+    {
+      "label": "找到一字后计数更新",
+      "pass": true
+    },
+    {
+      "label": "已找到的字不移动",
+      "pass": true
+    },
+    {
+      "label": "三种痴字均可找到",
+      "pass": true
+    },
+    {
+      "label": "收齐后难度锁定且保留返回操作",
+      "pass": true
+    },
+    {
+      "label": "切换不会卡死或覆盖完成态",
+      "pass": true
+    },
+    {
+      "label": "回到同机位佛龛并复色",
+      "pass": true
+    },
+    {
+      "label": "桌面或触屏无浏览器资源错误",
+      "pass": true
+    }
+  ],
+  "problems": []
+}
