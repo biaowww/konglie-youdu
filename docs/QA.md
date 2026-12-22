@@ -6,7 +6,7 @@
 - Kaboom 接物使用红猫投掷、黑猫接取、三条命，无背包。记忆配对支持三对／六对，新增玉衡称物与有合法解的一笔过隙。四个原型分别记录本地最佳用时。
 - 原型 13 项检查通过，覆盖漏接扣命、十二团完整接取、六对记忆、唯一平衡解、合法路径和最佳时间写入，`problems: []`，报告为 `1223-casual-report.json`。实图为 `1223-catch-prototype.jpg`、`1223-match-prototype.jpg`、`1223-balance-prototype.jpg`、`1223-path-prototype.jpg`。
 - 本地完整五路线通过：wind 263、wick 262、slip 267、borrow 264、late 254，`problems: []`，报告为 `1223-local-full-report.json`。`npm run build`、`npm run lint`、验收脚本语法检查与 `git diff --check` 通过。
-- 公开四种机制 13 项检查通过，`problems: []`，报告为 `1223-public-casual-report.json`。公开完整五路线通过：wind 263、wick 262、slip 267、borrow 264、late 254，报告为 `1223-public-full-report.json`。线上 JS/CSS 与本地构建哈希一致，工作流 `51131305197` 成功。公开验收与发布信息另记 `PUBLISHING.md`。角色、场景和机制是否进入正式关卡仍由主创决定。
+- 公开四种机制 13 项检查通过，`problems: []`，报告为 `1223-public-casual-report.json`。公开完整五路线通过：wind 263、wick 262、slip 267、borrow 264、late 254，报告为 `1223-public-full-report.json`。线上 JS/CSS 与本地构建哈希一致，工作流 `51135495904` 成功。公开验收与发布信息另记 `PUBLISHING.md`。角色、场景和机制是否进入正式关卡仍由主创决定。
 
 ## 1222 · 追踪式红猫、双猫评审与独立机制原型
 
