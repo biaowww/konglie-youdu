@@ -215,6 +215,18 @@ if lamp_source.exists():
         'status': 'Transparent foreground from the original lamps; used to occlude glyphs',
     }
 
+abstract_source = os.environ.get('YOUDU_YOU_ABSTRACT')
+if abstract_source:
+    abstract = paper_sprite(ImageOps.exif_transpose(Image.open(abstract_source)))
+    abstract.thumbnail((480, 480), Image.Resampling.LANCZOS)
+    abstract_target = OUT / 'you-mj-abstract.webp'
+    abstract.save(abstract_target, 'WEBP', quality=88, method=6)
+    manifest['assets']['you-mj-abstract'] = {
+        'source': abstract_source, 'file': abstract_target.name,
+        'size': abstract.size, 'bytes': abstract_target.stat().st_size,
+        'status': 'Transparent sprite derived from the supplied MJ abstract cat reference',
+    }
+
 derived_root = os.environ.get('YOUDU_CHI_DERIVED_ROOT')
 if derived_root:
     derived = Path(derived_root)

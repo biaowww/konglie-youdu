@@ -60,7 +60,7 @@ const stamp = '<img class="brand-cat" src="'+art('artist-logo')+'" alt="">'
 function header() {
   const tools='<header><div class="brand">' + stamp + '<strong>空裂：游渡</strong></div><div class="tools"><button data-settings aria-label="设定" title="设定"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/menu-settings.png" alt=""></button><button data-break aria-label="暂停与退出" title="暂停与退出"><img src="'+import.meta.env.BASE_URL+'assets/art-reboot/menu-pause.png" alt=""></button></div></header>'
   if(!labMode)return tools
-  return tools+'<nav class="lab-strip" aria-label="测试版关卡导航"><strong>测试版 · 固定种子 0</strong><button data-lab="back">← 回退</button><button data-lab="map">地图</button>'+(['chi','chen','man','yi','tan'] as Trial[]).map(id=>'<button data-lab="'+id+'">'+({chi:'痴',chen:'嗔',man:'慢',yi:'疑',tan:'贪'}[id])+'</button>').join('')+'<span>新玩法</span><button data-lab="catch-proto">接物原型</button><button data-lab="slide-proto">滑动原型</button><button data-lab="match-proto">记忆配对</button><button data-lab="echo-proto">听声辨灯</button></nav>'
+  return tools+'<nav class="lab-strip" aria-label="测试版关卡导航"><strong>测试版 · 固定种子 0</strong><button data-lab="back">← 回退</button><button data-lab="map">地图</button>'+(['chi','chen','man','yi','tan'] as Trial[]).map(id=>'<button data-lab="'+id+'">'+({chi:'痴',chen:'嗔',man:'慢',yi:'疑',tan:'贪'}[id])+'</button>').join('')+'<span>新玩法</span><button data-lab="catch-proto">接物原型</button><button data-lab="match-proto">记忆配对</button><button data-lab="balance-proto">玉衡称物</button><button data-lab="path-proto">一笔过隙</button></nav>'
 }
 function titlePage() {
   return '<section class="door-cover title-cover"><img src="'+art('home-ink-v1')+'" alt="墨点聚成的黑猫坐在门缝旁"><div class="cover-copy"><h1>空裂：游渡</h1><p>门那边，还有回应。</p>'+action('开始','start')+'</div></section>'
@@ -187,8 +187,8 @@ function beginInner(){
   focus={x:50,y:52}
 }
 function jumpLab(key:string){
-  if(key==='catch-proto'||key==='slide-proto'||key==='match-proto'||key==='echo-proto'){
-    const prototypes={ 'catch-proto':'catch', 'slide-proto':'slide', 'match-proto':'match', 'echo-proto':'echo' } as const
+  if(key==='catch-proto'||key==='match-proto'||key==='balance-proto'||key==='path-proto'){
+    const prototypes={ 'catch-proto':'catch', 'match-proto':'match', 'balance-proto':'balance', 'path-proto':'path' } as const
     openCasualPrototype(prototypes[key]);return
   }
   if(key==='back'){

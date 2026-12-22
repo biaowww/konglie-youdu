@@ -1,149 +1,92 @@
 import './casual-lab.css'
 import {playCue} from './soundscape'
 
-type Prototype='catch'|'slide'|'match'|'echo'
+type Prototype='catch'|'match'|'balance'|'path'
 const asset=(name:string)=>import.meta.env.BASE_URL+'assets/art-reboot/'+name
+const original=(name:string)=>import.meta.env.BASE_URL+'assets/'+name
+const clock=(seconds:number)=>Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
 
 function frame(kind:Prototype,title:string,subtitle:string){
   const dialog=document.createElement('dialog')
   dialog.className='casual-lab';dialog.dataset.prototype=kind
-  dialog.innerHTML='<div class="casual-head"><div><small>测试版 · 独立玩法原型</small><h2>'+title+'</h2><p>'+subtitle+'</p></div><button data-close aria-label="关闭原型">关闭 ×</button></div><div class="casual-body"></div>'
+  dialog.innerHTML='<div class="casual-head"><div><small>测试版 · 独立玩法原型</small><h2>'+title+'</h2><p>'+subtitle+'</p></div><button data-close aria-label="关闭原型">关闭 ×</button></div><div class="casual-body"></div><div class="casual-clock"><span>本次 <b data-time>0:00</b></span><span data-best>最佳 --:--</span></div>'
   document.body.append(dialog);dialog.showModal()
   dialog.querySelector<HTMLButtonElement>('[data-close]')!.onclick=()=>dialog.close()
-  dialog.addEventListener('close',()=>dialog.remove(),{once:true})
-  return{dialog,body:dialog.querySelector<HTMLElement>('.casual-body')!}
+  const started=performance.now(),key='youdu-prototype-best-'+kind
+  const timer=window.setInterval(()=>{dialog.querySelector('[data-time]')!.textContent=clock(Math.floor((performance.now()-started)/1000))},1000)
+  const previous=Number(localStorage.getItem(key)||0)
+  if(previous)dialog.querySelector('[data-best]')!.textContent='最佳 '+clock(previous)
+  dialog.addEventListener('close',()=>{window.clearInterval(timer);dialog.remove()},{once:true})
+  const complete=()=>{
+    window.clearInterval(timer)
+    const seconds=Math.max(1,Math.floor((performance.now()-started)/1000)),best=previous?Math.min(previous,seconds):seconds
+    localStorage.setItem(key,String(best));dialog.querySelector('[data-best]')!.textContent='本次 '+clock(seconds)+' · 最佳 '+clock(best)
+  }
+  return{dialog,body:dialog.querySelector<HTMLElement>('.casual-body')!,complete}
 }
 
-const catchItems=[
-  {name:'旧鱼铃',image:'relic-tan.webp',keep:true},
-  {name:'碎石',image:'relic-tide.webp',keep:false},
-  {name:'家书',image:'relic-affidavit-cut.png',keep:true},
-  {name:'灯芯',image:'relic-chi.webp',keep:true},
-  {name:'空匣',image:'relic-idol-cut.png',keep:false},
-  {name:'水尺',image:'relic-tide.webp',keep:true},
-]
 function catchPrototype(){
-  const {dialog,body}=frame('catch','贪 · 接与放','拖动布囊接下旧物。袋子只有三格，长按右侧袋中旧物可以放下。')
-  body.innerHTML='<div class="catch-layout"><div class="catch-stage" tabindex="0" aria-label="接物区域，拖动或使用左右方向键移动布囊"><img class="catch-backdrop" src="'+asset('tan-market-v1.webp')+'" alt=""><div class="falling-object" data-falling><img alt=""></div><div class="cloth-bag" data-basket><i></i><span>布囊</span></div></div><aside class="catch-side"><div class="catch-progress">还有 <b data-left>6</b> 件落下</div><div class="catch-slots" aria-label="布囊中的旧物"></div><p class="casual-note" aria-live="polite">接满以后，长按一件旧物放下，再决定接什么。</p><button data-restart>重新开始</button></aside></div>'
-  const stage=body.querySelector<HTMLElement>('.catch-stage')!,falling=body.querySelector<HTMLElement>('[data-falling]')!,basket=body.querySelector<HTMLElement>('[data-basket]')!,slots=body.querySelector<HTMLElement>('.catch-slots')!,note=body.querySelector<HTMLElement>('.casual-note')!
-  let index=0,x=50,y=-12,basketX=50,raf=0,last=performance.now(),resolveTimer=0,dragging=false
-  const bag:number[]=[]
-  const lanes=[28,48,67,39,72,53]
-  function drawBag(){
-    slots.innerHTML=[0,1,2].map(slot=>bag[slot]===undefined?'<div class="catch-slot empty">空位</div>':'<button class="catch-slot" data-slot="'+slot+'" title="长按放下"><img src="'+asset(catchItems[bag[slot]].image)+'" alt=""><span>'+catchItems[bag[slot]].name+'</span><small>长按放下</small></button>').join('')
-    body.querySelector('[data-left]')!.textContent=String(catchItems.length-index)
-    slots.querySelectorAll<HTMLButtonElement>('[data-slot]').forEach(button=>{
-      let timer=0,held=false
-      const drop=()=>{const slot=Number(button.dataset.slot);if(bag[slot]===undefined)return;note.textContent='放下了'+catchItems[bag[slot]].name+'。空出的位置，可以留给下一件。';bag.splice(slot,1);held=true;playCue('turn');drawBag()}
-      button.onpointerdown=()=>{held=false;timer=window.setTimeout(drop,600)}
-      button.onpointerup=button.onpointercancel=()=>{window.clearTimeout(timer);if(held)button.blur()}
-      button.onkeydown=e=>{if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();drop()}}
-    })
-  }
+  const {dialog,body,complete}=frame('catch','贪 · 忿的墨火','忿在顶端投下墨火。移动游接住十二团；漏接一团少一命，三次漏接则本局结束。')
+  body.innerHTML='<div class="catch-layout"><div class="catch-stage" tabindex="0" aria-label="接物区域，拖动或使用左右方向键移动游"><img class="catch-backdrop" src="'+asset('tan-market-v1.webp')+'" alt=""><img class="thrower" src="'+original('fen-run-derived.webp')+'" alt="忿在顶端投掷"><div class="falling-object" data-falling aria-label="墨火"></div><img class="player-cat" data-player src="'+original('you-mj-abstract.webp')+'" alt="游在底端接取"></div><aside class="catch-side"><p>已接 <strong><b data-caught>0</b> / 12</strong></p><p>剩余 <b data-left>12</b> 团墨火</p><p>命 <b data-lives>3</b> / 3</p><button data-restart>重新开始</button><p class="casual-note" aria-live="polite">拖动游，或用左右方向键。接住就好，不需要背包。</p></aside></div>'
+  const stage=body.querySelector<HTMLElement>('.catch-stage')!,falling=body.querySelector<HTMLElement>('[data-falling]')!,player=body.querySelector<HTMLElement>('[data-player]')!,thrower=body.querySelector<HTMLElement>('.thrower')!,note=body.querySelector<HTMLElement>('.casual-note')!
+  let index=0,lives=3,caught=0,x=50,y=-12,playerX=50,raf=0,last=performance.now(),resolveTimer=0,dragging=false,ended=false
+  function stats(){body.querySelector('[data-caught]')!.textContent=String(caught);body.querySelector('[data-left]')!.textContent=String(12-index);body.querySelector('[data-lives]')!.textContent=String(lives)}
   function finish(){
-    cancelAnimationFrame(raf);falling.hidden=true
-    note.innerHTML=bag.length?'物件都落完了。最后，只留一件作纪念。<div class="catch-final">'+bag.map((item,slot)=>'<button data-final="'+slot+'">留下'+catchItems[item].name+'</button>').join('')+'</div>':'没有接到旧物。可以重新慢慢试一次。'
-    note.querySelectorAll<HTMLButtonElement>('[data-final]').forEach(button=>button.onclick=()=>{const item=bag[Number(button.dataset.final)];note.textContent='你留下了'+catchItems[item].name+'。原型到此完成，正式版再接入收藏册。';playCue('jade')})
+    ended=true;cancelAnimationFrame(raf);window.clearTimeout(resolveTimer);falling.hidden=true
+    note.textContent=lives?'接完了。你留下 '+caught+' 团墨火，还有 '+lives+' 条命。':'三次漏接，本局结束。再试一次就好。'
+    complete()
   }
   function next(){
-    if(index>=catchItems.length){finish();return}
-    x=lanes[index];y=-12;falling.hidden=false;falling.dataset.keep=String(catchItems[index].keep)
-    falling.querySelector<HTMLImageElement>('img')!.src=asset(catchItems[index].image)
-    falling.querySelector<HTMLImageElement>('img')!.alt=catchItems[index].name
-    falling.setAttribute('aria-label',catchItems[index].name)
+    if(ended)return
+    if(index>=12){finish();return}
+    x=22+(index*37)%62;y=-12;falling.hidden=false;falling.style.left=x+'%';falling.style.top=y+'%'
     last=performance.now();raf=requestAnimationFrame(tick)
   }
   function resolve(){
-    if(Math.abs(x-basketX)<16&&bag.length<3){
-      bag.push(index);note.textContent='接住了'+catchItems[index].name+(catchItems[index].keep?'。它占着一格，也值得留吗？':'。它也会占位置，可以长按放下。');playCue('ink')
-    }else{
-      note.textContent=bag.length>=3&&Math.abs(x-basketX)<16?'布囊已经满了。'+catchItems[index].name+'从袋口滑了过去。':catchItems[index].name+'落在了布囊外。没有关系，下一件还在落下。';playCue('slide')
-    }
-    index++;drawBag();falling.hidden=true;resolveTimer=window.setTimeout(next,420)
+    if(Math.abs(x-playerX)<15){caught++;note.textContent='接住了。没有背包，也没有额外操作。';playCue('ink')}
+    else{lives--;note.textContent=lives?'漏了一团。还剩 '+lives+' 条命。':'第三次漏接。';playCue('incorrect')}
+    index++;stats();falling.hidden=true
+    if(!lives)finish();else resolveTimer=window.setTimeout(next,360)
   }
   function tick(now:number){
-    const dt=Math.min(.04,(now-last)/1000);last=now;y+=dt*22
-    falling.style.left=x+'%';falling.style.top=y+'%';basket.style.left=basketX+'%'
-    if(y>=80){resolve();return}
+    const dt=Math.min(.04,(now-last)/1000);last=now;y+=dt*24
+    falling.style.top=y+'%';player.style.left=playerX+'%';thrower.style.left=(20+(x-20)*.7)+'%'
+    if(y>=78){resolve();return}
     raf=requestAnimationFrame(tick)
   }
-  function move(clientX:number){const r=stage.getBoundingClientRect();basketX=Math.max(10,Math.min(90,(clientX-r.left)/r.width*100));basket.style.left=basketX+'%'}
+  function move(clientX:number){const r=stage.getBoundingClientRect();playerX=Math.max(9,Math.min(91,(clientX-r.left)/r.width*100));player.style.left=playerX+'%'}
   stage.onpointerdown=e=>{dragging=true;stage.setPointerCapture(e.pointerId);move(e.clientX)}
   stage.onpointermove=e=>{if(dragging)move(e.clientX)}
   stage.onpointerup=stage.onpointercancel=()=>{dragging=false}
-  stage.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();basketX=Math.max(10,Math.min(90,basketX+(e.key==='ArrowLeft'?-7:7)));basket.style.left=basketX+'%'}}
-  body.querySelector<HTMLButtonElement>('[data-restart]')!.onclick=()=>{dialog.close();openCasualPrototype('catch')}
-  dialog.addEventListener('close',()=>{cancelAnimationFrame(raf);window.clearTimeout(resolveTimer)})
-  drawBag();next()
+  stage.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();playerX=Math.max(9,Math.min(91,playerX+(e.key==='ArrowLeft'?-8:8)));player.style.left=playerX+'%'}}
+  body.querySelector<HTMLButtonElement>('[data-restart]')!.onclick=()=>{dialog.close();catchPrototype()}
+  dialog.addEventListener('close',()=>{ended=true;cancelAnimationFrame(raf);window.clearTimeout(resolveTimer)})
+  falling.hidden=true;stats();next()
 }
 
 const patterns=[
-  '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 27Q4 14 15 8Q29 3 33 16Q36 29 22 34Q12 36 8 27Z"/><path d="M14 23Q20 13 27 21"/></svg>',
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24c-4-7 2-16 8-14 6 3 4 14-2 16-4 1-5-4-2-8s10-9 13-5c4 5-4 13-7 17"/></svg>',
   '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5Q33 17 27 31Q17 38 8 27Q4 13 20 5Z"/><circle cx="20" cy="21" r="4"/></svg>',
-  '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29Q14 18 10 9M20 31Q27 18 21 6M31 29Q35 22 31 13"/></svg>'
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29Q14 18 10 9M20 31Q27 18 21 6M31 29Q35 22 31 13"/></svg>',
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16 5a13 13 0 1 0 0 26l-3-8 4-5-3-5zm5 1 3 7-4 5 3 6q14-9-2-18Z"/></svg>',
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 15q10-4 14-10 3 7 12 10M8 17l19-1M10 17l-1 10m15-10 1 10M6 28l23-1"/></svg>',
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 12h20v17H8zM12 12V8a4 4 0 0 1 8 0v4M16 17v6"/></svg>'
 ]
-const initial=[0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,1]
-function slidePrototype(){
-  const {dialog,body}=frame('slide','疑 · 滑开虚影','拖动一整行或一整列。三个相同虚影连线就会散开；消除六枚朱色虚影后，脚印自动接通。')
-  body.innerHTML='<div class="slide-layout"><div><div class="slide-board" role="grid" aria-label="四乘四滑动墨块棋盘"></div><div class="ink-path" aria-label="尚未接通的脚印"><i></i><i></i><i></i><i></i><i></i></div></div><aside class="slide-side"><p>目标<br><strong>消除 <b data-target>0</b> / 6 枚朱色虚影</strong></p><p>已移动 <b data-moves>0</b> 步 · 最多 18 步</p><div class="slide-actions"><button data-undo disabled>撤销一步</button><button data-reset>重开</button></div><p class="casual-note" aria-live="polite">先试着拖动一行。形状也能区分墨块，不只看颜色。</p></aside></div>'
-  const board=body.querySelector<HTMLElement>('.slide-board')!,note=body.querySelector<HTMLElement>('.casual-note')!,undo=body.querySelector<HTMLButtonElement>('[data-undo]')!
-  let tiles=initial.slice(),moves=0,cleared=0,refill=0,start:{x:number,y:number,cell:number}|null=null
-  let previous:{tiles:number[],moves:number,cleared:number}|null=null,won=false
-  function matches(){
-    const found=new Set<number>()
-    for(let r=0;r<4;r++)for(let c=0;c<2;c++){const a=r*4+c;if(tiles[a]===tiles[a+1]&&tiles[a]===tiles[a+2]){found.add(a);found.add(a+1);found.add(a+2)}if(c===0&&tiles[a]===tiles[a+2]&&tiles[a]===tiles[a+3])for(let n=0;n<4;n++)found.add(r*4+n)}
-    for(let c=0;c<4;c++)for(let r=0;r<2;r++){const a=r*4+c;if(tiles[a]===tiles[a+4]&&tiles[a]===tiles[a+8]){found.add(a);found.add(a+4);found.add(a+8)}if(r===0&&tiles[a]===tiles[a+8]&&tiles[a]===tiles[a+12])for(let n=0;n<4;n++)found.add((r+n)*4+c)}
-    return found
-  }
-  function draw(){
-    board.innerHTML=tiles.map((tile,i)=>'<button class="ink-tile ink-'+tile+'" role="gridcell" data-cell="'+i+'" data-symbol="'+tile+'" aria-label="第'+(Math.floor(i/4)+1)+'行第'+(i%4+1)+'列，'+['朱色虚影','灰色圆影','枝形虚影'][tile]+'">'+patterns[tile]+'</button>').join('')
-    body.querySelector('[data-target]')!.textContent=String(Math.min(6,cleared));body.querySelector('[data-moves]')!.textContent=String(moves)
-    undo.disabled=!previous||won;body.classList.toggle('slide-won',won)
-  }
-  function shift(cell:number,dx:number,dy:number){
-    if(won)return
-    previous={tiles:tiles.slice(),moves,cleared}
-    const r=Math.floor(cell/4),c=cell%4
-    if(Math.abs(dx)>Math.abs(dy)){
-      const row=tiles.slice(r*4,r*4+4),direction=dx>0?1:-1
-      for(let col=0;col<4;col++)tiles[r*4+((col+direction+4)%4)]=row[col]
-    }else{
-      const col=[tiles[c],tiles[c+4],tiles[c+8],tiles[c+12]],direction=dy>0?1:-1
-      for(let row=0;row<4;row++)tiles[((row+direction+4)%4)*4+c]=col[row]
-    }
-    moves++
-    const found=matches()
-    if(!found.size){note.textContent='这一滑没有连成三枚。可以撤销，也可以换个方向。';playCue('slide');draw();return}
-    let target=0
-    found.forEach(i=>{if(tiles[i]===0)target++})
-    cleared+=target
-    found.forEach(i=>{let next=(++refill+i)%3;const left=i%4>=2?[i-2,i-1]:[],up=i>=8?[i-8,i-4]:[];if((left.length===2&&left.every(n=>tiles[n]===next))||(up.length===2&&up.every(n=>tiles[n]===next)))next=(next+1)%3;tiles[i]=next})
-    note.textContent=found.size+'枚虚影散开了'+(target?'，其中 '+target+' 枚是朱色目标。':'，朱色目标还要继续找。');playCue('ink')
-    if(cleared>=6){won=true;note.textContent='朱色虚影已经散完。剩下的石纹自动接成一串脚印，路出现了。';playCue('jade')}
-    else if(moves>=18){note.textContent='这一步之后可以重开。原型不限时间，慢慢试就好。'}
-    draw()
-  }
-  board.onpointerdown=e=>{const tile=(e.target as Element).closest<HTMLButtonElement>('[data-cell]');if(!tile)return;start={x:e.clientX,y:e.clientY,cell:Number(tile.dataset.cell)};board.setPointerCapture(e.pointerId)}
-  board.onpointerup=e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y,cell=start.cell;start=null;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;shift(cell,dx,dy)}
-  board.onpointercancel=()=>{start=null}
-  board.onkeydown=e=>{const tile=(e.target as Element).closest<HTMLButtonElement>('[data-cell]');if(!tile)return;const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];if(!keys.includes(e.key))return;e.preventDefault();shift(Number(tile.dataset.cell),e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0,e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0)}
-  undo.onclick=()=>{if(!previous)return;tiles=previous.tiles;moves=previous.moves;cleared=previous.cleared;previous=null;won=false;note.textContent='退回上一滑。';draw()}
-  body.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{dialog.close();openCasualPrototype('slide')}
-  draw()
-}
-
 function matchPrototype(){
-  const {dialog,body}=frame('match','疑 · 同源虚影','翻开两枚，找出三种同源墨形。只看轮廓，不限时间，也不考剧情。')
-  body.innerHTML='<div class="memory-layout"><div class="memory-board" role="grid" aria-label="六枚记忆墨牌"></div><aside class="slide-side"><p>已找齐 <strong><b data-pairs>0</b> / 3 对</strong></p><p>翻了 <b data-moves>0</b> 次</p><button data-reset>重新开始</button><p class="casual-note" aria-live="polite">每次只能翻两枚。相同的墨形会留下。</p></aside></div>'
+  const {dialog,body,complete}=frame('match','疑 · 同源虚影','翻开两枚，找出同源墨形。普通三对，挑战六对；只增加数量，不增加规则。')
+  body.innerHTML='<div class="memory-layout"><div class="memory-board" role="grid" aria-label="记忆墨牌"></div><aside class="slide-side"><p>已找齐 <strong><b data-pairs>0</b> / <b data-total>3</b></strong></p><p>翻了 <b data-moves>0</b> 次</p><button data-difficulty>挑战 · 六对</button><button data-reset>重新开始</button><p class="casual-note" aria-live="polite">每次只能翻两枚。相同的墨形会留下。</p></aside></div>'
   const board=body.querySelector<HTMLElement>('.memory-board')!,note=body.querySelector<HTMLElement>('.casual-note')!
-  const deck=[0,1,2,1,0,2],matched=new Set<number>()
-  let opened:number[]=[],moves=0,locked=false
+  const easy=[0,1,2,1,0,2],hard=[0,1,2,3,4,5,3,4,5,0,1,2]
+  let deck=easy.slice(),opened:number[]=[],moves=0,locked=false,challenge=false
+  const matched=new Set<number>()
   function draw(){
+    board.classList.toggle('memory-hard',challenge)
     board.innerHTML=deck.map((symbol,index)=>{
       const shown=matched.has(index)||opened.includes(index)
       return '<button class="memory-card" role="gridcell" data-index="'+index+'" data-state="'+(matched.has(index)?'matched':shown?'open':'closed')+'" aria-label="第'+(index+1)+'枚墨牌，'+(shown?'已翻开':'未翻开')+'">'+(shown?patterns[symbol]:'<span class="card-back">·</span>')+'</button>'
     }).join('')
     body.querySelector('[data-pairs]')!.textContent=String(matched.size/2)
+    body.querySelector('[data-total]')!.textContent=String(deck.length/2)
     body.querySelector('[data-moves]')!.textContent=String(moves)
   }
   board.onclick=e=>{
@@ -155,54 +98,81 @@ function matchPrototype(){
     if(opened.length===2){
       locked=true
       if(deck[opened[0]]===deck[opened[1]]){
-        opened.forEach(i=>matched.add(i));opened=[];locked=false
-        note.textContent='这一对同源墨形留下了。';playCue('ink')
-        if(matched.size===6){note.textContent='三对都找齐了。机制测试完成。';playCue('jade')}
+        opened.forEach(i=>matched.add(i));opened=[];locked=false;note.textContent='这一对同源墨形留下了。';playCue('ink')
+        if(matched.size===deck.length){note.textContent='全部找齐了。机制测试完成。';playCue('jade');complete()}
       }else{
-        note.textContent='轮廓不同。记住它们的位置，再看下一枚。'
+        note.textContent='轮廓不同。记住位置，再看下一枚。'
         window.setTimeout(()=>{opened=[];locked=false;draw()},650)
       }
     }
     draw()
   }
-  body.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{dialog.close();openCasualPrototype('match')}
+  body.querySelector<HTMLButtonElement>('[data-difficulty]')!.onclick=()=>{challenge=!challenge;deck=(challenge?hard:easy).slice();opened=[];matched.clear();moves=0;locked=false;body.querySelector<HTMLButtonElement>('[data-difficulty]')!.textContent=challenge?'普通 · 三对':'挑战 · 六对';draw()}
+  body.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{dialog.close();matchPrototype()}
   draw()
 }
 
-function echoPrototype(){
-  const {dialog,body}=frame('echo','痴 · 听声辨灯','先听声音来自左、中、右哪一盏灯，再点对应位置。三轮即可，不要求戴耳机。')
-  body.innerHTML='<div class="echo-layout"><div class="echo-lamps" aria-label="左中右三盏灯">'+[0,1,2].map(i=>'<button class="echo-lamp" data-lamp="'+i+'" aria-label="'+['左侧灯','中间灯','右侧灯'][i]+'">'+patterns[0]+'<span>'+['左','中','右'][i]+'</span></button>').join('')+'</div><aside class="slide-side"><button data-listen>听一遍</button><p>答对 <strong><b data-score>0</b> / 3</strong></p><p class="casual-note" aria-live="polite">声音只来自其中一盏。听不清可以再听。</p></aside></div>'
-  const note=body.querySelector<HTMLElement>('.casual-note')!
-  let round=0,context:AudioContext|undefined
-  const targets=[1,2,0],frequencies=[330,440,550]
-  function listen(){
-    context??=new AudioContext();void context.resume()
-    const target=targets[round]
-    body.dataset.sound=String(target)
-    for(let i=0;i<3;i++){
-      const oscillator=context.createOscillator(),gain=context.createGain(),pan=context.createStereoPanner()
-      oscillator.type='sine';oscillator.frequency.value=frequencies[target];pan.pan.value=(target-1)*.85
-      const start=context.currentTime+[0,.24,.7][i]
-      gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.16,start+.035);gain.gain.exponentialRampToValueAtTime(.0001,start+.18)
-      oscillator.connect(gain).connect(pan).connect(context.destination);oscillator.start(start);oscillator.stop(start+.2)
-    }
-    note.textContent='两短、一长。声音来自哪一盏？'
+function balancePrototype(){
+  const {body,complete}=frame('balance','慢 · 玉衡称物','右侧玉玦是九墨。只选两个砝码，让秤平衡。答案只有一组，选错可以重来。')
+  body.innerHTML='<div class="balance-layout"><div class="balance-stage"><div class="balance-beam" data-beam><i class="balance-pan left">玉玦<br><b>9</b></i><i class="balance-pan right" data-pan>0</i></div><div class="weights">'+[2,3,4,5,8].map(value=>'<button class="weight" data-weight="'+value+'" aria-pressed="false">'+value+'</button>').join('')+'</div></div><aside class="slide-side"><p>已选 <strong><b data-sum>0</b> / 9</strong></p><button data-confirm>放上秤盘</button><button data-clear>清空</button><p class="casual-note" aria-live="polite">只选两个。数字相加等于九，就能平衡。</p></aside></div>'
+  const selected:number[]=[],note=body.querySelector<HTMLElement>('.casual-note')!
+  function draw(){
+    const sum=selected.reduce((a,b)=>a+b,0)
+    body.querySelector('[data-sum]')!.textContent=String(sum)
+    body.querySelector('[data-pan]')!.textContent=String(sum)
+    body.querySelector<HTMLElement>('[data-beam]')!.style.setProperty('--tilt',(selected.length?Math.max(-8,Math.min(8,(sum-9)*1.5)):0)+'deg')
+    body.querySelectorAll<HTMLButtonElement>('[data-weight]').forEach(button=>button.setAttribute('aria-pressed',String(selected.includes(Number(button.dataset.weight)))))
   }
-  body.querySelector<HTMLButtonElement>('[data-listen]')!.onclick=listen
-  body.querySelectorAll<HTMLButtonElement>('[data-lamp]').forEach(button=>button.onclick=()=>{
-    if(round>=3)return
-    if(Number(button.dataset.lamp)===targets[round]){
-      round++;body.querySelector('[data-score]')!.textContent=String(round);playCue('ink')
-      note.textContent=round===3?'三次都听清了。机制测试完成。':'就是这一盏。再听下一种方向。'
-      if(round===3)playCue('jade')
-    }else{note.textContent='这一声不在这里。可以再听一次，不扣进度。';playCue('incorrect')}
+  body.querySelectorAll<HTMLButtonElement>('[data-weight]').forEach(button=>button.onclick=()=>{
+    const value=Number(button.dataset.weight),index=selected.indexOf(value)
+    if(index>=0)selected.splice(index,1)
+    else if(selected.length<2)selected.push(value)
+    else note.textContent='只选两个。可以先清空，再重新想。'
+    playCue('turn');draw()
   })
-  dialog.addEventListener('close',()=>{if(context)void context.close()})
+  body.querySelector<HTMLButtonElement>('[data-clear]')!.onclick=()=>{selected.length=0;note.textContent='清空了。重新选两个就好。';draw()}
+  body.querySelector<HTMLButtonElement>('[data-confirm]')!.onclick=()=>{
+    const sum=selected.reduce((a,b)=>a+b,0)
+    if(selected.length===2&&sum===9){note.textContent='四墨和五墨刚好是九墨，秤平了。';playCue('jade');complete()}
+    else{note.textContent=selected.length<2?'还缺一个砝码。':'这两个不是九墨。换一组再试。';playCue('incorrect')}
+  }
+  draw()
+}
+
+function pathPrototype(){
+  const {body,complete}=frame('path','疑 · 一笔过隙','从左下起笔，走到右上。只能上下左右相连，不碰裂石，也不重复经过。')
+  body.innerHTML='<div class="path-layout"><div class="path-board" role="grid" aria-label="四乘四一笔路径"></div><aside class="slide-side"><p>已经走过 <strong><b data-steps>1</b> 格</strong></p><button data-reset>重新起笔</button><p class="casual-note" aria-live="polite">按住并拖过相邻石纹。裂石不能走。</p></aside></div>'
+  const board=body.querySelector<HTMLElement>('.path-board')!,note=body.querySelector<HTMLElement>('.casual-note')!
+  const blocked=new Set([1,4,6,13]),start=12,end=3
+  let route=[start],drawing=false
+  function draw(){
+    board.innerHTML=Array.from({length:16},(_,index)=>'<button class="path-cell '+(blocked.has(index)?'broken ':'')+(route.includes(index)?'visited ':'')+(index===start?'start ':index===end?'end':'')+'" role="gridcell" data-cell="'+index+'" aria-label="'+(blocked.has(index)?'裂石':index===start?'起点':index===end?'终点':'石纹')+'">'+(blocked.has(index)?'×':index===start?'起':index===end?'合':'')+'</button>').join('')
+    body.querySelector('[data-steps]')!.textContent=String(route.length)
+  }
+  function enter(index:number){
+    if(!drawing||blocked.has(index))return
+    const previous=route.at(-1)!
+    if(index===route.at(-2)){route.pop();draw();return}
+    if(route.includes(index))return
+    const a=previous%4,b=index%4
+    if(Math.abs(a-b)+Math.abs(Math.floor(previous/4)-Math.floor(index/4))!==1)return
+    route.push(index);playCue('slide');draw()
+  }
+  board.onpointerdown=e=>{const cell=(e.target as Element).closest<HTMLButtonElement>('[data-cell]');if(!cell)return;route=[Number(cell.dataset.cell)];drawing=true;board.setPointerCapture(e.pointerId);draw()}
+  board.onpointermove=e=>{if(!drawing)return;const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLButtonElement>('[data-cell]');if(cell)enter(Number(cell.dataset.cell))}
+  board.onpointerup=()=>{
+    if(!drawing)return;drawing=false
+    if(route.at(-1)===end){note.textContent='这一笔没有碰到裂石，路接上了。';playCue('jade');complete()}
+    else{note.textContent='还没有到右上。可以退回上一格，或重新起笔。'}
+  }
+  board.onpointercancel=()=>{drawing=false}
+  body.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{route=[start];note.textContent='重新从左下起笔。';draw()}
+  draw()
 }
 
 export function openCasualPrototype(kind:Prototype){
   if(kind==='catch')catchPrototype()
-  else if(kind==='slide')slidePrototype()
   else if(kind==='match')matchPrototype()
-  else echoPrototype()
+  else if(kind==='balance')balancePrototype()
+  else pathPrototype()
 }
