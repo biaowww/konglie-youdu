@@ -18,6 +18,10 @@
       "pass": true
     },
     {
+      "label": "失败局不写最佳成绩",
+      "pass": true
+    },
+    {
       "label": "记忆配对保留三对入门",
       "pass": true
     },
@@ -35,6 +39,10 @@
     },
     {
       "label": "四加五让秤平衡并记录最佳用时",
+      "pass": true
+    },
+    {
+      "label": "直接点终点不能通关",
       "pass": true
     },
     {

@@ -34,7 +34,7 @@ function catchPrototype(){
   function finish(){
     ended=true;cancelAnimationFrame(raf);window.clearTimeout(resolveTimer);falling.hidden=true
     note.textContent=lives?'接完了。你留下 '+caught+' 团墨火，还有 '+lives+' 条命。':'三次漏接，本局结束。再试一次就好。'
-    complete()
+    if(lives)complete()
   }
   function next(){
     if(ended)return
@@ -158,7 +158,11 @@ function pathPrototype(){
     if(Math.abs(a-b)+Math.abs(Math.floor(previous/4)-Math.floor(index/4))!==1)return
     route.push(index);playCue('slide');draw()
   }
-  board.onpointerdown=e=>{const cell=(e.target as Element).closest<HTMLButtonElement>('[data-cell]');if(!cell)return;route=[Number(cell.dataset.cell)];drawing=true;board.setPointerCapture(e.pointerId);draw()}
+  board.onpointerdown=e=>{
+    const cell=(e.target as Element).closest<HTMLButtonElement>('[data-cell]');if(!cell)return
+    if(Number(cell.dataset.cell)!==start){note.textContent='请从左下的“起”开始。';return}
+    route=[start];drawing=true;board.setPointerCapture(e.pointerId);draw()
+  }
   board.onpointermove=e=>{if(!drawing)return;const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLButtonElement>('[data-cell]');if(cell)enter(Number(cell.dataset.cell))}
   board.onpointerup=()=>{
     if(!drawing)return;drawing=false

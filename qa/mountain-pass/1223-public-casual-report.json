@@ -1,0 +1,50 @@
+{
+  "url": "https://biaowww.github.io/konglie-youdu/fusion/",
+  "checks": [
+    {
+      "label": "红猫顶端投掷且黑猫底端接取",
+      "pass": true
+    },
+    {
+      "label": "接物没有背包管理且初始三条命",
+      "pass": true
+    },
+    {
+      "label": "漏接墨火会失去一条命",
+      "pass": true
+    },
+    {
+      "label": "十二团墨火可完成并记录最佳用时",
+      "pass": true
+    },
+    {
+      "label": "记忆配对保留三对入门",
+      "pass": true
+    },
+    {
+      "label": "挑战增加为六对十二枚",
+      "pass": true
+    },
+    {
+      "label": "六对全部完成并记录最佳用时",
+      "pass": true
+    },
+    {
+      "label": "玉衡称物有五个候选砝码",
+      "pass": true
+    },
+    {
+      "label": "四加五让秤平衡并记录最佳用时",
+      "pass": true
+    },
+    {
+      "label": "一笔避开裂石可接通并记录最佳用时",
+      "pass": true
+    },
+    {
+      "label": "四个原型无浏览器或资源错误",
+      "pass": true
+    }
+  ],
+  "problems": []
+}

@@ -1,5 +1,18 @@
 # 公开发布记录
 
+## 1223 · 成套概念美术与四种机制 playable
+
+**机制测试版：https://biaowww.github.io/konglie-youdu/fusion/?lab=1**
+
+**痴关直达：https://biaowww.github.io/konglie-youdu/fusion/?scene=chi**
+
+- 远端源码提交 `cf5b66a`，静态发布 `preview` 提交 `6b9baac`；Pages 工作流 `51131305197` 成功。
+- 接物改为红猫投掷、黑猫接取、三条命，无背包；记忆配对支持三对／六对，新增玉衡称物与一笔过隙。四个原型分别记录本地最佳用时。
+- 线上与本地 `artReboot-BtpZTAMy.js` SHA-256 均为 `93c669e60b8f2c9773dee69639cbb34323a0fc8c031fe579dbdfdc9485d56703`，`artReboot-BEqvys6C.css` 均为 `2afed997f30d3f91fbc0672b9161db6ca0c15d36131c90354c393bde8f50aa34`。
+- 公开四种机制 13 项检查通过，`problems: []`，报告为 `1223-public-casual-report.json`。失败局不写最佳成绩，直接点终点不能通关。
+- 公开完整五路线通过：wind 263、wick 262、slip 267、borrow 264、late 254，`problems: []`，报告为 `1223-public-full-report.json`。
+- 角色与场景套图只用于主创评审，位于 `ai-playground/art-1223/` 和 `docs/ART_SUITE_1223.md`；未将候选直接替换正式关卡。旧 V1 根入口未覆盖。
+
 ## 1222 · 追踪式红猫与独立玩法原型 playable
 
 **完整玩家版：https://biaowww.github.io/konglie-youdu/fusion/**
